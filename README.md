@@ -86,9 +86,9 @@ Other options: `--out <dir>`, `--format terminal,json,html`, `--top <n>`, `--min
 ## Prices
 
 Estimates come from a small versioned table, [data/prices.json](data/prices.json): rounded pay-as-you-go list prices
-with a version, a date and a source note. **No live pricing API is called.** The figures were transcribed by hand and
-are indicative (about +/-15%); negotiated discounts are not modelled. Re-check against the current pricing pages and
-the client's own rates before quoting a saving to anyone.
+with a version, a date and a source note. **No live pricing API is called.** The figures are indicative, entered from
+recollection of the public pricing pages, and **not yet verified against those pages**; negotiated discounts are not
+modelled. Verify them against the current pricing pages and the client's own rates before using or quoting a saving.
 
 ## How it is built
 
@@ -135,7 +135,7 @@ bash scripts/screenshot.sh <playwright-docker-image>   # docs/sample-report.html
 | Azure collector (`@azure/arm-*`) | **Mocked SDK responses only. Never run against a live subscription.** |
 | AWS collector (AWS SDK v3) | **Mocked SDK responses only. Never run against a live account.** |
 | Read-only guarantee | Tested on mocks and by source inspection; not verified against real IAM / RBAC |
-| Price table | Hand-transcribed indicative values, not verified against a billing account |
+| Price table | Indicative values entered from recollection; **not yet verified** against the pricing pages or a billing account |
 
 ## Limits worth knowing
 

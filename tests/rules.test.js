@@ -302,3 +302,20 @@ test('ai-provisioned-underused: skips busy, standard, unmeasured, at-minimum; be
   assert.match(f.fix.commands.join(' '), /create-provisioned-model-throughput/);
   assert.match(f.assumption, /placeholder/);
 });
+
+test('ai-provisioned-underused: states the real resulting p95 when the minimum size is the binding constraint', () => {
+  const mk = (units, p95, minUnits = 15) => res('azure', 'ai_deployment', { props: { billing: 'provisioned', model: 'gpt-4o', modelName: 'gpt-4o', modelVersion: 'v', accountName: 'a', units, minUnits, utilisationAvgPct: 8, utilisationP95Pct: p95 } });
+  // 25 units at 17% p95 -> 7 would do, but 15 is the minimum: real p95 = 25*17/15 = 28%.
+  const [clamped] = run('ai-provisioned-underused', ctx('azure', [mk(25, 17)]));
+  const text = `${clamped.evidence.join(' ')} ${clamped.assumption}`;
+  assert.match(text, /minimum deployable size/);
+  assert.match(text, /about 28%/);
+  assert.doesNotMatch(text, /near 70%|lands at 70%/);
+  // Unclamped: 100 units at 28% -> 40 units, real p95 = 100*28/40 = 70%.
+  const [free] = run('ai-provisioned-underused', ctx('azure', [mk(100, 28)]));
+  assert.match(free.evidence.join(' '), /about 70% \(target 70%/);
+  assert.doesNotMatch(free.evidence.join(' '), /minimum deployable/);
+  // Rounding up to whole units: 30 units at 17% -> needed 8 -> min 15 clamps; use min 1 to see the rounding: 30*17/8 = 64%.
+  const [rounded] = run('ai-provisioned-underused', ctx('azure', [mk(30, 17, 1)]));
+  assert.match(rounded.evidence.join(' '), /about 64%/);
+});

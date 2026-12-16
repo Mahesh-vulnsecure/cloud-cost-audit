@@ -54,7 +54,7 @@ function build(r, p, target, forever, ingest, storedNow, saving, billedNote) {
           commands: [`az monitor log-analytics workspace update -g ${rgOf(r)} -n ${r.name} --retention-time ${target}`],
         }
       : {
-          summary: `Set the log group retention to ${target} days (export anything compliance needs to S3 first).`,
+          summary: `Set the log group retention to ${nearestCloudWatch(target)} days (CloudWatch only accepts fixed values) (export anything compliance needs to S3 first).`,
           commands: [`aws logs put-retention-policy --log-group-name ${r.name} --retention-in-days ${nearestCloudWatch(target)} --region ${r.region}`],
         },
   };

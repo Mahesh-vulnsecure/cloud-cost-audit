@@ -16,17 +16,22 @@ export default {
       const needed = Math.ceil((p.units * p.utilisationP95Pct) / opt(ctx, 'aiTargetUtilisationPct'));
       const newUnits = Math.max(p.minUnits ?? 1, needed);
       if (newUnits >= p.units) continue;
+      const target = opt(ctx, 'aiTargetUtilisationPct');
+      const resultingP95 = Math.round((p.units * p.utilisationP95Pct) / newUnits);
+      const minBinds = newUnits > needed;
       const saving = (p.units - newUnits) * hourly * ctx.prices.hoursPerMonth;
       const unit = r.provider === 'azure' ? 'PTU' : 'model unit';
       out.push({
         resource: ref(r),
         evidence: [
           `${p.model}: ${p.units} provisioned ${unit}s; utilisation average ${p.utilisationAvgPct}%, 95th percentile ${p.utilisationP95Pct}% over ${r.metrics?.windowDays ?? p.windowDays ?? 30} days`,
-          `Reducing to ${newUnits} ${unit}s keeps p95 near ${opt(ctx, 'aiTargetUtilisationPct')}% utilisation`,
+          minBinds
+            ? `${newUnits} ${unit}s is the minimum deployable size, so it cannot go lower; p95 utilisation would be about ${resultingP95}% on ${newUnits} ${unit}s (${needed} would be needed for ${target}%)`
+            : `Reducing to ${newUnits} ${unit}s: p95 utilisation would be about ${resultingP95}% (target ${target}%, rounded up to whole units)`,
           p.commitmentTerm ? `Commitment term: ${p.commitmentTerm}` : 'No commitment term: capacity can be changed',
         ],
         monthlySaving: saving,
-        assumption: `${p.units - newUnits} ${unit}s x ${usd(hourly)}/h x ${ctx.prices.hoursPerMonth} h. Sized so p95 load lands at ${opt(ctx, 'aiTargetUtilisationPct')}% of the smaller capacity; bursts above that are throttled (HTTP 429), so keep a pay-as-you-go deployment as spill-over. ${r.provider === 'aws' ? 'The model-unit price is a placeholder mid-range value: replace it with your contracted rate.' : ''}`.trim(),
+        assumption: `${p.units - newUnits} ${unit}s x ${usd(hourly)}/h x ${ctx.prices.hoursPerMonth} h. ${minBinds ? `The ${newUnits}-unit minimum is the binding constraint, so p95 load would land at about ${resultingP95}% of the smaller capacity (the ${target}% target would allow ${needed})` : `Sized for a ${target}% p95 target, which gives about ${resultingP95}% after rounding up to whole units`}; bursts above that are throttled (HTTP 429), so keep a pay-as-you-go deployment as spill-over. ${r.provider === 'aws' ? 'The model-unit price is a placeholder mid-range value: replace it with your contracted rate.' : ''}`.trim(),
         effort: 'medium',
         risk: 'medium',
         fix: r.provider === 'azure'

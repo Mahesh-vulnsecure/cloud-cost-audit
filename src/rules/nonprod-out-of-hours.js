@@ -26,7 +26,7 @@ export default {
         ...hits.slice(0, 5).map((r) => `${r.name} (${r.props.size}, env=${r.tags.env ?? r.tags.environment}): off-hours CPU ${r.metrics.offHoursCpuAvg}%`),
       ],
       monthlySaving: monthly * offShare,
-      assumption: `Run only Mon-Fri 08:00-20:00 (${hoursPerWeek} h/week), so ${Math.round(offShare * 100)}% of the compute bill disappears. Sized after any right-sizing finding is applied. Disks keep billing. Teams working across time zones or running nightly jobs may need a wider window.`,
+      assumption: `Run only ${hoursPerWeek} business hours a week (default Mon-Fri 08:00-20:00), so ${Math.round(offShare * 100)}% of the compute bill disappears. Sized after any right-sizing finding is applied. Disks keep billing. Teams working across time zones or running nightly jobs may need a wider window.`,
       effort: 'medium',
       risk: 'low',
       fix: provider === 'azure'

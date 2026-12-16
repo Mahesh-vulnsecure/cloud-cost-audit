@@ -106,8 +106,8 @@ code.i{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:12.5px}
         <span class="badges"><span class="b cloud">azure</span><span class="b medium" title="Effort">effort medium</span><span class="b medium" title="Risk">risk medium</span></span></span>
     </summary>
     <div class="body">
-      <h4>Evidence</h4><ul><li>gpt-4o (2024-11-20): 25 provisioned PTUs; utilisation average 8.5%, 95th percentile 17% over 30 days</li><li>Reducing to 15 PTUs keeps p95 near 70% utilisation</li><li>No commitment term: capacity can be changed</li></ul>
-      <h4>Estimated saving and assumption</h4><p style="margin:0">$7,300 per month ($87,600 a year). 10 PTUs x $1/h x 730 h. Sized so p95 load lands at 70% of the smaller capacity; bursts above that are throttled (HTTP 429), so keep a pay-as-you-go deployment as spill-over.</p>
+      <h4>Evidence</h4><ul><li>gpt-4o (2024-11-20): 25 provisioned PTUs; utilisation average 8.5%, 95th percentile 17% over 30 days</li><li>15 PTUs is the minimum deployable size, so it cannot go lower; p95 utilisation would be about 28% on 15 PTUs (7 would be needed for 70%)</li><li>No commitment term: capacity can be changed</li></ul>
+      <h4>Estimated saving and assumption</h4><p style="margin:0">$7,300 per month ($87,600 a year). 10 PTUs x $1/h x 730 h. The 15-unit minimum is the binding constraint, so p95 load would land at about 28% of the smaller capacity (the 70% target would allow 7); bursts above that are throttled (HTTP 429), so keep a pay-as-you-go deployment as spill-over.</p>
       <h4>The fix</h4><p style="margin:0 0 6px">Lower the provisioned capacity to 15 PTU and route overflow to a standard (pay-as-you-go) deployment.</p>
       <div class="fixbox"><button class="copy" type="button">Copy</button><pre>az cognitiveservices account deployment create -g rg-ai -n examplia-aoai --deployment-name chat-assistant-ptu --model-name gpt-4o --model-version 2024-11-20 --model-format OpenAI --sku-name ProvisionedManaged --sku-capacity 15</pre></div>
       <h4>Category and rule</h4><p style="margin:0" class="muted">AI spend &middot; <code class="i">ai-provisioned-underused</code> &middot; account 00000000-0000-0000-0000-000000000000</p>
@@ -279,7 +279,7 @@ az aks nodepool scale -g rg-aks-prod --cluster-name aks-prod-weu -n batchold --n
     <div class="body">
       <h4>Evidence</h4><ul><li>Retention never expires; target for production is 90 days</li><li>About 22000 GB stored, 40 GB/day ingested</li></ul>
       <h4>Estimated saving and assumption</h4><p style="margin:0">$552 per month ($6,624 a year). Stored volume falls from 22000 GB to about 3600 GB; CloudWatch Logs storage at $0.03/GB-month. Compliance or audit duties may require longer retention for security logs: archive those to cheap storage instead of deleting.</p>
-      <h4>The fix</h4><p style="margin:0 0 6px">Set the log group retention to 90 days (export anything compliance needs to S3 first).</p>
+      <h4>The fix</h4><p style="margin:0 0 6px">Set the log group retention to 90 days (CloudWatch only accepts fixed values) (export anything compliance needs to S3 first).</p>
       <div class="fixbox"><button class="copy" type="button">Copy</button><pre>aws logs put-retention-policy --log-group-name /aws/eks/eks-prod/cluster --retention-in-days 90 --region eu-west-1</pre></div>
       <h4>Category and rule</h4><p style="margin:0" class="muted">Observability &middot; <code class="i">log-retention-excess</code> &middot; account 123456789012</p>
     </div>
@@ -444,7 +444,7 @@ aws ec2 start-instances --instance-ids i-0a1b2c3d4e5f6b800 --region eu-west-1
     </summary>
     <div class="body">
       <h4>Evidence</h4><ul><li>6 VMs tagged non-production, running around the clock, combined $1,121.28/month</li><li>dev-app-01 (Standard_D4s_v5, env=dev): off-hours CPU 1.4%</li><li>dev-app-02 (Standard_D4s_v5, env=dev): off-hours CPU 1.4%</li><li>dev-app-03 (Standard_D4s_v5, env=dev): off-hours CPU 1.4%</li><li>qa-runner-01 (Standard_D8s_v5, env=qa): off-hours CPU 1.8%</li><li>qa-runner-02 (Standard_D8s_v5, env=qa): off-hours CPU 1.8%</li></ul>
-      <h4>Estimated saving and assumption</h4><p style="margin:0">$720.82 per month ($8,650 a year). Run only Mon-Fri 08:00-20:00 (60 h/week), so 64% of the compute bill disappears. Sized after any right-sizing finding is applied. Disks keep billing. Teams working across time zones or running nightly jobs may need a wider window.</p>
+      <h4>Estimated saving and assumption</h4><p style="margin:0">$720.82 per month ($8,650 a year). Run only 60 business hours a week (default Mon-Fri 08:00-20:00), so 64% of the compute bill disappears. Sized after any right-sizing finding is applied. Disks keep billing. Teams working across time zones or running nightly jobs may need a wider window.</p>
       <h4>The fix</h4><p style="margin:0 0 6px">Enable auto-shutdown on each VM and start them on weekday mornings from an Automation runbook or the Start/Stop VMs v2 solution.</p>
       <div class="fixbox"><button class="copy" type="button">Copy</button><pre>az vm auto-shutdown -g &lt;rg&gt; -n dev-app-01 --time 2000
 az vm auto-shutdown -g &lt;rg&gt; -n dev-app-02 --time 2000
@@ -468,7 +468,7 @@ az vm auto-shutdown -g &lt;rg&gt; -n qa-runner-02 --time 2000
     <div class="body">
       <h4>Evidence</h4><ul><li>Retention never expires; target for production is 90 days</li><li>About 9500 GB stored, 18 GB/day ingested</li></ul>
       <h4>Estimated saving and assumption</h4><p style="margin:0">$236.40 per month ($2,837 a year). Stored volume falls from 9500 GB to about 1620 GB; CloudWatch Logs storage at $0.03/GB-month. Compliance or audit duties may require longer retention for security logs: archive those to cheap storage instead of deleting.</p>
-      <h4>The fix</h4><p style="margin:0 0 6px">Set the log group retention to 90 days (export anything compliance needs to S3 first).</p>
+      <h4>The fix</h4><p style="margin:0 0 6px">Set the log group retention to 90 days (CloudWatch only accepts fixed values) (export anything compliance needs to S3 first).</p>
       <div class="fixbox"><button class="copy" type="button">Copy</button><pre>aws logs put-retention-policy --log-group-name /aws/lambda/ingest-events --retention-in-days 90 --region eu-west-1</pre></div>
       <h4>Category and rule</h4><p style="margin:0" class="muted">Observability &middot; <code class="i">log-retention-excess</code> &middot; account 123456789012</p>
     </div>
@@ -693,7 +693,7 @@ az acr config retention update -r examplialabsacr --status enabled --days 14 --t
     </summary>
     <div class="body">
       <h4>Evidence</h4><ul><li>6 VMs tagged non-production, running around the clock, combined $401.80/month</li><li>dev-svc-1 (m5.xlarge, env=dev): off-hours CPU 1.1%</li><li>dev-svc-2 (m5.xlarge, env=dev): off-hours CPU 1.1%</li><li>dev-svc-3 (m5.xlarge, env=dev): off-hours CPU 1.1%</li><li>dev-svc-4 (m5.xlarge, env=dev): off-hours CPU 1.1%</li><li>test-int-1 (t3.large, env=test): off-hours CPU 0.9%</li></ul>
-      <h4>Estimated saving and assumption</h4><p style="margin:0">$258.30 per month ($3,100 a year). Run only Mon-Fri 08:00-20:00 (60 h/week), so 64% of the compute bill disappears. Sized after any right-sizing finding is applied. Disks keep billing. Teams working across time zones or running nightly jobs may need a wider window.</p>
+      <h4>Estimated saving and assumption</h4><p style="margin:0">$258.30 per month ($3,100 a year). Run only 60 business hours a week (default Mon-Fri 08:00-20:00), so 64% of the compute bill disappears. Sized after any right-sizing finding is applied. Disks keep billing. Teams working across time zones or running nightly jobs may need a wider window.</p>
       <h4>The fix</h4><p style="margin:0 0 6px">Tag the instances and let AWS Instance Scheduler or EventBridge Scheduler stop them at 20:00 and start them at 08:00 on weekdays.</p>
       <div class="fixbox"><button class="copy" type="button">Copy</button><pre>aws ec2 create-tags --resources i-0a1b2c3d4e5f77000 --tags Key=Schedule,Value=office-hours --region eu-west-1
 aws ec2 create-tags --resources i-0a1b2c3d4e5f79000 --tags Key=Schedule,Value=office-hours --region eu-west-1
@@ -753,7 +753,7 @@ aws ec2 create-tags --resources i-0a1b2c3d4e5f7f000 --tags Key=Schedule,Value=of
     <div class="body">
       <h4>Evidence</h4><ul><li>Retention 365 days; target for non-production is 30 days</li><li>About 2100 GB stored, 6 GB/day ingested</li></ul>
       <h4>Estimated saving and assumption</h4><p style="margin:0">$57.60 per month ($691 a year). Stored volume falls from 2100 GB to about 180 GB; CloudWatch Logs storage at $0.03/GB-month. Compliance or audit duties may require longer retention for security logs: archive those to cheap storage instead of deleting.</p>
-      <h4>The fix</h4><p style="margin:0 0 6px">Set the log group retention to 30 days (export anything compliance needs to S3 first).</p>
+      <h4>The fix</h4><p style="margin:0 0 6px">Set the log group retention to 30 days (CloudWatch only accepts fixed values) (export anything compliance needs to S3 first).</p>
       <div class="fixbox"><button class="copy" type="button">Copy</button><pre>aws logs put-retention-policy --log-group-name /app/dev/debug --retention-in-days 30 --region eu-west-1</pre></div>
       <h4>Category and rule</h4><p style="margin:0" class="muted">Observability &middot; <code class="i">log-retention-excess</code> &middot; account 123456789012</p>
     </div>
@@ -1077,7 +1077,7 @@ az acr config retention update -r examplialabsdevacr --status enabled --days 14 
     <ul>
       <li><strong>Read-only.</strong> The collectors only call list, describe and get operations and never change anything. The exact minimal role or policy is documented in <code class="i">docs/PERMISSIONS.md</code>.</li>
       <li><strong>Inventory and metrics.</strong> 293 resources across 2 accounts; CPU and utilisation metrics summarised over 30 days.</li>
-      <li><strong>Prices.</strong> Price table <code class="i">2026.12-r1</code> dated 2026-12-16, USD. Rounded list prices (pay-as-you-go, US East / East US) transcribed by the maintainer from the public Azure and AWS pricing pages. They are NOT fetched live and were not re-verified against a billing account. Treat every figure as indicative (+/-15%) and re-check against the current pricing pages and the client&#39;s own rates before quoting a saving. Discounts (EA, MACC, EDP, PPA) are not modelled.</li>
+      <li><strong>Prices.</strong> Price table <code class="i">2026.12-r1</code> dated 2026-12-16, USD. Indicative, rounded pay-as-you-go list-price figures (US East / East US) entered from the maintainer&#39;s recollection of the public Azure and AWS pricing pages. They have NOT yet been verified against those pages or a billing account, and they are not fetched live. Verify every figure before use. Treat every figure as indicative (+/-15%) and re-check against the current pricing pages and the client&#39;s own rates before quoting a saving. Discounts (EA, MACC, EDP, PPA) are not modelled.</li>
       <li><strong>Ranking.</strong> Monthly saving divided by effort weight (low 1, medium 3, high 8), divided by a small risk factor (1, 1.25, 1.6).</li>
     </ul>
     <h3>What this report does not do</h3>
