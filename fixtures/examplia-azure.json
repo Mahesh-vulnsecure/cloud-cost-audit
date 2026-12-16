@@ -1,0 +1,1816 @@
+{
+  "meta": {
+    "provider": "azure",
+    "account": "00000000-0000-0000-0000-000000000000",
+    "label": "Examplia Labs: Azure subscription (synthetic)",
+    "synthetic": true,
+    "notice": "SYNTHETIC DATA. Examplia Labs is a fictional company; every resource, id and number below was invented for demonstration. Nothing was read from a real cloud account.",
+    "collectedAt": "2026-12-01T09:00:00Z",
+    "windowDays": 30,
+    "source": "fixture",
+    "commitments": {
+      "reservationCount": 1,
+      "savingsPlanCount": 0,
+      "coveragePct": 14
+    }
+  },
+  "resources": [
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "prod",
+        "owner": "platform"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-app/providers/Microsoft.Compute/virtualMachines/app-api-01",
+      "name": "app-api-01",
+      "type": "vm",
+      "props": {
+        "size": "Standard_D8s_v5",
+        "state": "running",
+        "runningDays": 410,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 128,
+        "osDiskSku": "Premium_LRS"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 10,
+        "cpuP95": 24,
+        "cpuMax": 51,
+        "offHoursCpuAvg": 8
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "prod",
+        "owner": "platform"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-app/providers/Microsoft.Compute/virtualMachines/app-api-02",
+      "name": "app-api-02",
+      "type": "vm",
+      "props": {
+        "size": "Standard_D8s_v5",
+        "state": "running",
+        "runningDays": 410,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 128,
+        "osDiskSku": "Premium_LRS"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 11,
+        "cpuP95": 26,
+        "cpuMax": 51,
+        "offHoursCpuAvg": 8
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "prod",
+        "owner": "platform"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-app/providers/Microsoft.Compute/virtualMachines/app-api-03",
+      "name": "app-api-03",
+      "type": "vm",
+      "props": {
+        "size": "Standard_D8s_v5",
+        "state": "running",
+        "runningDays": 410,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 128,
+        "osDiskSku": "Premium_LRS"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 12,
+        "cpuP95": 28,
+        "cpuMax": 51,
+        "offHoursCpuAvg": 8
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "prod",
+        "owner": "platform"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-app/providers/Microsoft.Compute/virtualMachines/app-api-04",
+      "name": "app-api-04",
+      "type": "vm",
+      "props": {
+        "size": "Standard_D8s_v5",
+        "state": "running",
+        "runningDays": 410,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 128,
+        "osDiskSku": "Premium_LRS"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 13,
+        "cpuP95": 30,
+        "cpuMax": 51,
+        "offHoursCpuAvg": 8
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "prod",
+        "owner": "data"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-data/providers/Microsoft.Compute/virtualMachines/sql-primary-01",
+      "name": "sql-primary-01",
+      "type": "vm",
+      "props": {
+        "size": "Standard_E16s_v5",
+        "state": "running",
+        "runningDays": 520,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 256,
+        "osDiskSku": "Premium_LRS",
+        "dataDiskGb": 2048,
+        "dataDiskSku": "Premium_LRS"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 41,
+        "cpuP95": 63,
+        "cpuMax": 88,
+        "offHoursCpuAvg": 30
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "prod",
+        "owner": "data"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-data/providers/Microsoft.Compute/virtualMachines/sql-replica-01",
+      "name": "sql-replica-01",
+      "type": "vm",
+      "props": {
+        "size": "Standard_E16s_v5",
+        "state": "running",
+        "runningDays": 520,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 256,
+        "osDiskSku": "Premium_LRS",
+        "dataDiskGb": 2048,
+        "dataDiskSku": "Premium_LRS"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 34,
+        "cpuP95": 58,
+        "cpuMax": 80,
+        "offHoursCpuAvg": 26
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "prod",
+        "owner": "data"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-data/providers/Microsoft.Compute/virtualMachines/etl-nightly-01",
+      "name": "etl-nightly-01",
+      "type": "vm",
+      "props": {
+        "size": "Standard_D16s_v5",
+        "state": "running",
+        "runningDays": 380,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 128,
+        "osDiskSku": "Premium_LRS"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 6.2,
+        "cpuP95": 71,
+        "cpuMax": 96,
+        "offHoursCpuAvg": 14
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "prod",
+        "owner": "unknown"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Compute/virtualMachines/jump-old-01",
+      "name": "jump-old-01",
+      "type": "vm",
+      "props": {
+        "size": "Standard_D4s_v5",
+        "state": "running",
+        "runningDays": 700,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 128,
+        "osDiskSku": "Premium_LRS"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 0.6,
+        "cpuP95": 1.9,
+        "cpuMax": 7,
+        "offHoursCpuAvg": 0.5
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "owner": "unknown"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Compute/virtualMachines/legacy-report-02",
+      "name": "legacy-report-02",
+      "type": "vm",
+      "props": {
+        "size": "Standard_D8s_v5",
+        "state": "running",
+        "runningDays": 640,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 128,
+        "osDiskSku": "Premium_LRS"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 1.1,
+        "cpuP95": 2.8,
+        "cpuMax": 9,
+        "offHoursCpuAvg": 1
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "dev",
+        "owner": "engineering"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.Compute/virtualMachines/dev-app-01",
+      "name": "dev-app-01",
+      "type": "vm",
+      "props": {
+        "size": "Standard_D4s_v5",
+        "state": "running",
+        "runningDays": 200,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 128,
+        "osDiskSku": "Premium_LRS"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 11,
+        "cpuP95": 38,
+        "cpuMax": 70,
+        "offHoursCpuAvg": 1.4
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "dev",
+        "owner": "engineering"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.Compute/virtualMachines/dev-app-02",
+      "name": "dev-app-02",
+      "type": "vm",
+      "props": {
+        "size": "Standard_D4s_v5",
+        "state": "running",
+        "runningDays": 200,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 128,
+        "osDiskSku": "Premium_LRS"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 11,
+        "cpuP95": 38,
+        "cpuMax": 70,
+        "offHoursCpuAvg": 1.4
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "dev",
+        "owner": "engineering"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.Compute/virtualMachines/dev-app-03",
+      "name": "dev-app-03",
+      "type": "vm",
+      "props": {
+        "size": "Standard_D4s_v5",
+        "state": "running",
+        "runningDays": 200,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 128,
+        "osDiskSku": "Premium_LRS"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 11,
+        "cpuP95": 38,
+        "cpuMax": 70,
+        "offHoursCpuAvg": 1.4
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "qa",
+        "owner": "engineering"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.Compute/virtualMachines/qa-runner-01",
+      "name": "qa-runner-01",
+      "type": "vm",
+      "props": {
+        "size": "Standard_D8s_v5",
+        "state": "running",
+        "runningDays": 180,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 128,
+        "osDiskSku": "Premium_LRS"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 14,
+        "cpuP95": 45,
+        "cpuMax": 80,
+        "offHoursCpuAvg": 1.8
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "qa",
+        "owner": "engineering"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.Compute/virtualMachines/qa-runner-02",
+      "name": "qa-runner-02",
+      "type": "vm",
+      "props": {
+        "size": "Standard_D8s_v5",
+        "state": "running",
+        "runningDays": 180,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 128,
+        "osDiskSku": "Premium_LRS"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 14,
+        "cpuP95": 45,
+        "cpuMax": 80,
+        "offHoursCpuAvg": 1.8
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "staging",
+        "owner": "platform"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.Compute/virtualMachines/staging-web-01",
+      "name": "staging-web-01",
+      "type": "vm",
+      "props": {
+        "size": "Standard_D8s_v5",
+        "state": "running",
+        "runningDays": 260,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 128,
+        "osDiskSku": "Premium_LRS"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 10,
+        "cpuP95": 30,
+        "cpuMax": 62,
+        "offHoursCpuAvg": 2.1
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "dev",
+        "owner": "engineering"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.Compute/virtualMachines/dev-sandbox-01",
+      "name": "dev-sandbox-01",
+      "type": "vm",
+      "props": {
+        "size": "Standard_D4s_v5",
+        "state": "running",
+        "runningDays": 90,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 128,
+        "osDiskSku": "Premium_LRS",
+        "schedule": "auto-shutdown 20:00"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 7,
+        "cpuP95": 25,
+        "cpuMax": 60,
+        "offHoursCpuAvg": 0.4
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "dev",
+        "owner": "engineering"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.Compute/virtualMachines/build-agent-03",
+      "name": "build-agent-03",
+      "type": "vm",
+      "props": {
+        "size": "Standard_D8s_v5",
+        "state": "stopped",
+        "runningDays": 300,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 128,
+        "osDiskSku": "Premium_LRS",
+        "stoppedDays": 21
+      },
+      "metrics": null
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "dev",
+        "owner": "former-employee"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Compute/virtualMachines/poc-vision-01",
+      "name": "poc-vision-01",
+      "type": "vm",
+      "props": {
+        "size": "Standard_D16s_v5",
+        "state": "deallocated",
+        "runningDays": 300,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 512,
+        "osDiskSku": "Premium_LRS",
+        "stoppedDays": 134,
+        "dataDiskGb": 1024,
+        "dataDiskSku": "Premium_LRS"
+      },
+      "metrics": null
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "dev",
+        "owner": "platform"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.Compute/virtualMachines/ci-spot-01",
+      "name": "ci-spot-01",
+      "type": "vm",
+      "props": {
+        "size": "Standard_D8s_v5",
+        "state": "running",
+        "runningDays": 120,
+        "pricing": "spot",
+        "os": "linux",
+        "osDiskGb": 128,
+        "osDiskSku": "Premium_LRS"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 35,
+        "cpuP95": 80,
+        "cpuMax": 97,
+        "offHoursCpuAvg": 20
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "owner": "data"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-data/providers/Microsoft.Compute/disks/sql-old-data-disk",
+      "name": "sql-old-data-disk",
+      "type": "disk",
+      "props": {
+        "sizeGb": 2048,
+        "sku": "Premium_LRS",
+        "attached": false,
+        "unattachedDays": 212,
+        "ageDays": 302
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Compute/disks/poc-vision-data-1",
+      "name": "poc-vision-data-1",
+      "type": "disk",
+      "props": {
+        "sizeGb": 1024,
+        "sku": "Premium_LRS",
+        "attached": false,
+        "unattachedDays": 134,
+        "ageDays": 224
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Compute/disks/poc-vision-data-2",
+      "name": "poc-vision-data-2",
+      "type": "disk",
+      "props": {
+        "sizeGb": 1024,
+        "sku": "Premium_LRS",
+        "attached": false,
+        "unattachedDays": 134,
+        "ageDays": 224
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Compute/disks/migration-scratch-01",
+      "name": "migration-scratch-01",
+      "type": "disk",
+      "props": {
+        "sizeGb": 512,
+        "sku": "Premium_LRS",
+        "attached": false,
+        "unattachedDays": 301,
+        "ageDays": 391
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.Compute/disks/dev-app-old-os",
+      "name": "dev-app-old-os",
+      "type": "disk",
+      "props": {
+        "sizeGb": 128,
+        "sku": "Premium_LRS",
+        "attached": false,
+        "unattachedDays": 66,
+        "ageDays": 156
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.Compute/disks/qa-runner-data-old",
+      "name": "qa-runner-data-old",
+      "type": "disk",
+      "props": {
+        "sizeGb": 512,
+        "sku": "StandardSSD_LRS",
+        "attached": false,
+        "unattachedDays": 48,
+        "ageDays": 138
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.Compute/disks/ci-cache-disk-1",
+      "name": "ci-cache-disk-1",
+      "type": "disk",
+      "props": {
+        "sizeGb": 256,
+        "sku": "StandardSSD_LRS",
+        "attached": false,
+        "unattachedDays": 90,
+        "ageDays": 180
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.Compute/disks/ci-cache-disk-2",
+      "name": "ci-cache-disk-2",
+      "type": "disk",
+      "props": {
+        "sizeGb": 256,
+        "sku": "StandardSSD_LRS",
+        "attached": false,
+        "unattachedDays": 90,
+        "ageDays": 180
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-shared/providers/Microsoft.Compute/disks/backup-staging-tmp",
+      "name": "backup-staging-tmp",
+      "type": "disk",
+      "props": {
+        "sizeGb": 1024,
+        "sku": "Standard_LRS",
+        "attached": false,
+        "unattachedDays": 400,
+        "ageDays": 490
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.Compute/disks/new-detached-disk",
+      "name": "new-detached-disk",
+      "type": "disk",
+      "props": {
+        "sizeGb": 128,
+        "sku": "Premium_LRS",
+        "attached": false,
+        "unattachedDays": 2,
+        "ageDays": 92
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "prod"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-app/providers/Microsoft.Compute/disks/app-api-01-osdisk",
+      "name": "app-api-01-osdisk",
+      "type": "disk",
+      "props": {
+        "sizeGb": 128,
+        "sku": "Premium_LRS",
+        "attached": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-001",
+      "name": "snap-001",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 256,
+        "storedGb": 70,
+        "ageDays": 129,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-002",
+      "name": "snap-002",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 384,
+        "storedGb": 100,
+        "ageDays": 138,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-003",
+      "name": "snap-003",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 512,
+        "storedGb": 130,
+        "ageDays": 147,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-004",
+      "name": "snap-004",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 640,
+        "storedGb": 160,
+        "ageDays": 156,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-005",
+      "name": "snap-005",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 768,
+        "storedGb": 190,
+        "ageDays": 165,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-006",
+      "name": "snap-006",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 128,
+        "storedGb": 220,
+        "ageDays": 174,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-007",
+      "name": "snap-007",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 256,
+        "storedGb": 40,
+        "ageDays": 183,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-008",
+      "name": "snap-008",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 384,
+        "storedGb": 70,
+        "ageDays": 192,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-009",
+      "name": "snap-009",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 512,
+        "storedGb": 100,
+        "ageDays": 201,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-010",
+      "name": "snap-010",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 640,
+        "storedGb": 130,
+        "ageDays": 210,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "retain": "legal-hold"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-011",
+      "name": "snap-011",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 768,
+        "storedGb": 160,
+        "ageDays": 219,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-012",
+      "name": "snap-012",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 128,
+        "storedGb": 190,
+        "ageDays": 228,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-013",
+      "name": "snap-013",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 256,
+        "storedGb": 220,
+        "ageDays": 237,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-014",
+      "name": "snap-014",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 384,
+        "storedGb": 40,
+        "ageDays": 246,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-015",
+      "name": "snap-015",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 512,
+        "storedGb": 70,
+        "ageDays": 255,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-016",
+      "name": "snap-016",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 640,
+        "storedGb": 100,
+        "ageDays": 264,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-017",
+      "name": "snap-017",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 768,
+        "storedGb": 130,
+        "ageDays": 273,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-018",
+      "name": "snap-018",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 128,
+        "storedGb": 160,
+        "ageDays": 282,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-019",
+      "name": "snap-019",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 256,
+        "storedGb": 190,
+        "ageDays": 291,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-020",
+      "name": "snap-020",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 384,
+        "storedGb": 220,
+        "ageDays": 300,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-021",
+      "name": "snap-021",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 512,
+        "storedGb": 40,
+        "ageDays": 309,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "retain": "legal-hold"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-022",
+      "name": "snap-022",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 640,
+        "storedGb": 70,
+        "ageDays": 318,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-023",
+      "name": "snap-023",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 768,
+        "storedGb": 100,
+        "ageDays": 327,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-024",
+      "name": "snap-024",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 128,
+        "storedGb": 130,
+        "ageDays": 336,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-025",
+      "name": "snap-025",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 256,
+        "storedGb": 160,
+        "ageDays": 345,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-026",
+      "name": "snap-026",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 384,
+        "storedGb": 190,
+        "ageDays": 354,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-027",
+      "name": "snap-027",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 512,
+        "storedGb": 220,
+        "ageDays": 363,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-028",
+      "name": "snap-028",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 640,
+        "storedGb": 40,
+        "ageDays": 372,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-029",
+      "name": "snap-029",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 768,
+        "storedGb": 70,
+        "ageDays": 381,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-030",
+      "name": "snap-030",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 128,
+        "storedGb": 100,
+        "ageDays": 390,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-031",
+      "name": "snap-031",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 256,
+        "storedGb": 130,
+        "ageDays": 399,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-032",
+      "name": "snap-032",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 384,
+        "storedGb": 160,
+        "ageDays": 408,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "retain": "legal-hold"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-033",
+      "name": "snap-033",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 512,
+        "storedGb": 190,
+        "ageDays": 417,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-034",
+      "name": "snap-034",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 640,
+        "storedGb": 220,
+        "ageDays": 426,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-035",
+      "name": "snap-035",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 768,
+        "storedGb": 40,
+        "ageDays": 435,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-036",
+      "name": "snap-036",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 128,
+        "storedGb": 70,
+        "ageDays": 444,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-037",
+      "name": "snap-037",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 256,
+        "storedGb": 100,
+        "ageDays": 453,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/snap-038",
+      "name": "snap-038",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 384,
+        "storedGb": 130,
+        "ageDays": 462,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/recent-1",
+      "name": "recent-1",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 256,
+        "storedGb": 60,
+        "ageDays": 6,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/recent-2",
+      "name": "recent-2",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 256,
+        "storedGb": 60,
+        "ageDays": 7,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/recent-3",
+      "name": "recent-3",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 256,
+        "storedGb": 60,
+        "ageDays": 8,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/recent-4",
+      "name": "recent-4",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 256,
+        "storedGb": 60,
+        "ageDays": 9,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/recent-5",
+      "name": "recent-5",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 256,
+        "storedGb": 60,
+        "ageDays": 10,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Compute/snapshots/recent-6",
+      "name": "recent-6",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 256,
+        "storedGb": 60,
+        "ageDays": 11,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/publicIPAddresses/pip-old-vpn",
+      "name": "pip-old-vpn",
+      "type": "public_ip",
+      "props": {
+        "sku": "Standard",
+        "address": "203.0.113.84",
+        "associated": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/publicIPAddresses/pip-poc-1",
+      "name": "pip-poc-1",
+      "type": "public_ip",
+      "props": {
+        "sku": "Standard",
+        "address": "203.0.113.85",
+        "associated": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/publicIPAddresses/pip-poc-2",
+      "name": "pip-poc-2",
+      "type": "public_ip",
+      "props": {
+        "sku": "Standard",
+        "address": "203.0.113.86",
+        "associated": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/publicIPAddresses/pip-migration",
+      "name": "pip-migration",
+      "type": "public_ip",
+      "props": {
+        "sku": "Standard",
+        "address": "203.0.113.87",
+        "associated": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/publicIPAddresses/pip-test-lb",
+      "name": "pip-test-lb",
+      "type": "public_ip",
+      "props": {
+        "sku": "Standard",
+        "address": "203.0.113.88",
+        "associated": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/publicIPAddresses/pip-ci-old",
+      "name": "pip-ci-old",
+      "type": "public_ip",
+      "props": {
+        "sku": "Standard",
+        "address": "203.0.113.89",
+        "associated": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/publicIPAddresses/pip-demo-2023",
+      "name": "pip-demo-2023",
+      "type": "public_ip",
+      "props": {
+        "sku": "Standard",
+        "address": "203.0.113.90",
+        "associated": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/publicIPAddresses/pip-unused-aks",
+      "name": "pip-unused-aks",
+      "type": "public_ip",
+      "props": {
+        "sku": "Standard",
+        "address": "203.0.113.91",
+        "associated": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/publicIPAddresses/pip-appgw-old",
+      "name": "pip-appgw-old",
+      "type": "public_ip",
+      "props": {
+        "sku": "Standard",
+        "address": "203.0.113.92",
+        "associated": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-app/providers/Microsoft.Network/publicIPAddresses/pip-app-gateway-prod",
+      "name": "pip-app-gateway-prod",
+      "type": "public_ip",
+      "props": {
+        "sku": "Standard",
+        "address": "203.0.113.93",
+        "associated": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-app/providers/Microsoft.Network/publicIPAddresses/pip-prod-egress",
+      "name": "pip-prod-egress",
+      "type": "public_ip",
+      "props": {
+        "sku": "Standard",
+        "address": "203.0.113.94",
+        "associated": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/loadBalancers/lb-poc-vision",
+      "name": "lb-poc-vision",
+      "type": "load_balancer",
+      "props": {
+        "kind": "standard",
+        "backendCount": 0,
+        "requestsPerDay": 0,
+        "createdDaysAgo": 500
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/loadBalancers/lb-migration-test",
+      "name": "lb-migration-test",
+      "type": "load_balancer",
+      "props": {
+        "kind": "standard",
+        "backendCount": 0,
+        "requestsPerDay": 0,
+        "createdDaysAgo": 310
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/applicationGateways/agw-old-portal",
+      "name": "agw-old-portal",
+      "type": "load_balancer",
+      "props": {
+        "kind": "applicationGateway",
+        "backendCount": 0,
+        "requestsPerDay": 3,
+        "createdDaysAgo": 640
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-app/providers/Microsoft.Network/applicationGateways/agw-prod-main",
+      "name": "agw-prod-main",
+      "type": "load_balancer",
+      "props": {
+        "kind": "applicationGateway",
+        "backendCount": 4,
+        "requestsPerDay": 2400000,
+        "createdDaysAgo": 600
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-shared/providers/Microsoft.ContainerRegistry/registries/examplialabsacr",
+      "name": "examplialabsacr",
+      "type": "container_registry",
+      "props": {
+        "sku": "Standard",
+        "totalGb": 1850,
+        "imageCount": 14200,
+        "untaggedGb": 760,
+        "staleGb": 420,
+        "retentionPolicy": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.ContainerRegistry/registries/examplialabsdevacr",
+      "name": "examplialabsdevacr",
+      "type": "container_registry",
+      "props": {
+        "sku": "Basic",
+        "totalGb": 210,
+        "imageCount": 3100,
+        "untaggedGb": 140,
+        "staleGb": 30,
+        "retentionPolicy": false
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-shared/providers/Microsoft.ContainerRegistry/registries/examplialabsprodacr",
+      "name": "examplialabsprodacr",
+      "type": "container_registry",
+      "props": {
+        "sku": "Premium",
+        "totalGb": 640,
+        "imageCount": 5200,
+        "untaggedGb": 10,
+        "staleGb": 20,
+        "retentionPolicy": true
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-shared/providers/Microsoft.Storage/storageAccounts/examplialogsarchive",
+      "name": "examplialogsarchive",
+      "type": "object_store",
+      "props": {
+        "sizeGb": 61000,
+        "tier": "hot",
+        "hasLifecycle": false,
+        "coldFraction": 0.78
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-data/providers/Microsoft.Storage/storageAccounts/examplialabsmldata",
+      "name": "examplialabsmldata",
+      "type": "object_store",
+      "props": {
+        "sizeGb": 24500,
+        "tier": "hot",
+        "hasLifecycle": false,
+        "coldFraction": 0.55
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Storage/storageAccounts/examplialabsbackups",
+      "name": "examplialabsbackups",
+      "type": "object_store",
+      "props": {
+        "sizeGb": 38000,
+        "tier": "hot",
+        "hasLifecycle": false,
+        "coldFraction": null
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-app/providers/Microsoft.Storage/storageAccounts/examplialabsassets",
+      "name": "examplialabsassets",
+      "type": "object_store",
+      "props": {
+        "sizeGb": 420,
+        "tier": "hot",
+        "hasLifecycle": true,
+        "coldFraction": 0.2
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.Storage/storageAccounts/examplialabsscratch",
+      "name": "examplialabsscratch",
+      "type": "object_store",
+      "props": {
+        "sizeGb": 60,
+        "tier": "hot",
+        "hasLifecycle": false,
+        "coldFraction": null
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-aks-prod/providers/Microsoft.ContainerService/managedClusters/aks-prod-weu/agentPools/system",
+      "name": "system",
+      "type": "k8s_node_pool",
+      "props": {
+        "clusterName": "aks-prod-weu",
+        "poolName": "system",
+        "vmSize": "Standard_D4s_v5",
+        "nodeCount": 3,
+        "mode": "System",
+        "podCount": 14,
+        "autoscale": false
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 22,
+        "cpuP95": 40,
+        "cpuMax": 60,
+        "offHoursCpuAvg": 18
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-aks-prod/providers/Microsoft.ContainerService/managedClusters/aks-prod-weu/agentPools/apps",
+      "name": "apps",
+      "type": "k8s_node_pool",
+      "props": {
+        "clusterName": "aks-prod-weu",
+        "poolName": "apps",
+        "vmSize": "Standard_D8s_v5",
+        "nodeCount": 6,
+        "mode": "User",
+        "podCount": 48,
+        "autoscale": true,
+        "minCount": 4
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 44,
+        "cpuP95": 66,
+        "cpuMax": 85,
+        "offHoursCpuAvg": 33
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-aks-prod/providers/Microsoft.ContainerService/managedClusters/aks-prod-weu/agentPools/gpuold",
+      "name": "gpuold",
+      "type": "k8s_node_pool",
+      "props": {
+        "clusterName": "aks-prod-weu",
+        "poolName": "gpuold",
+        "vmSize": "Standard_D16s_v5",
+        "nodeCount": 3,
+        "mode": "User",
+        "podCount": 0,
+        "autoscale": false
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 1.2,
+        "cpuP95": 2.4,
+        "cpuMax": 6,
+        "offHoursCpuAvg": 1.1
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {},
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-aks-prod/providers/Microsoft.ContainerService/managedClusters/aks-prod-weu/agentPools/batchold",
+      "name": "batchold",
+      "type": "k8s_node_pool",
+      "props": {
+        "clusterName": "aks-prod-weu",
+        "poolName": "batchold",
+        "vmSize": "Standard_E8s_v5",
+        "nodeCount": 2,
+        "mode": "User",
+        "podCount": null,
+        "autoscale": false
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 1.8,
+        "cpuP95": 3.9,
+        "cpuMax": 11,
+        "offHoursCpuAvg": 1.5
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "prod"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-shared/providers/Microsoft.OperationalInsights/workspaces/law-prod-central",
+      "name": "law-prod-central",
+      "type": "log_store",
+      "props": {
+        "retentionDays": 365,
+        "ingestGbPerDay": 25,
+        "storedGb": 9125
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "dev"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.OperationalInsights/workspaces/law-dev",
+      "name": "law-dev",
+      "type": "log_store",
+      "props": {
+        "retentionDays": 180,
+        "ingestGbPerDay": 12,
+        "storedGb": 2160
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "prod"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-shared/providers/Microsoft.OperationalInsights/workspaces/law-security",
+      "name": "law-security",
+      "type": "log_store",
+      "props": {
+        "retentionDays": 90,
+        "ingestGbPerDay": 8,
+        "storedGb": 720
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "prod"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-ai/providers/Microsoft.CognitiveServices/accounts/examplia-aoai/deployments/chat-assistant-ptu",
+      "name": "chat-assistant-ptu",
+      "type": "ai_deployment",
+      "props": {
+        "billing": "provisioned",
+        "model": "gpt-4o (2024-11-20)",
+        "modelName": "gpt-4o",
+        "modelVersion": "2024-11-20",
+        "accountName": "examplia-aoai",
+        "units": 25,
+        "minUnits": 15,
+        "utilisationAvgPct": 8.5,
+        "utilisationP95Pct": 17,
+        "windowDays": 30
+      },
+      "metrics": {
+        "windowDays": 30
+      }
+    },
+    {
+      "provider": "azure",
+      "region": "westeurope",
+      "tags": {
+        "env": "prod"
+      },
+      "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-ai/providers/Microsoft.CognitiveServices/accounts/examplia-aoai/deployments/embeddings-paygo",
+      "name": "embeddings-paygo",
+      "type": "ai_deployment",
+      "props": {
+        "billing": "standard",
+        "model": "text-embedding-3-large",
+        "units": 0
+      }
+    }
+  ]
+}

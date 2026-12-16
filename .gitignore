@@ -1,0 +1,5 @@
+node_modules/
+cca-report/
+*.log
+.env
+.env.*

@@ -1,0 +1,1837 @@
+{
+  "tool": {
+    "name": "cloud-cost-audit",
+    "version": "0.1.0"
+  },
+  "generatedAt": "2026-12-16T12:52:40.339Z",
+  "synthetic": true,
+  "priceTable": {
+    "version": "2026.12-r1",
+    "date": "2026-12-16",
+    "currency": "USD",
+    "source": "Rounded list prices (pay-as-you-go, US East / East US) transcribed by the maintainer from the public Azure and AWS pricing pages. They are NOT fetched live and were not re-verified against a billing account. Treat every figure as indicative (+/-15%) and re-check against the current pricing pages and the client's own rates before quoting a saving. Discounts (EA, MACC, EDP, PPA) are not modelled."
+  },
+  "accounts": [
+    {
+      "provider": "aws",
+      "account": "123456789012",
+      "label": "Examplia Labs: AWS account (synthetic)",
+      "synthetic": true,
+      "collectedAt": "2026-12-01T09:00:00Z",
+      "windowDays": 30,
+      "resources": 187,
+      "skipped": []
+    },
+    {
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "label": "Examplia Labs: Azure subscription (synthetic)",
+      "synthetic": true,
+      "collectedAt": "2026-12-01T09:00:00Z",
+      "windowDays": 30,
+      "resources": 106,
+      "skipped": []
+    }
+  ],
+  "summary": {
+    "totalMonthlySaving": 22426.98,
+    "totalAnnualSaving": 269123.76,
+    "findingCount": 49,
+    "quickWinCount": 26,
+    "quickWinMonthlySaving": 5659.62,
+    "byCategory": [
+      {
+        "key": "AI spend",
+        "count": 1,
+        "monthlySaving": 7300
+      },
+      {
+        "key": "Compute",
+        "count": 15,
+        "monthlySaving": 4695.55
+      },
+      {
+        "key": "Containers",
+        "count": 8,
+        "monthlySaving": 3750.56
+      },
+      {
+        "key": "Storage",
+        "count": 8,
+        "monthlySaving": 2408.12
+      },
+      {
+        "key": "Orphaned resources",
+        "count": 10,
+        "monthlySaving": 1805.61
+      },
+      {
+        "key": "Observability",
+        "count": 5,
+        "monthlySaving": 1712.3
+      },
+      {
+        "key": "Commitments",
+        "count": 2,
+        "monthlySaving": 754.84
+      }
+    ],
+    "byProvider": [
+      {
+        "key": "azure",
+        "count": 23,
+        "monthlySaving": 15305.83
+      },
+      {
+        "key": "aws",
+        "count": 26,
+        "monthlySaving": 7121.15
+      }
+    ],
+    "accounts": [
+      {
+        "provider": "aws",
+        "account": "123456789012",
+        "label": "Examplia Labs: AWS account (synthetic)",
+        "resources": 187
+      },
+      {
+        "provider": "azure",
+        "account": "00000000-0000-0000-0000-000000000000",
+        "label": "Examplia Labs: Azure subscription (synthetic)",
+        "resources": 106
+      }
+    ],
+    "rulesRun": [
+      "ai-provisioned-underused",
+      "idle-compute",
+      "idle-load-balancer",
+      "log-retention-excess",
+      "missing-commitment",
+      "nonprod-out-of-hours",
+      "old-snapshot",
+      "orphaned-nodepool",
+      "oversized-compute",
+      "registry-bloat",
+      "stopped-compute",
+      "storage-no-lifecycle",
+      "unattached-disk",
+      "unused-public-ip"
+    ]
+  },
+  "findings": [
+    {
+      "ruleId": "ai-provisioned-underused",
+      "title": "Provisioned AI model capacity with low utilisation",
+      "category": "AI spend",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-ai/providers/Microsoft.CognitiveServices/accounts/examplia-aoai/deployments/chat-assistant-ptu",
+        "name": "chat-assistant-ptu",
+        "type": "ai_deployment",
+        "region": "westeurope"
+      },
+      "evidence": [
+        "gpt-4o (2024-11-20): 25 provisioned PTUs; utilisation average 8.5%, 95th percentile 17% over 30 days",
+        "Reducing to 15 PTUs keeps p95 near 70% utilisation",
+        "No commitment term: capacity can be changed"
+      ],
+      "monthlySaving": 7300,
+      "assumption": "10 PTUs x $1/h x 730 h. Sized so p95 load lands at 70% of the smaller capacity; bursts above that are throttled (HTTP 429), so keep a pay-as-you-go deployment as spill-over.",
+      "effort": "medium",
+      "risk": "medium",
+      "fix": {
+        "summary": "Lower the provisioned capacity to 15 PTU and route overflow to a standard (pay-as-you-go) deployment.",
+        "commands": [
+          "az cognitiveservices account deployment create -g rg-ai -n examplia-aoai --deployment-name chat-assistant-ptu --model-name gpt-4o --model-version 2024-11-20 --model-format OpenAI --sku-name ProvisionedManaged --sku-capacity 15"
+        ]
+      },
+      "priority": 1946.67,
+      "rank": 1
+    },
+    {
+      "ruleId": "orphaned-nodepool",
+      "title": "Kubernetes node pool with nothing scheduled",
+      "category": "Containers",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-aks-prod/providers/Microsoft.ContainerService/managedClusters/aks-prod-weu/agentPools/gpuold",
+        "name": "gpuold",
+        "type": "k8s_node_pool",
+        "region": "westeurope"
+      },
+      "evidence": [
+        "3 x Standard_D16s_v5 nodes in pool gpuold of cluster aks-prod-weu",
+        "Zero non-system pods scheduled on the pool",
+        "Autoscaler: off"
+      ],
+      "monthlySaving": 1681.92,
+      "assumption": "3 nodes x $560.64/month for Standard_D16s_v5, list price. Node OS disks are not counted.",
+      "effort": "low",
+      "risk": "medium",
+      "fix": {
+        "summary": "Confirm with kubectl that nothing is scheduled, scale the pool to zero, delete it after a grace period.",
+        "commands": [
+          "kubectl get pods -A -o wide | grep <node-name>",
+          "az aks nodepool scale -g rg-aks-prod --cluster-name aks-prod-weu -n gpuold --node-count 0   # autoscaler pools: az aks nodepool update --update-cluster-autoscaler --min-count 0"
+        ]
+      },
+      "priority": 1345.54,
+      "rank": 2
+    },
+    {
+      "ruleId": "orphaned-nodepool",
+      "title": "Kubernetes node pool with nothing scheduled",
+      "category": "Containers",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "arn:aws:eks:eu-west-1:123456789012:nodegroup/eks-prod/spot-experiments/c3d4e60ac800",
+        "name": "spot-experiments",
+        "type": "k8s_node_pool",
+        "region": "eu-west-1"
+      },
+      "evidence": [
+        "4 x c5.2xlarge nodes in pool spot-experiments of cluster eks-prod",
+        "Zero non-system pods scheduled on the pool",
+        "Autoscaler: off"
+      ],
+      "monthlySaving": 992.8,
+      "assumption": "4 nodes x $248.20/month for c5.2xlarge, list price. Node OS disks are not counted.",
+      "effort": "low",
+      "risk": "medium",
+      "fix": {
+        "summary": "Confirm with kubectl that nothing is scheduled, scale the node group to zero, delete it after a grace period.",
+        "commands": [
+          "kubectl get pods -A -o wide | grep <node-name>",
+          "aws eks update-nodegroup-config --cluster-name eks-prod --nodegroup-name spot-experiments --scaling-config minSize=0,desiredSize=0 --region eu-west-1"
+        ]
+      },
+      "priority": 794.24,
+      "rank": 3
+    },
+    {
+      "ruleId": "unattached-disk",
+      "title": "Unattached disks and volumes",
+      "category": "Orphaned resources",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "unattached-disks:00000000-0000-0000-0000-000000000000",
+        "name": "9 unattached disks (6,784 GB)",
+        "type": "disk",
+        "region": "multiple"
+      },
+      "evidence": [
+        "9 managed disks not attached to any VM, 6,784 GB provisioned",
+        "sql-old-data-disk: 2048 GB Premium_LRS, unattached 212 days, $270.34/month",
+        "poc-vision-data-1: 1024 GB Premium_LRS, unattached 134 days, $135.17/month",
+        "poc-vision-data-2: 1024 GB Premium_LRS, unattached 134 days, $135.17/month",
+        "migration-scratch-01: 512 GB Premium_LRS, unattached 301 days, $67.58/month",
+        "backup-staging-tmp: 1024 GB Standard_LRS, unattached 400 days, $46.08/month",
+        "...and 4 more"
+      ],
+      "monthlySaving": 748.04,
+      "assumption": "Sum of provisioned size x list price per GB-month for each disk's SKU; gross of the optional final snapshots (about a quarter of the disk price if kept, for 30 days).",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Take a final snapshot of each disk, keep it for 30 days, then delete the disk. Ask owners first for any disk with an owner tag.",
+        "commands": [
+          "az snapshot create -g rg-prod-data -n sql-old-data-disk-final --source \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-data/providers/Microsoft.Compute/disks/sql-old-data-disk\" --tags retain-until=<yyyy-mm-dd>",
+          "az disk delete --ids \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-data/providers/Microsoft.Compute/disks/sql-old-data-disk\" --yes",
+          "az snapshot create -g rg-legacy -n poc-vision-data-1-final --source \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Compute/disks/poc-vision-data-1\" --tags retain-until=<yyyy-mm-dd>",
+          "az disk delete --ids \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Compute/disks/poc-vision-data-1\" --yes",
+          "az snapshot create -g rg-legacy -n poc-vision-data-2-final --source \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Compute/disks/poc-vision-data-2\" --tags retain-until=<yyyy-mm-dd>",
+          "az disk delete --ids \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Compute/disks/poc-vision-data-2\" --yes",
+          "az snapshot create -g rg-legacy -n migration-scratch-01-final --source \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Compute/disks/migration-scratch-01\" --tags retain-until=<yyyy-mm-dd>",
+          "az disk delete --ids \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Compute/disks/migration-scratch-01\" --yes",
+          "az snapshot create -g rg-shared -n backup-staging-tmp-final --source \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-shared/providers/Microsoft.Compute/disks/backup-staging-tmp\" --tags retain-until=<yyyy-mm-dd>",
+          "az disk delete --ids \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-shared/providers/Microsoft.Compute/disks/backup-staging-tmp\" --yes",
+          "az snapshot create -g rg-dev -n qa-runner-data-old-final --source \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.Compute/disks/qa-runner-data-old\" --tags retain-until=<yyyy-mm-dd>",
+          "az disk delete --ids \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.Compute/disks/qa-runner-data-old\" --yes",
+          "# ...and 3 more: repeat for each remaining disk in the JSON report (resource ids are listed in the evidence of report.json)"
+        ]
+      },
+      "priority": 748.04,
+      "rank": 4
+    },
+    {
+      "ruleId": "unattached-disk",
+      "title": "Unattached disks and volumes",
+      "category": "Orphaned resources",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "unattached-disks:123456789012",
+        "name": "13 unattached volumes (7,808 GB)",
+        "type": "disk",
+        "region": "multiple"
+      },
+      "evidence": [
+        "13 EBS volumes not attached to any instance, 7,808 GB provisioned",
+        "vol-f90800: 2000 GB gp3, unattached 190 days, $160/month",
+        "vol-f9a000: 1000 GB io1, unattached 120 days, $125/month",
+        "vol-f8c800: 1000 GB gp2, unattached 340 days, $100/month",
+        "vol-f8e800: 1000 GB gp2, unattached 340 days, $100/month",
+        "vol-fa5800: 800 GB gp3, detach date not available, $64/month",
+        "...and 8 more"
+      ],
+      "monthlySaving": 733.8,
+      "assumption": "Sum of provisioned size x list price per GB-month for each disk's SKU; gross of the optional final snapshots (about a quarter of the disk price if kept, for 30 days).",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Take a final snapshot of each disk, keep it for 30 days, then delete the disk. Ask owners first for any disk with an owner tag.",
+        "commands": [
+          "aws ec2 create-snapshot --volume-id vol-0a1b2c3d4e5f90800 --description \"final-before-delete\" --region eu-west-1",
+          "aws ec2 delete-volume --volume-id vol-0a1b2c3d4e5f90800 --region eu-west-1",
+          "aws ec2 create-snapshot --volume-id vol-0a1b2c3d4e5f9a000 --description \"final-before-delete\" --region eu-west-1",
+          "aws ec2 delete-volume --volume-id vol-0a1b2c3d4e5f9a000 --region eu-west-1",
+          "aws ec2 create-snapshot --volume-id vol-0a1b2c3d4e5f8c800 --description \"final-before-delete\" --region eu-west-1",
+          "aws ec2 delete-volume --volume-id vol-0a1b2c3d4e5f8c800 --region eu-west-1",
+          "aws ec2 create-snapshot --volume-id vol-0a1b2c3d4e5f8e800 --description \"final-before-delete\" --region eu-west-1",
+          "aws ec2 delete-volume --volume-id vol-0a1b2c3d4e5f8e800 --region eu-west-1",
+          "aws ec2 create-snapshot --volume-id vol-0a1b2c3d4e5fa5800 --description \"final-before-delete\" --region eu-west-1",
+          "aws ec2 delete-volume --volume-id vol-0a1b2c3d4e5fa5800 --region eu-west-1",
+          "aws ec2 create-snapshot --volume-id vol-0a1b2c3d4e5f92800 --description \"final-before-delete\" --region eu-west-1",
+          "aws ec2 delete-volume --volume-id vol-0a1b2c3d4e5f92800 --region eu-west-1",
+          "# ...and 7 more: repeat for each remaining disk in the JSON report (resource ids are listed in the evidence of report.json)"
+        ]
+      },
+      "priority": 733.8,
+      "rank": 5
+    },
+    {
+      "ruleId": "storage-no-lifecycle",
+      "title": "Object storage with no lifecycle policy",
+      "category": "Storage",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "arn:aws:s3:::examplia-datalake-raw",
+        "name": "examplia-datalake-raw",
+        "type": "object_store",
+        "region": "eu-west-1"
+      },
+      "evidence": [
+        "92000 GB on standard, no lifecycle rule",
+        "72% of data not modified in 90+ days (from storage inventory)"
+      ],
+      "monthlySaving": 695.52,
+      "assumption": "66240 GB moved standard -> standardIa saves $0.01/GB-month at list price. Retrieval and early-deletion fees are not netted.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Add a lifecycle rule: Standard-IA after 90 days (or Intelligent-Tiering if access is unpredictable).",
+        "commands": [
+          "aws s3api put-bucket-lifecycle-configuration --bucket examplia-datalake-raw --lifecycle-configuration file://lifecycle.json   # rule: Transitions Days=90 StorageClass=STANDARD_IA"
+        ]
+      },
+      "priority": 695.52,
+      "rank": 6
+    },
+    {
+      "ruleId": "log-retention-excess",
+      "title": "Log retention longer than needed",
+      "category": "Observability",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-shared/providers/Microsoft.OperationalInsights/workspaces/law-prod-central",
+        "name": "law-prod-central",
+        "type": "log_store",
+        "region": "westeurope"
+      },
+      "evidence": [
+        "Retention 365 days; target for production is 90 days",
+        "About 9125 GB stored, 25 GB/day ingested"
+      ],
+      "monthlySaving": 687.5,
+      "assumption": "Stored volume falls from 9125 GB to about 2250 GB; retention beyond 31 days is billed at $0.10/GB-month. Compliance or audit duties may require longer retention for security logs: archive those to cheap storage instead of deleting.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Set workspace retention to 90 days (export anything compliance needs to a storage account first).",
+        "commands": [
+          "az monitor log-analytics workspace update -g rg-shared -n law-prod-central --retention-time 90"
+        ]
+      },
+      "priority": 687.5,
+      "rank": 7
+    },
+    {
+      "ruleId": "orphaned-nodepool",
+      "title": "Kubernetes node pool with nothing scheduled",
+      "category": "Containers",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-aks-prod/providers/Microsoft.ContainerService/managedClusters/aks-prod-weu/agentPools/batchold",
+        "name": "batchold",
+        "type": "k8s_node_pool",
+        "region": "westeurope"
+      },
+      "evidence": [
+        "2 x Standard_E8s_v5 nodes in pool batchold of cluster aks-prod-weu",
+        "Pod count not readable (no cluster API access); node CPU p95 3.9% over 30 days",
+        "Autoscaler: off"
+      ],
+      "monthlySaving": 735.84,
+      "assumption": "2 nodes x $367.92/month for Standard_E8s_v5, list price. Pod count is inferred from CPU, so verify with kubectl before scaling down. Node OS disks are not counted.",
+      "effort": "low",
+      "risk": "medium",
+      "fix": {
+        "summary": "Confirm with kubectl that nothing is scheduled, scale the pool to zero, delete it after a grace period.",
+        "commands": [
+          "kubectl get pods -A -o wide | grep <node-name>",
+          "az aks nodepool scale -g rg-aks-prod --cluster-name aks-prod-weu -n batchold --node-count 0   # autoscaler pools: az aks nodepool update --update-cluster-autoscaler --min-count 0"
+        ]
+      },
+      "priority": 588.67,
+      "rank": 8
+    },
+    {
+      "ruleId": "log-retention-excess",
+      "title": "Log retention longer than needed",
+      "category": "Observability",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "arn:aws:logs:eu-west-1:123456789012:log-group:/aws/eks/eks-prod/cluster",
+        "name": "/aws/eks/eks-prod/cluster",
+        "type": "log_store",
+        "region": "eu-west-1"
+      },
+      "evidence": [
+        "Retention never expires; target for production is 90 days",
+        "About 22000 GB stored, 40 GB/day ingested"
+      ],
+      "monthlySaving": 552,
+      "assumption": "Stored volume falls from 22000 GB to about 3600 GB; CloudWatch Logs storage at $0.03/GB-month. Compliance or audit duties may require longer retention for security logs: archive those to cheap storage instead of deleting.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Set the log group retention to 90 days (export anything compliance needs to S3 first).",
+        "commands": [
+          "aws logs put-retention-policy --log-group-name /aws/eks/eks-prod/cluster --retention-in-days 90 --region eu-west-1"
+        ]
+      },
+      "priority": 552,
+      "rank": 9
+    },
+    {
+      "ruleId": "old-snapshot",
+      "title": "Snapshots older than the retention window",
+      "category": "Storage",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "snapshots:123456789012",
+        "name": "116 snapshots older than 90 days",
+        "type": "snapshot",
+        "region": "multiple"
+      },
+      "evidence": [
+        "116 snapshots older than 90 days with no retain/keep tag, about 12976 GB billed",
+        "29 of them have a source disk that no longer exists",
+        "snap-fb5000: 140 days old, 100 GB",
+        "snap-fc6800: 185 days old, 200 GB",
+        "snap-fd8000: 230 days old, 300 GB",
+        "snap-fe9800: 275 days old, 400 GB"
+      ],
+      "monthlySaving": 648.8,
+      "assumption": "Billed size = reported incremental size, or 50% of provisioned size when not reported; $0.05/GB-month list price.",
+      "effort": "low",
+      "risk": "medium",
+      "fix": {
+        "summary": "List candidates, confirm with owners, delete. Use Data Lifecycle Manager so new snapshots expire automatically.",
+        "commands": [
+          "aws ec2 describe-snapshots --owner-ids self --region eu-west-1 --query \"Snapshots[?StartTime<='<cutoff-date>'].[SnapshotId,VolumeSize,StartTime]\" --output table",
+          "aws ec2 delete-snapshot --snapshot-id <snap-id> --region eu-west-1   # repeat per confirmed snapshot"
+        ]
+      },
+      "priority": 519.04,
+      "rank": 10
+    },
+    {
+      "ruleId": "idle-compute",
+      "title": "Idle running VM",
+      "category": "Compute",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "i-0a1b2c3d4e5f73800",
+        "name": "ml-notebook-tmp",
+        "type": "vm",
+        "region": "eu-west-1"
+      },
+      "evidence": [
+        "CPU over 30 days: average 0.4%, 95th percentile 1.5%, peak 6%",
+        "Size m5.4xlarge, running 150 days; owner tag: ml"
+      ],
+      "monthlySaving": 560.64,
+      "assumption": "Thresholds: p95 CPU < 5% and peak < 15%. Saving = full compute price of m5.4xlarge ($560.64/month); memory, disk and network activity were not checked, so confirm with the owner first.",
+      "effort": "low",
+      "risk": "medium",
+      "fix": {
+        "summary": "Ask the owner, then stop the instance for two weeks. Terminate if nobody complains.",
+        "commands": [
+          "aws ec2 stop-instances --instance-ids i-0a1b2c3d4e5f73800 --region eu-west-1",
+          "# after the grace period: aws ec2 terminate-instances --instance-ids i-0a1b2c3d4e5f73800 --region eu-west-1"
+        ]
+      },
+      "priority": 448.51,
+      "rank": 11
+    },
+    {
+      "ruleId": "storage-no-lifecycle",
+      "title": "Object storage with no lifecycle policy",
+      "category": "Storage",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-shared/providers/Microsoft.Storage/storageAccounts/examplialogsarchive",
+        "name": "examplialogsarchive",
+        "type": "object_store",
+        "region": "westeurope"
+      },
+      "evidence": [
+        "61000 GB on hot, no lifecycle rule",
+        "78% of data not modified in 90+ days (from storage inventory)"
+      ],
+      "monthlySaving": 380.64,
+      "assumption": "47580 GB moved hot -> cool saves $0.01/GB-month at list price. Retrieval and early-deletion fees are not netted.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Add a management policy: cool after 90 days, archive/delete as your retention rules allow.",
+        "commands": [
+          "az storage account management-policy create --account-name examplialogsarchive -g rg-shared --policy @lifecycle.json   # rule: baseBlob tierToCool daysAfterModificationGreaterThan 90"
+        ]
+      },
+      "priority": 380.64,
+      "rank": 12
+    },
+    {
+      "ruleId": "missing-commitment",
+      "title": "Steady workloads with no reservation or savings plan",
+      "category": "Commitments",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "commitment:123456789012",
+        "name": "9 steady VMs on pay-as-you-go",
+        "type": "vm",
+        "region": "multiple"
+      },
+      "evidence": [
+        "9 production VMs running 24x7 for 60+ days at on-demand rates, about $2,073.20/month combined",
+        "Commitments: 0 reservations and 0 savings plans found",
+        "worker-1 (m5.2xlarge), up 330 days",
+        "worker-2 (m5.2xlarge), up 330 days",
+        "worker-3 (m5.2xlarge), up 330 days",
+        "worker-4 (m5.2xlarge), up 330 days"
+      ],
+      "monthlySaving": 391.83,
+      "assumption": "Commit to 70% of the steady spend (leave headroom) with a 1-year, no-upfront Compute Savings Plan at 27% below on-demand. Sized after the right-sizing findings above are applied. Real discounts vary by family and region.",
+      "effort": "low",
+      "risk": "medium",
+      "fix": {
+        "summary": "Ask Cost Explorer for the recommended hourly commitment, then purchase a 1-year Compute Savings Plan. Do this after right-sizing.",
+        "commands": [
+          "aws ce get-savings-plans-purchase-recommendation --savings-plans-type COMPUTE_SP --term-in-years ONE_YEAR --payment-option NO_UPFRONT --lookback-period-in-days SIXTY_DAYS",
+          "# Purchase: console > Savings Plans > Purchase (needs rights this audit never uses)"
+        ]
+      },
+      "priority": 313.46,
+      "rank": 13
+    },
+    {
+      "ruleId": "oversized-compute",
+      "title": "Oversized VMs (low utilisation)",
+      "category": "Compute",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "oversized:123456789012",
+        "name": "10 oversized VMs",
+        "type": "vm",
+        "region": "multiple"
+      },
+      "evidence": [
+        "worker-1: m5.2xlarge -> m5.xlarge; CPU avg 10.7%, p95 26%, peak 55% over 30 days; $280.32 -> $140.16/month",
+        "worker-2: m5.2xlarge -> m5.xlarge; CPU avg 11.4%, p95 27%, peak 55% over 30 days; $280.32 -> $140.16/month",
+        "worker-3: m5.2xlarge -> m5.xlarge; CPU avg 12.1%, p95 28%, peak 55% over 30 days; $280.32 -> $140.16/month",
+        "worker-4: m5.2xlarge -> m5.xlarge; CPU avg 12.8%, p95 29%, peak 55% over 30 days; $280.32 -> $140.16/month",
+        "worker-5: m5.2xlarge -> m5.xlarge; CPU avg 13.5%, p95 30%, peak 55% over 30 days; $280.32 -> $140.16/month",
+        "worker-6: m5.2xlarge -> m5.xlarge; CPU avg 14.2%, p95 31%, peak 55% over 30 days; $280.32 -> $140.16/month",
+        "dev-svc-1: m5.xlarge -> m5.large; CPU avg 9%, p95 33%, peak 66% over 30 days; $140.16 -> $70.08/month",
+        "dev-svc-2: m5.xlarge -> m5.large; CPU avg 9%, p95 33%, peak 66% over 30 days; $140.16 -> $70.08/month",
+        "...and 2 more"
+      ],
+      "monthlySaving": 1121.28,
+      "assumption": "Halving vCPU doubles utilisation, so only VMs with p95 CPU at or below 35% (average at or below 15%) qualify, keeping post-change p95 under 70%. Saving = current minus next size, same family, list price. Memory was not measured: check it before resizing.",
+      "effort": "medium",
+      "risk": "medium",
+      "fix": {
+        "summary": "Stop, change instance type, start (brief downtime each). Check memory first via the CloudWatch agent, and change one instance per pool at a time.",
+        "commands": [
+          "aws ec2 stop-instances --instance-ids i-0a1b2c3d4e5f62000 --region eu-west-1",
+          "aws ec2 modify-instance-attribute --instance-id i-0a1b2c3d4e5f62000 --instance-type \"{\\\"Value\\\": \\\"m5.xlarge\\\"}\" --region eu-west-1",
+          "aws ec2 start-instances --instance-ids i-0a1b2c3d4e5f62000 --region eu-west-1",
+          "aws ec2 stop-instances --instance-ids i-0a1b2c3d4e5f64000 --region eu-west-1",
+          "aws ec2 modify-instance-attribute --instance-id i-0a1b2c3d4e5f64000 --instance-type \"{\\\"Value\\\": \\\"m5.xlarge\\\"}\" --region eu-west-1",
+          "aws ec2 start-instances --instance-ids i-0a1b2c3d4e5f64000 --region eu-west-1",
+          "aws ec2 stop-instances --instance-ids i-0a1b2c3d4e5f66000 --region eu-west-1",
+          "aws ec2 modify-instance-attribute --instance-id i-0a1b2c3d4e5f66000 --instance-type \"{\\\"Value\\\": \\\"m5.xlarge\\\"}\" --region eu-west-1",
+          "aws ec2 start-instances --instance-ids i-0a1b2c3d4e5f66000 --region eu-west-1",
+          "aws ec2 stop-instances --instance-ids i-0a1b2c3d4e5f67800 --region eu-west-1",
+          "aws ec2 modify-instance-attribute --instance-id i-0a1b2c3d4e5f67800 --instance-type \"{\\\"Value\\\": \\\"m5.xlarge\\\"}\" --region eu-west-1",
+          "aws ec2 start-instances --instance-ids i-0a1b2c3d4e5f67800 --region eu-west-1",
+          "aws ec2 stop-instances --instance-ids i-0a1b2c3d4e5f69800 --region eu-west-1",
+          "aws ec2 modify-instance-attribute --instance-id i-0a1b2c3d4e5f69800 --instance-type \"{\\\"Value\\\": \\\"m5.xlarge\\\"}\" --region eu-west-1",
+          "aws ec2 start-instances --instance-ids i-0a1b2c3d4e5f69800 --region eu-west-1",
+          "aws ec2 stop-instances --instance-ids i-0a1b2c3d4e5f6b800 --region eu-west-1",
+          "aws ec2 modify-instance-attribute --instance-id i-0a1b2c3d4e5f6b800 --instance-type \"{\\\"Value\\\": \\\"m5.xlarge\\\"}\" --region eu-west-1",
+          "aws ec2 start-instances --instance-ids i-0a1b2c3d4e5f6b800 --region eu-west-1",
+          "# ...and 4 more VMs: same pattern, see the evidence list"
+        ]
+      },
+      "priority": 299.01,
+      "rank": 14
+    },
+    {
+      "ruleId": "missing-commitment",
+      "title": "Steady workloads with no reservation or savings plan",
+      "category": "Commitments",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "commitment:00000000-0000-0000-0000-000000000000",
+        "name": "7 steady VMs on pay-as-you-go",
+        "type": "vm",
+        "region": "multiple"
+      },
+      "evidence": [
+        "7 production VMs running 24x7 for 60+ days at on-demand rates, about $2,592.96/month combined",
+        "Commitments: 1 reservations and 0 savings plans found",
+        "app-api-01 (Standard_D8s_v5), up 410 days",
+        "app-api-02 (Standard_D8s_v5), up 410 days",
+        "app-api-03 (Standard_D8s_v5), up 410 days",
+        "app-api-04 (Standard_D8s_v5), up 410 days"
+      ],
+      "monthlySaving": 363.01,
+      "assumption": "Commit to 70% of the steady spend (leave headroom) with a 1-year, no-upfront Azure savings plan for compute at 20% below on-demand. Sized after the right-sizing findings above are applied. Real discounts vary by family and region.",
+      "effort": "low",
+      "risk": "medium",
+      "fix": {
+        "summary": "Check Azure Advisor for the exact recommended commitment, then buy a 1-year savings plan or reservations. Do this after right-sizing, not before.",
+        "commands": [
+          "az advisor recommendation list --category Cost --query \"[?contains(shortDescription.solution, 'eservation') || contains(shortDescription.solution, 'avings plan')]\" -o table",
+          "# Purchase: Azure portal > Cost Management > Savings plans (needs a role with purchase rights, which this audit never uses)"
+        ]
+      },
+      "priority": 290.41,
+      "rank": 15
+    },
+    {
+      "ruleId": "stopped-compute",
+      "title": "Stopped but still billed compute",
+      "category": "Compute",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.Compute/virtualMachines/build-agent-03",
+        "name": "build-agent-03",
+        "type": "vm",
+        "region": "westeurope"
+      },
+      "evidence": [
+        "Power state \"stopped\" (OS shut down, not deallocated) for 21 days",
+        "Standard_D8s_v5 still accrues compute charges in this state"
+      ],
+      "monthlySaving": 280.32,
+      "assumption": "Compute only: Standard_D8s_v5 at $0.38/h x 730 h. Disks keep billing after deallocation.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Deallocate the VM so compute billing stops (dynamic public IPs may change on next start).",
+        "commands": [
+          "az vm deallocate -g rg-dev -n build-agent-03"
+        ]
+      },
+      "priority": 280.32,
+      "rank": 16
+    },
+    {
+      "ruleId": "nonprod-out-of-hours",
+      "title": "Non-production VMs running out of hours",
+      "category": "Compute",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "nonprod:00000000-0000-0000-0000-000000000000",
+        "name": "6 non-production VMs running 24x7",
+        "type": "vm",
+        "region": "multiple"
+      },
+      "evidence": [
+        "6 VMs tagged non-production, running around the clock, combined $1,121.28/month",
+        "dev-app-01 (Standard_D4s_v5, env=dev): off-hours CPU 1.4%",
+        "dev-app-02 (Standard_D4s_v5, env=dev): off-hours CPU 1.4%",
+        "dev-app-03 (Standard_D4s_v5, env=dev): off-hours CPU 1.4%",
+        "qa-runner-01 (Standard_D8s_v5, env=qa): off-hours CPU 1.8%",
+        "qa-runner-02 (Standard_D8s_v5, env=qa): off-hours CPU 1.8%"
+      ],
+      "monthlySaving": 720.82,
+      "assumption": "Run only Mon-Fri 08:00-20:00 (60 h/week), so 64% of the compute bill disappears. Sized after any right-sizing finding is applied. Disks keep billing. Teams working across time zones or running nightly jobs may need a wider window.",
+      "effort": "medium",
+      "risk": "low",
+      "fix": {
+        "summary": "Enable auto-shutdown on each VM and start them on weekday mornings from an Automation runbook or the Start/Stop VMs v2 solution.",
+        "commands": [
+          "az vm auto-shutdown -g <rg> -n dev-app-01 --time 2000",
+          "az vm auto-shutdown -g <rg> -n dev-app-02 --time 2000",
+          "az vm auto-shutdown -g <rg> -n dev-app-03 --time 2000",
+          "az vm auto-shutdown -g <rg> -n qa-runner-01 --time 2000",
+          "az vm auto-shutdown -g <rg> -n qa-runner-02 --time 2000",
+          "# morning start: Azure Automation runbook or Start/Stop VMs v2 (schedule Mon-Fri 08:00)"
+        ]
+      },
+      "priority": 240.27,
+      "rank": 17
+    },
+    {
+      "ruleId": "log-retention-excess",
+      "title": "Log retention longer than needed",
+      "category": "Observability",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "arn:aws:logs:eu-west-1:123456789012:log-group:/aws/lambda/ingest-events",
+        "name": "/aws/lambda/ingest-events",
+        "type": "log_store",
+        "region": "eu-west-1"
+      },
+      "evidence": [
+        "Retention never expires; target for production is 90 days",
+        "About 9500 GB stored, 18 GB/day ingested"
+      ],
+      "monthlySaving": 236.4,
+      "assumption": "Stored volume falls from 9500 GB to about 1620 GB; CloudWatch Logs storage at $0.03/GB-month. Compliance or audit duties may require longer retention for security logs: archive those to cheap storage instead of deleting.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Set the log group retention to 90 days (export anything compliance needs to S3 first).",
+        "commands": [
+          "aws logs put-retention-policy --log-group-name /aws/lambda/ingest-events --retention-in-days 90 --region eu-west-1"
+        ]
+      },
+      "priority": 236.4,
+      "rank": 18
+    },
+    {
+      "ruleId": "idle-compute",
+      "title": "Idle running VM",
+      "category": "Compute",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Compute/virtualMachines/legacy-report-02",
+        "name": "legacy-report-02",
+        "type": "vm",
+        "region": "westeurope"
+      },
+      "evidence": [
+        "CPU over 30 days: average 1.1%, 95th percentile 2.8%, peak 9%",
+        "Size Standard_D8s_v5, running 640 days; owner tag: unknown"
+      ],
+      "monthlySaving": 280.32,
+      "assumption": "Thresholds: p95 CPU < 5% and peak < 15%. Saving = full compute price of Standard_D8s_v5 ($280.32/month); memory, disk and network activity were not checked, so confirm with the owner first.",
+      "effort": "low",
+      "risk": "medium",
+      "fix": {
+        "summary": "Ask the owner, then deallocate for two weeks. Delete if nobody complains.",
+        "commands": [
+          "az vm deallocate -g rg-legacy -n legacy-report-02",
+          "# after the grace period: az vm delete -g rg-legacy -n legacy-report-02 --yes"
+        ]
+      },
+      "priority": 224.26,
+      "rank": 19
+    },
+    {
+      "ruleId": "oversized-compute",
+      "title": "Oversized VMs (low utilisation)",
+      "category": "Compute",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "oversized:00000000-0000-0000-0000-000000000000",
+        "name": "6 oversized VMs",
+        "type": "vm",
+        "region": "multiple"
+      },
+      "evidence": [
+        "app-api-01: Standard_D8s_v5 -> Standard_D4s_v5; CPU avg 10%, p95 24%, peak 51% over 30 days; $280.32 -> $140.16/month",
+        "app-api-02: Standard_D8s_v5 -> Standard_D4s_v5; CPU avg 11%, p95 26%, peak 51% over 30 days; $280.32 -> $140.16/month",
+        "app-api-03: Standard_D8s_v5 -> Standard_D4s_v5; CPU avg 12%, p95 28%, peak 51% over 30 days; $280.32 -> $140.16/month",
+        "app-api-04: Standard_D8s_v5 -> Standard_D4s_v5; CPU avg 13%, p95 30%, peak 51% over 30 days; $280.32 -> $140.16/month",
+        "staging-web-01: Standard_D8s_v5 -> Standard_D4s_v5; CPU avg 10%, p95 30%, peak 62% over 30 days; $280.32 -> $140.16/month",
+        "dev-sandbox-01: Standard_D4s_v5 -> Standard_D2s_v5; CPU avg 7%, p95 25%, peak 60% over 30 days; $140.16 -> $70.08/month"
+      ],
+      "monthlySaving": 770.88,
+      "assumption": "Halving vCPU doubles utilisation, so only VMs with p95 CPU at or below 35% (average at or below 15%) qualify, keeping post-change p95 under 70%. Saving = current minus next size, same family, list price. Memory was not measured: check it before resizing.",
+      "effort": "medium",
+      "risk": "medium",
+      "fix": {
+        "summary": "Resize in a maintenance window (each VM restarts). Check memory first, start with non-critical VMs, and resize one VM per pool at a time.",
+        "commands": [
+          "az vm resize -g rg-prod-app -n app-api-01 --size Standard_D4s_v5",
+          "az vm resize -g rg-prod-app -n app-api-02 --size Standard_D4s_v5",
+          "az vm resize -g rg-prod-app -n app-api-03 --size Standard_D4s_v5",
+          "az vm resize -g rg-prod-app -n app-api-04 --size Standard_D4s_v5",
+          "az vm resize -g rg-dev -n staging-web-01 --size Standard_D4s_v5",
+          "az vm resize -g rg-dev -n dev-sandbox-01 --size Standard_D2s_v5"
+        ]
+      },
+      "priority": 205.57,
+      "rank": 20
+    },
+    {
+      "ruleId": "storage-no-lifecycle",
+      "title": "Object storage with no lifecycle policy",
+      "category": "Storage",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "arn:aws:s3:::examplia-ml-training-sets",
+        "name": "examplia-ml-training-sets",
+        "type": "object_store",
+        "region": "eu-west-1"
+      },
+      "evidence": [
+        "31000 GB on standard, no lifecycle rule",
+        "60% of data not modified in 90+ days (from storage inventory)"
+      ],
+      "monthlySaving": 195.3,
+      "assumption": "18600 GB moved standard -> standardIa saves $0.01/GB-month at list price. Retrieval and early-deletion fees are not netted.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Add a lifecycle rule: Standard-IA after 90 days (or Intelligent-Tiering if access is unpredictable).",
+        "commands": [
+          "aws s3api put-bucket-lifecycle-configuration --bucket examplia-ml-training-sets --lifecycle-configuration file://lifecycle.json   # rule: Transitions Days=90 StorageClass=STANDARD_IA"
+        ]
+      },
+      "priority": 195.3,
+      "rank": 21
+    },
+    {
+      "ruleId": "idle-load-balancer",
+      "title": "Load balancer with no backends or traffic",
+      "category": "Orphaned resources",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/applicationGateways/agw-old-portal",
+        "name": "agw-old-portal",
+        "type": "load_balancer",
+        "region": "westeurope"
+      },
+      "evidence": [
+        "No registered backend targets",
+        "Kind: applicationGateway, created 640 days ago"
+      ],
+      "monthlySaving": 179.58,
+      "assumption": "Fixed hourly charge only ($179.58/month list); usage-based charges (LCU / data processed) are near zero for an idle balancer and are not counted.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Confirm nothing resolves to its frontend IP, then delete it.",
+        "commands": [
+          "az network application-gateway delete -g rg-legacy -n agw-old-portal"
+        ]
+      },
+      "priority": 179.58,
+      "rank": 22
+    },
+    {
+      "ruleId": "log-retention-excess",
+      "title": "Log retention longer than needed",
+      "category": "Observability",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.OperationalInsights/workspaces/law-dev",
+        "name": "law-dev",
+        "type": "log_store",
+        "region": "westeurope"
+      },
+      "evidence": [
+        "Retention 180 days; target for non-production is 30 days",
+        "About 2160 GB stored, 12 GB/day ingested"
+      ],
+      "monthlySaving": 178.8,
+      "assumption": "Stored volume falls from 2160 GB to about 360 GB; retention beyond 31 days is billed at $0.10/GB-month. Compliance or audit duties may require longer retention for security logs: archive those to cheap storage instead of deleting.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Set workspace retention to 30 days (export anything compliance needs to a storage account first).",
+        "commands": [
+          "az monitor log-analytics workspace update -g rg-dev -n law-dev --retention-time 30"
+        ]
+      },
+      "priority": 178.8,
+      "rank": 23
+    },
+    {
+      "ruleId": "old-snapshot",
+      "title": "Snapshots older than the retention window",
+      "category": "Storage",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "snapshots:00000000-0000-0000-0000-000000000000",
+        "name": "35 snapshots older than 90 days",
+        "type": "snapshot",
+        "region": "multiple"
+      },
+      "evidence": [
+        "35 snapshots older than 90 days with no retain/keep tag, about 4430 GB billed",
+        "11 of them have a source disk that no longer exists",
+        "snap-006: 174 days old, 128 GB",
+        "snap-013: 237 days old, 256 GB",
+        "snap-020: 300 days old, 384 GB",
+        "snap-027: 363 days old, 512 GB"
+      ],
+      "monthlySaving": 221.5,
+      "assumption": "Billed size = reported incremental size, or 50% of provisioned size when not reported; $0.05/GB-month list price.",
+      "effort": "low",
+      "risk": "medium",
+      "fix": {
+        "summary": "List candidates, confirm with owners, delete. Add a retention policy (Azure Backup or a scheduled automation) so they do not return.",
+        "commands": [
+          "az snapshot list --query \"[?timeCreated<'<cutoff-date>'].{n:name,rg:resourceGroup,gb:diskSizeGb,t:timeCreated}\" -o table",
+          "az snapshot delete --ids <id> --yes   # repeat per confirmed snapshot"
+        ]
+      },
+      "priority": 177.2,
+      "rank": 24
+    },
+    {
+      "ruleId": "stopped-compute",
+      "title": "Stopped but still billed compute",
+      "category": "Compute",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Compute/virtualMachines/poc-vision-01",
+        "name": "poc-vision-01",
+        "type": "vm",
+        "region": "westeurope"
+      },
+      "evidence": [
+        "Stopped for 134 days",
+        "Attached disks: 1536 GB still billed"
+      ],
+      "monthlySaving": 202.75,
+      "assumption": "Saving is the disk bill after converting the VM to a snapshot or image and deleting it; storage of that image (about a third of the disk price) is not netted.",
+      "effort": "low",
+      "risk": "medium",
+      "fix": {
+        "summary": "Snapshot the OS disk, confirm the owner no longer needs the VM, then delete the VM and its disks.",
+        "commands": [
+          "az snapshot create -g rg-legacy -n poc-vision-01-final --source <os-disk-id>",
+          "az vm delete -g rg-legacy -n poc-vision-01 --yes"
+        ]
+      },
+      "priority": 162.2,
+      "rank": 25
+    },
+    {
+      "ruleId": "storage-no-lifecycle",
+      "title": "Object storage with no lifecycle policy",
+      "category": "Storage",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Storage/storageAccounts/examplialabsbackups",
+        "name": "examplialabsbackups",
+        "type": "object_store",
+        "region": "westeurope"
+      },
+      "evidence": [
+        "38000 GB on hot, no lifecycle rule",
+        "Data age not measured; assuming 40% is older than 90 days"
+      ],
+      "monthlySaving": 121.6,
+      "assumption": "15200 GB moved hot -> cool saves $0.01/GB-month at list price; the cold fraction is an assumption until a storage inventory report confirms it. Retrieval and early-deletion fees are not netted.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Add a management policy: cool after 90 days, archive/delete as your retention rules allow.",
+        "commands": [
+          "az storage account management-policy create --account-name examplialabsbackups -g rg-backup --policy @lifecycle.json   # rule: baseBlob tierToCool daysAfterModificationGreaterThan 90"
+        ]
+      },
+      "priority": 121.6,
+      "rank": 26
+    },
+    {
+      "ruleId": "registry-bloat",
+      "title": "Container registry bloat, no retention",
+      "category": "Containers",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-shared/providers/Microsoft.ContainerRegistry/registries/examplialabsacr",
+        "name": "examplialabsacr",
+        "type": "container_registry",
+        "region": "westeurope"
+      },
+      "evidence": [
+        "1850 GB across 14200 images; 760 GB untagged, 420 GB stale (tagged, older than 90 days, beyond the newest 10 per repository)",
+        "No retention / lifecycle policy configured"
+      ],
+      "monthlySaving": 118,
+      "assumption": "Removing the stale and untagged 1180 GB at $0.10/GB-month, after the 100 GB included in the Standard tier. Keep the latest 10 tags per repository to stay safe.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Purge untagged and old manifests now; enable automatic retention (Premium tier) or schedule the purge task.",
+        "commands": [
+          "az acr run --registry examplialabsacr --cmd \"acr purge --filter '.*:.*' --ago 90d --untagged --keep 10\" /dev/null",
+          "az acr config retention update -r examplialabsacr --status enabled --days 14 --type UntaggedManifests   # Premium tier only"
+        ]
+      },
+      "priority": 118,
+      "rank": 27
+    },
+    {
+      "ruleId": "idle-compute",
+      "title": "Idle running VM",
+      "category": "Compute",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Compute/virtualMachines/jump-old-01",
+        "name": "jump-old-01",
+        "type": "vm",
+        "region": "westeurope"
+      },
+      "evidence": [
+        "CPU over 30 days: average 0.6%, 95th percentile 1.9%, peak 7%",
+        "Size Standard_D4s_v5, running 700 days; owner tag: unknown"
+      ],
+      "monthlySaving": 140.16,
+      "assumption": "Thresholds: p95 CPU < 5% and peak < 15%. Saving = full compute price of Standard_D4s_v5 ($140.16/month); memory, disk and network activity were not checked, so confirm with the owner first.",
+      "effort": "low",
+      "risk": "medium",
+      "fix": {
+        "summary": "Ask the owner, then deallocate for two weeks. Delete if nobody complains.",
+        "commands": [
+          "az vm deallocate -g rg-legacy -n jump-old-01",
+          "# after the grace period: az vm delete -g rg-legacy -n jump-old-01 --yes"
+        ]
+      },
+      "priority": 112.13,
+      "rank": 28
+    },
+    {
+      "ruleId": "storage-no-lifecycle",
+      "title": "Object storage with no lifecycle policy",
+      "category": "Storage",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-data/providers/Microsoft.Storage/storageAccounts/examplialabsmldata",
+        "name": "examplialabsmldata",
+        "type": "object_store",
+        "region": "westeurope"
+      },
+      "evidence": [
+        "24500 GB on hot, no lifecycle rule",
+        "55% of data not modified in 90+ days (from storage inventory)"
+      ],
+      "monthlySaving": 107.8,
+      "assumption": "13475 GB moved hot -> cool saves $0.01/GB-month at list price. Retrieval and early-deletion fees are not netted.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Add a management policy: cool after 90 days, archive/delete as your retention rules allow.",
+        "commands": [
+          "az storage account management-policy create --account-name examplialabsmldata -g rg-prod-data --policy @lifecycle.json   # rule: baseBlob tierToCool daysAfterModificationGreaterThan 90"
+        ]
+      },
+      "priority": 107.8,
+      "rank": 29
+    },
+    {
+      "ruleId": "nonprod-out-of-hours",
+      "title": "Non-production VMs running out of hours",
+      "category": "Compute",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "nonprod:123456789012",
+        "name": "6 non-production VMs running 24x7",
+        "type": "vm",
+        "region": "multiple"
+      },
+      "evidence": [
+        "6 VMs tagged non-production, running around the clock, combined $401.80/month",
+        "dev-svc-1 (m5.xlarge, env=dev): off-hours CPU 1.1%",
+        "dev-svc-2 (m5.xlarge, env=dev): off-hours CPU 1.1%",
+        "dev-svc-3 (m5.xlarge, env=dev): off-hours CPU 1.1%",
+        "dev-svc-4 (m5.xlarge, env=dev): off-hours CPU 1.1%",
+        "test-int-1 (t3.large, env=test): off-hours CPU 0.9%"
+      ],
+      "monthlySaving": 258.3,
+      "assumption": "Run only Mon-Fri 08:00-20:00 (60 h/week), so 64% of the compute bill disappears. Sized after any right-sizing finding is applied. Disks keep billing. Teams working across time zones or running nightly jobs may need a wider window.",
+      "effort": "medium",
+      "risk": "low",
+      "fix": {
+        "summary": "Tag the instances and let AWS Instance Scheduler or EventBridge Scheduler stop them at 20:00 and start them at 08:00 on weekdays.",
+        "commands": [
+          "aws ec2 create-tags --resources i-0a1b2c3d4e5f77000 --tags Key=Schedule,Value=office-hours --region eu-west-1",
+          "aws ec2 create-tags --resources i-0a1b2c3d4e5f79000 --tags Key=Schedule,Value=office-hours --region eu-west-1",
+          "aws ec2 create-tags --resources i-0a1b2c3d4e5f7b000 --tags Key=Schedule,Value=office-hours --region eu-west-1",
+          "aws ec2 create-tags --resources i-0a1b2c3d4e5f7d000 --tags Key=Schedule,Value=office-hours --region eu-west-1",
+          "aws ec2 create-tags --resources i-0a1b2c3d4e5f7f000 --tags Key=Schedule,Value=office-hours --region eu-west-1",
+          "# deploy AWS Instance Scheduler with an \"office-hours\" period (Mon-Fri 08:00-20:00)"
+        ]
+      },
+      "priority": 86.1,
+      "rank": 30
+    },
+    {
+      "ruleId": "registry-bloat",
+      "title": "Container registry bloat, no retention",
+      "category": "Containers",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "arn:aws:ecr:eu-west-1:123456789012:repository/examplia/ml-inference",
+        "name": "examplia/ml-inference",
+        "type": "container_registry",
+        "region": "eu-west-1"
+      },
+      "evidence": [
+        "1400 GB across 900 images; 90 GB untagged, 700 GB stale (tagged, older than 90 days, beyond the newest 10 per repository)",
+        "No retention / lifecycle policy configured"
+      ],
+      "monthlySaving": 79,
+      "assumption": "Removing the stale and untagged 790 GB at $0.10/GB-month. Keep the latest 10 tags per repository to stay safe.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Attach a lifecycle policy that expires untagged images and keeps the latest 10 tagged images.",
+        "commands": [
+          "aws ecr put-lifecycle-policy --repository-name examplia/ml-inference --region eu-west-1 --lifecycle-policy-text '{\"rules\":[{\"rulePriority\":1,\"description\":\"expire untagged after 14 days\",\"selection\":{\"tagStatus\":\"untagged\",\"countType\":\"sinceImagePushed\",\"countUnit\":\"days\",\"countNumber\":14},\"action\":{\"type\":\"expire\"}},{\"rulePriority\":2,\"description\":\"keep last 10 tagged\",\"selection\":{\"tagStatus\":\"any\",\"countType\":\"imageCountMoreThan\",\"countNumber\":10},\"action\":{\"type\":\"expire\"}}]}'"
+        ]
+      },
+      "priority": 79,
+      "rank": 31
+    },
+    {
+      "ruleId": "registry-bloat",
+      "title": "Container registry bloat, no retention",
+      "category": "Containers",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "arn:aws:ecr:eu-west-1:123456789012:repository/examplia/api",
+        "name": "examplia/api",
+        "type": "container_registry",
+        "region": "eu-west-1"
+      },
+      "evidence": [
+        "920 GB across 4800 images; 610 GB untagged, 150 GB stale (tagged, older than 90 days, beyond the newest 10 per repository)",
+        "No retention / lifecycle policy configured"
+      ],
+      "monthlySaving": 76,
+      "assumption": "Removing the stale and untagged 760 GB at $0.10/GB-month. Keep the latest 10 tags per repository to stay safe.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Attach a lifecycle policy that expires untagged images and keeps the latest 10 tagged images.",
+        "commands": [
+          "aws ecr put-lifecycle-policy --repository-name examplia/api --region eu-west-1 --lifecycle-policy-text '{\"rules\":[{\"rulePriority\":1,\"description\":\"expire untagged after 14 days\",\"selection\":{\"tagStatus\":\"untagged\",\"countType\":\"sinceImagePushed\",\"countUnit\":\"days\",\"countNumber\":14},\"action\":{\"type\":\"expire\"}},{\"rulePriority\":2,\"description\":\"keep last 10 tagged\",\"selection\":{\"tagStatus\":\"any\",\"countType\":\"imageCountMoreThan\",\"countNumber\":10},\"action\":{\"type\":\"expire\"}}]}'"
+        ]
+      },
+      "priority": 76,
+      "rank": 32
+    },
+    {
+      "ruleId": "log-retention-excess",
+      "title": "Log retention longer than needed",
+      "category": "Observability",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "arn:aws:logs:eu-west-1:123456789012:log-group:/app/dev/debug",
+        "name": "/app/dev/debug",
+        "type": "log_store",
+        "region": "eu-west-1"
+      },
+      "evidence": [
+        "Retention 365 days; target for non-production is 30 days",
+        "About 2100 GB stored, 6 GB/day ingested"
+      ],
+      "monthlySaving": 57.6,
+      "assumption": "Stored volume falls from 2100 GB to about 180 GB; CloudWatch Logs storage at $0.03/GB-month. Compliance or audit duties may require longer retention for security logs: archive those to cheap storage instead of deleting.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Set the log group retention to 30 days (export anything compliance needs to S3 first).",
+        "commands": [
+          "aws logs put-retention-policy --log-group-name /app/dev/debug --retention-in-days 30 --region eu-west-1"
+        ]
+      },
+      "priority": 57.6,
+      "rank": 33
+    },
+    {
+      "ruleId": "idle-compute",
+      "title": "Idle running VM",
+      "category": "Compute",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "i-0a1b2c3d4e5f75800",
+        "name": "old-bastion",
+        "type": "vm",
+        "region": "eu-west-1"
+      },
+      "evidence": [
+        "CPU over 30 days: average 0.8%, 95th percentile 2.1%, peak 9%",
+        "Size m5.large, running 800 days; owner tag: unknown"
+      ],
+      "monthlySaving": 70.08,
+      "assumption": "Thresholds: p95 CPU < 5% and peak < 15%. Saving = full compute price of m5.large ($70.08/month); memory, disk and network activity were not checked, so confirm with the owner first.",
+      "effort": "low",
+      "risk": "medium",
+      "fix": {
+        "summary": "Ask the owner, then stop the instance for two weeks. Terminate if nobody complains.",
+        "commands": [
+          "aws ec2 stop-instances --instance-ids i-0a1b2c3d4e5f75800 --region eu-west-1",
+          "# after the grace period: aws ec2 terminate-instances --instance-ids i-0a1b2c3d4e5f75800 --region eu-west-1"
+        ]
+      },
+      "priority": 56.06,
+      "rank": 34
+    },
+    {
+      "ruleId": "registry-bloat",
+      "title": "Container registry bloat, no retention",
+      "category": "Containers",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "arn:aws:ecr:eu-west-1:123456789012:repository/examplia/worker",
+        "name": "examplia/worker",
+        "type": "container_registry",
+        "region": "eu-west-1"
+      },
+      "evidence": [
+        "640 GB across 3300 images; 380 GB untagged, 120 GB stale (tagged, older than 90 days, beyond the newest 10 per repository)",
+        "No retention / lifecycle policy configured"
+      ],
+      "monthlySaving": 50,
+      "assumption": "Removing the stale and untagged 500 GB at $0.10/GB-month. Keep the latest 10 tags per repository to stay safe.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Attach a lifecycle policy that expires untagged images and keeps the latest 10 tagged images.",
+        "commands": [
+          "aws ecr put-lifecycle-policy --repository-name examplia/worker --region eu-west-1 --lifecycle-policy-text '{\"rules\":[{\"rulePriority\":1,\"description\":\"expire untagged after 14 days\",\"selection\":{\"tagStatus\":\"untagged\",\"countType\":\"sinceImagePushed\",\"countUnit\":\"days\",\"countNumber\":14},\"action\":{\"type\":\"expire\"}},{\"rulePriority\":2,\"description\":\"keep last 10 tagged\",\"selection\":{\"tagStatus\":\"any\",\"countType\":\"imageCountMoreThan\",\"countNumber\":10},\"action\":{\"type\":\"expire\"}}]}'"
+        ]
+      },
+      "priority": 50,
+      "rank": 35
+    },
+    {
+      "ruleId": "stopped-compute",
+      "title": "Stopped but still billed compute",
+      "category": "Compute",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "i-0a1b2c3d4e5f83000",
+        "name": "old-experiment-1",
+        "type": "vm",
+        "region": "eu-west-1"
+      },
+      "evidence": [
+        "Stopped for 85 days",
+        "Attached disks: 600 GB still billed"
+      ],
+      "monthlySaving": 58,
+      "assumption": "Saving is the disk bill after converting the VM to a snapshot or image and deleting it; storage of that image (about a third of the disk price) is not netted.",
+      "effort": "low",
+      "risk": "medium",
+      "fix": {
+        "summary": "Create an AMI, confirm the owner no longer needs the instance, then terminate it and delete orphaned volumes.",
+        "commands": [
+          "aws ec2 create-image --instance-id i-0a1b2c3d4e5f83000 --name old-experiment-1-final --region eu-west-1",
+          "aws ec2 terminate-instances --instance-ids i-0a1b2c3d4e5f83000 --region eu-west-1"
+        ]
+      },
+      "priority": 46.4,
+      "rank": 36
+    },
+    {
+      "ruleId": "stopped-compute",
+      "title": "Stopped but still billed compute",
+      "category": "Compute",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "i-0a1b2c3d4e5f84800",
+        "name": "old-experiment-2",
+        "type": "vm",
+        "region": "eu-west-1"
+      },
+      "evidence": [
+        "Stopped for 110 days",
+        "Attached disks: 600 GB still billed"
+      ],
+      "monthlySaving": 58,
+      "assumption": "Saving is the disk bill after converting the VM to a snapshot or image and deleting it; storage of that image (about a third of the disk price) is not netted.",
+      "effort": "low",
+      "risk": "medium",
+      "fix": {
+        "summary": "Create an AMI, confirm the owner no longer needs the instance, then terminate it and delete orphaned volumes.",
+        "commands": [
+          "aws ec2 create-image --instance-id i-0a1b2c3d4e5f84800 --name old-experiment-2-final --region eu-west-1",
+          "aws ec2 terminate-instances --instance-ids i-0a1b2c3d4e5f84800 --region eu-west-1"
+        ]
+      },
+      "priority": 46.4,
+      "rank": 37
+    },
+    {
+      "ruleId": "stopped-compute",
+      "title": "Stopped but still billed compute",
+      "category": "Compute",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "i-0a1b2c3d4e5f86800",
+        "name": "old-experiment-3",
+        "type": "vm",
+        "region": "eu-west-1"
+      },
+      "evidence": [
+        "Stopped for 135 days",
+        "Attached disks: 600 GB still billed"
+      ],
+      "monthlySaving": 58,
+      "assumption": "Saving is the disk bill after converting the VM to a snapshot or image and deleting it; storage of that image (about a third of the disk price) is not netted.",
+      "effort": "low",
+      "risk": "medium",
+      "fix": {
+        "summary": "Create an AMI, confirm the owner no longer needs the instance, then terminate it and delete orphaned volumes.",
+        "commands": [
+          "aws ec2 create-image --instance-id i-0a1b2c3d4e5f86800 --name old-experiment-3-final --region eu-west-1",
+          "aws ec2 terminate-instances --instance-ids i-0a1b2c3d4e5f86800 --region eu-west-1"
+        ]
+      },
+      "priority": 46.4,
+      "rank": 38
+    },
+    {
+      "ruleId": "stopped-compute",
+      "title": "Stopped but still billed compute",
+      "category": "Compute",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "i-0a1b2c3d4e5f88800",
+        "name": "old-experiment-4",
+        "type": "vm",
+        "region": "eu-west-1"
+      },
+      "evidence": [
+        "Stopped for 160 days",
+        "Attached disks: 600 GB still billed"
+      ],
+      "monthlySaving": 58,
+      "assumption": "Saving is the disk bill after converting the VM to a snapshot or image and deleting it; storage of that image (about a third of the disk price) is not netted.",
+      "effort": "low",
+      "risk": "medium",
+      "fix": {
+        "summary": "Create an AMI, confirm the owner no longer needs the instance, then terminate it and delete orphaned volumes.",
+        "commands": [
+          "aws ec2 create-image --instance-id i-0a1b2c3d4e5f88800 --name old-experiment-4-final --region eu-west-1",
+          "aws ec2 terminate-instances --instance-ids i-0a1b2c3d4e5f88800 --region eu-west-1"
+        ]
+      },
+      "priority": 46.4,
+      "rank": 39
+    },
+    {
+      "ruleId": "stopped-compute",
+      "title": "Stopped but still billed compute",
+      "category": "Compute",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "i-0a1b2c3d4e5f8a800",
+        "name": "old-experiment-5",
+        "type": "vm",
+        "region": "eu-west-1"
+      },
+      "evidence": [
+        "Stopped for 185 days",
+        "Attached disks: 600 GB still billed"
+      ],
+      "monthlySaving": 58,
+      "assumption": "Saving is the disk bill after converting the VM to a snapshot or image and deleting it; storage of that image (about a third of the disk price) is not netted.",
+      "effort": "low",
+      "risk": "medium",
+      "fix": {
+        "summary": "Create an AMI, confirm the owner no longer needs the instance, then terminate it and delete orphaned volumes.",
+        "commands": [
+          "aws ec2 create-image --instance-id i-0a1b2c3d4e5f8a800 --name old-experiment-5-final --region eu-west-1",
+          "aws ec2 terminate-instances --instance-ids i-0a1b2c3d4e5f8a800 --region eu-west-1"
+        ]
+      },
+      "priority": 46.4,
+      "rank": 40
+    },
+    {
+      "ruleId": "storage-no-lifecycle",
+      "title": "Object storage with no lifecycle policy",
+      "category": "Storage",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "arn:aws:s3:::examplia-user-uploads",
+        "name": "examplia-user-uploads",
+        "type": "object_store",
+        "region": "eu-west-1"
+      },
+      "evidence": [
+        "8800 GB on standard, no lifecycle rule",
+        "Data age not measured; assuming 40% is older than 90 days"
+      ],
+      "monthlySaving": 36.96,
+      "assumption": "3520 GB moved standard -> standardIa saves $0.01/GB-month at list price; the cold fraction is an assumption until a storage inventory report confirms it. Retrieval and early-deletion fees are not netted.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Add a lifecycle rule: Standard-IA after 90 days (or Intelligent-Tiering if access is unpredictable).",
+        "commands": [
+          "aws s3api put-bucket-lifecycle-configuration --bucket examplia-user-uploads --lifecycle-configuration file://lifecycle.json   # rule: Transitions Days=90 StorageClass=STANDARD_IA"
+        ]
+      },
+      "priority": 36.96,
+      "rank": 41
+    },
+    {
+      "ruleId": "unused-public-ip",
+      "title": "Unused public IP addresses",
+      "category": "Orphaned resources",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "unused-ips:00000000-0000-0000-0000-000000000000",
+        "name": "9 unassociated public IP addresses",
+        "type": "public_ip",
+        "region": "multiple"
+      },
+      "evidence": [
+        "9 addresses attached to nothing",
+        "pip-old-vpn (203.0.113.84)",
+        "pip-poc-1 (203.0.113.85)",
+        "pip-poc-2 (203.0.113.86)",
+        "pip-migration (203.0.113.87)",
+        "pip-test-lb (203.0.113.88)",
+        "pip-ci-old (203.0.113.89)"
+      ],
+      "monthlySaving": 32.85,
+      "assumption": "9 x $3.65/month list price per public IPv4 address. Check DNS records and allow-lists that reference an address before releasing it: it cannot be recovered.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Delete the unassociated public IPs.",
+        "commands": [
+          "az network public-ip delete --ids \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/publicIPAddresses/pip-old-vpn\"",
+          "az network public-ip delete --ids \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/publicIPAddresses/pip-poc-1\"",
+          "az network public-ip delete --ids \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/publicIPAddresses/pip-poc-2\"",
+          "az network public-ip delete --ids \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/publicIPAddresses/pip-migration\"",
+          "az network public-ip delete --ids \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/publicIPAddresses/pip-test-lb\"",
+          "az network public-ip delete --ids \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/publicIPAddresses/pip-ci-old\"",
+          "az network public-ip delete --ids \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/publicIPAddresses/pip-demo-2023\"",
+          "az network public-ip delete --ids \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/publicIPAddresses/pip-unused-aks\"",
+          "# ...and 1 more in the JSON report"
+        ]
+      },
+      "priority": 32.85,
+      "rank": 42
+    },
+    {
+      "ruleId": "unused-public-ip",
+      "title": "Unused public IP addresses",
+      "category": "Orphaned resources",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "unused-ips:123456789012",
+        "name": "7 unassociated public IP addresses",
+        "type": "public_ip",
+        "region": "multiple"
+      },
+      "evidence": [
+        "7 addresses attached to nothing",
+        "eip-1 (198.51.100.1)",
+        "eip-2 (198.51.100.2)",
+        "eip-3 (198.51.100.3)",
+        "eip-4 (198.51.100.4)",
+        "eip-5 (198.51.100.5)",
+        "eip-6 (198.51.100.6)"
+      ],
+      "monthlySaving": 25.55,
+      "assumption": "7 x $3.65/month list price per public IPv4 address. Check DNS records and allow-lists that reference an address before releasing it: it cannot be recovered.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Release the unassociated Elastic IPs.",
+        "commands": [
+          "aws ec2 release-address --allocation-id eipalloc-0a1b2c3d4e608f800 --region eu-west-1",
+          "aws ec2 release-address --allocation-id eipalloc-0a1b2c3d4e6091800 --region eu-west-1",
+          "aws ec2 release-address --allocation-id eipalloc-0a1b2c3d4e6093800 --region eu-west-1",
+          "aws ec2 release-address --allocation-id eipalloc-0a1b2c3d4e6095800 --region eu-west-1",
+          "aws ec2 release-address --allocation-id eipalloc-0a1b2c3d4e6097800 --region eu-west-1",
+          "aws ec2 release-address --allocation-id eipalloc-0a1b2c3d4e6099000 --region eu-west-1",
+          "aws ec2 release-address --allocation-id eipalloc-0a1b2c3d4e609b000 --region eu-west-1"
+        ]
+      },
+      "priority": 25.55,
+      "rank": 43
+    },
+    {
+      "ruleId": "idle-load-balancer",
+      "title": "Load balancer with no backends or traffic",
+      "category": "Orphaned resources",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/loadBalancers/lb-migration-test",
+        "name": "lb-migration-test",
+        "type": "load_balancer",
+        "region": "westeurope"
+      },
+      "evidence": [
+        "No registered backend targets",
+        "Kind: standard, created 310 days ago"
+      ],
+      "monthlySaving": 18.25,
+      "assumption": "Fixed hourly charge only ($18.25/month list); usage-based charges (LCU / data processed) are near zero for an idle balancer and are not counted.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Confirm nothing resolves to its frontend IP, then delete it.",
+        "commands": [
+          "az network lb delete -g rg-legacy -n lb-migration-test"
+        ]
+      },
+      "priority": 18.25,
+      "rank": 44
+    },
+    {
+      "ruleId": "idle-load-balancer",
+      "title": "Load balancer with no backends or traffic",
+      "category": "Orphaned resources",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/loadBalancers/lb-poc-vision",
+        "name": "lb-poc-vision",
+        "type": "load_balancer",
+        "region": "westeurope"
+      },
+      "evidence": [
+        "No registered backend targets",
+        "Kind: standard, created 500 days ago"
+      ],
+      "monthlySaving": 18.25,
+      "assumption": "Fixed hourly charge only ($18.25/month list); usage-based charges (LCU / data processed) are near zero for an idle balancer and are not counted.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Confirm nothing resolves to its frontend IP, then delete it.",
+        "commands": [
+          "az network lb delete -g rg-legacy -n lb-poc-vision"
+        ]
+      },
+      "priority": 18.25,
+      "rank": 45
+    },
+    {
+      "ruleId": "registry-bloat",
+      "title": "Container registry bloat, no retention",
+      "category": "Containers",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.ContainerRegistry/registries/examplialabsdevacr",
+        "name": "examplialabsdevacr",
+        "type": "container_registry",
+        "region": "westeurope"
+      },
+      "evidence": [
+        "210 GB across 3100 images; 140 GB untagged, 30 GB stale (tagged, older than 90 days, beyond the newest 10 per repository)",
+        "No retention / lifecycle policy configured"
+      ],
+      "monthlySaving": 17,
+      "assumption": "Removing the stale and untagged 170 GB at $0.10/GB-month, after the 10 GB included in the Basic tier. Keep the latest 10 tags per repository to stay safe.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Purge untagged and old manifests now; enable automatic retention (Premium tier) or schedule the purge task.",
+        "commands": [
+          "az acr run --registry examplialabsdevacr --cmd \"acr purge --filter '.*:.*' --ago 90d --untagged --keep 10\" /dev/null",
+          "az acr config retention update -r examplialabsdevacr --status enabled --days 14 --type UntaggedManifests   # Premium tier only"
+        ]
+      },
+      "priority": 17,
+      "rank": 46
+    },
+    {
+      "ruleId": "idle-load-balancer",
+      "title": "Load balancer with no backends or traffic",
+      "category": "Orphaned resources",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/alb-old-staging/a1b2c3d4e60a5000",
+        "name": "alb-old-staging",
+        "type": "load_balancer",
+        "region": "eu-west-1"
+      },
+      "evidence": [
+        "No registered backend targets",
+        "Kind: application, created 400 days ago"
+      ],
+      "monthlySaving": 16.43,
+      "assumption": "Fixed hourly charge only ($16.43/month list); usage-based charges (LCU / data processed) are near zero for an idle balancer and are not counted.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Confirm nothing resolves to its DNS name, then delete it.",
+        "commands": [
+          "aws elbv2 delete-load-balancer --load-balancer-arn arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/alb-old-staging/a1b2c3d4e60a5000 --region eu-west-1"
+        ]
+      },
+      "priority": 16.43,
+      "rank": 47
+    },
+    {
+      "ruleId": "idle-load-balancer",
+      "title": "Load balancer with no backends or traffic",
+      "category": "Orphaned resources",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/net/nlb-legacy-tcp/a1b2c3d4e60a8800",
+        "name": "nlb-legacy-tcp",
+        "type": "load_balancer",
+        "region": "eu-west-1"
+      },
+      "evidence": [
+        "No registered backend targets",
+        "Kind: network, created 400 days ago"
+      ],
+      "monthlySaving": 16.43,
+      "assumption": "Fixed hourly charge only ($16.43/month list); usage-based charges (LCU / data processed) are near zero for an idle balancer and are not counted.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Confirm nothing resolves to its DNS name, then delete it.",
+        "commands": [
+          "aws elbv2 delete-load-balancer --load-balancer-arn arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/net/nlb-legacy-tcp/a1b2c3d4e60a8800 --region eu-west-1"
+        ]
+      },
+      "priority": 16.43,
+      "rank": 48
+    },
+    {
+      "ruleId": "idle-load-balancer",
+      "title": "Load balancer with no backends or traffic",
+      "category": "Orphaned resources",
+      "provider": "aws",
+      "account": "123456789012",
+      "resource": {
+        "id": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/alb-poc-demo/a1b2c3d4e60a6800",
+        "name": "alb-poc-demo",
+        "type": "load_balancer",
+        "region": "eu-west-1"
+      },
+      "evidence": [
+        "2 backend(s) but only 12 requests/day on average",
+        "Kind: application, created 400 days ago"
+      ],
+      "monthlySaving": 16.43,
+      "assumption": "Fixed hourly charge only ($16.43/month list); usage-based charges (LCU / data processed) are near zero for an idle balancer and are not counted.",
+      "effort": "low",
+      "risk": "medium",
+      "fix": {
+        "summary": "Confirm nothing resolves to its DNS name, then delete it.",
+        "commands": [
+          "aws elbv2 delete-load-balancer --load-balancer-arn arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/alb-poc-demo/a1b2c3d4e60a6800 --region eu-west-1"
+        ]
+      },
+      "priority": 13.14,
+      "rank": 49
+    }
+  ],
+  "ruleErrors": [],
+  "rules": [
+    {
+      "id": "unattached-disk",
+      "title": "Unattached disks and volumes",
+      "category": "Orphaned resources",
+      "providers": [
+        "azure",
+        "aws"
+      ],
+      "description": "Managed disks (Azure) and EBS volumes (AWS) that are not attached to anything still bill for their full provisioned size. Reported as one finding per account, largest first."
+    },
+    {
+      "id": "old-snapshot",
+      "title": "Snapshots older than the retention window",
+      "category": "Storage",
+      "providers": [
+        "azure",
+        "aws"
+      ],
+      "description": "Disk snapshots accumulate silently. Anything older than the retention window without a keep tag is a deletion candidate."
+    },
+    {
+      "id": "stopped-compute",
+      "title": "Stopped but still billed compute",
+      "category": "Compute",
+      "providers": [
+        "azure",
+        "aws"
+      ],
+      "description": "Azure VMs stopped from inside the OS are not deallocated and keep billing compute. Long-stopped VMs on either cloud still pay for their disks."
+    },
+    {
+      "id": "idle-compute",
+      "title": "Idle running VM",
+      "category": "Compute",
+      "providers": [
+        "azure",
+        "aws"
+      ],
+      "description": "Running VMs whose CPU never rises above a few percent over two weeks or more are usually forgotten."
+    },
+    {
+      "id": "oversized-compute",
+      "title": "Oversized VMs (low utilisation)",
+      "category": "Compute",
+      "providers": [
+        "azure",
+        "aws"
+      ],
+      "description": "VMs that never use more than about a third of their CPU can usually drop one size. Reported as one finding per account, largest saving first."
+    },
+    {
+      "id": "unused-public-ip",
+      "title": "Unused public IP addresses",
+      "category": "Orphaned resources",
+      "providers": [
+        "azure",
+        "aws"
+      ],
+      "description": "Public IPv4 addresses are billed hourly whether or not anything uses them. Reported as one finding per account."
+    },
+    {
+      "id": "idle-load-balancer",
+      "title": "Load balancer with no backends or traffic",
+      "category": "Orphaned resources",
+      "providers": [
+        "azure",
+        "aws"
+      ],
+      "description": "Load balancers carry a fixed hourly charge. Ones with no backends, or almost no requests, are leftovers."
+    },
+    {
+      "id": "registry-bloat",
+      "title": "Container registry bloat, no retention",
+      "category": "Containers",
+      "providers": [
+        "azure",
+        "aws"
+      ],
+      "description": "Registries without a retention or lifecycle policy keep every untagged and long-unpulled image forever."
+    },
+    {
+      "id": "storage-no-lifecycle",
+      "title": "Object storage with no lifecycle policy",
+      "category": "Storage",
+      "providers": [
+        "azure",
+        "aws"
+      ],
+      "description": "Buckets and storage accounts without a lifecycle rule keep cold data on the most expensive tier forever."
+    },
+    {
+      "id": "missing-commitment",
+      "title": "Steady workloads with no reservation or savings plan",
+      "category": "Commitments",
+      "providers": [
+        "azure",
+        "aws"
+      ],
+      "description": "VMs that have run around the clock for two months or more, on pay-as-you-go, are the textbook case for a reservation or savings plan."
+    },
+    {
+      "id": "nonprod-out-of-hours",
+      "title": "Non-production VMs running out of hours",
+      "category": "Compute",
+      "providers": [
+        "azure",
+        "aws"
+      ],
+      "description": "Dev, test and staging machines that sit idle at night and at weekends can be switched off on a schedule."
+    },
+    {
+      "id": "orphaned-nodepool",
+      "title": "Kubernetes node pool with nothing scheduled",
+      "category": "Containers",
+      "providers": [
+        "azure",
+        "aws"
+      ],
+      "description": "User node pools that still have nodes but run no workload pods are paid-for capacity nobody uses."
+    },
+    {
+      "id": "log-retention-excess",
+      "title": "Log retention longer than needed",
+      "category": "Observability",
+      "providers": [
+        "azure",
+        "aws"
+      ],
+      "description": "Log workspaces and log groups kept for a year or \"never expire\" quietly accumulate storage charges."
+    },
+    {
+      "id": "ai-provisioned-underused",
+      "title": "Provisioned AI model capacity with low utilisation",
+      "category": "AI spend",
+      "providers": [
+        "azure",
+        "aws"
+      ],
+      "description": "Provisioned throughput (Azure OpenAI PTU, Bedrock provisioned model units) is billed by the hour whether or not requests arrive."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Test
+        run: npm test
+      - name: Demo runs with zero credentials
+        run: node bin/cca.js --demo --out "$RUNNER_TEMP/report" --no-color
+
+  demo-no-install:
+    # The demo must work from a bare checkout: no npm install, no credentials.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node bin/cca.js --demo --out "$RUNNER_TEMP/report" --no-color
+      - run: test -s "$RUNNER_TEMP/report/report.html" && test -s "$RUNNER_TEMP/report/report.json"

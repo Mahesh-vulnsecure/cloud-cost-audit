@@ -1,0 +1,2987 @@
+{
+  "meta": {
+    "provider": "aws",
+    "account": "123456789012",
+    "label": "Examplia Labs: AWS account (synthetic)",
+    "synthetic": true,
+    "notice": "SYNTHETIC DATA. Examplia Labs is a fictional company; every resource, id and number below was invented for demonstration. Nothing was read from a real cloud account.",
+    "collectedAt": "2026-12-01T09:00:00Z",
+    "windowDays": 30,
+    "source": "fixture",
+    "commitments": {
+      "reservationCount": 0,
+      "savingsPlanCount": 0,
+      "coveragePct": 0
+    }
+  },
+  "resources": [
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "worker-1",
+        "env": "prod",
+        "owner": "platform"
+      },
+      "id": "i-0a1b2c3d4e5f62000",
+      "name": "worker-1",
+      "type": "vm",
+      "props": {
+        "size": "m5.2xlarge",
+        "state": "running",
+        "runningDays": 330,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 100,
+        "osDiskSku": "gp3"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 10.7,
+        "cpuP95": 26,
+        "cpuMax": 55,
+        "offHoursCpuAvg": 9
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "worker-2",
+        "env": "prod",
+        "owner": "platform"
+      },
+      "id": "i-0a1b2c3d4e5f64000",
+      "name": "worker-2",
+      "type": "vm",
+      "props": {
+        "size": "m5.2xlarge",
+        "state": "running",
+        "runningDays": 330,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 100,
+        "osDiskSku": "gp3"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 11.4,
+        "cpuP95": 27,
+        "cpuMax": 55,
+        "offHoursCpuAvg": 9
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "worker-3",
+        "env": "prod",
+        "owner": "platform"
+      },
+      "id": "i-0a1b2c3d4e5f66000",
+      "name": "worker-3",
+      "type": "vm",
+      "props": {
+        "size": "m5.2xlarge",
+        "state": "running",
+        "runningDays": 330,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 100,
+        "osDiskSku": "gp3"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 12.1,
+        "cpuP95": 28,
+        "cpuMax": 55,
+        "offHoursCpuAvg": 9
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "worker-4",
+        "env": "prod",
+        "owner": "platform"
+      },
+      "id": "i-0a1b2c3d4e5f67800",
+      "name": "worker-4",
+      "type": "vm",
+      "props": {
+        "size": "m5.2xlarge",
+        "state": "running",
+        "runningDays": 330,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 100,
+        "osDiskSku": "gp3"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 12.8,
+        "cpuP95": 29,
+        "cpuMax": 55,
+        "offHoursCpuAvg": 9
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "worker-5",
+        "env": "prod",
+        "owner": "platform"
+      },
+      "id": "i-0a1b2c3d4e5f69800",
+      "name": "worker-5",
+      "type": "vm",
+      "props": {
+        "size": "m5.2xlarge",
+        "state": "running",
+        "runningDays": 330,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 100,
+        "osDiskSku": "gp3"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 13.5,
+        "cpuP95": 30,
+        "cpuMax": 55,
+        "offHoursCpuAvg": 9
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "worker-6",
+        "env": "prod",
+        "owner": "platform"
+      },
+      "id": "i-0a1b2c3d4e5f6b800",
+      "name": "worker-6",
+      "type": "vm",
+      "props": {
+        "size": "m5.2xlarge",
+        "state": "running",
+        "runningDays": 330,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 100,
+        "osDiskSku": "gp3"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 14.2,
+        "cpuP95": 31,
+        "cpuMax": 55,
+        "offHoursCpuAvg": 9
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "api-gw-1",
+        "env": "prod",
+        "owner": "platform"
+      },
+      "id": "i-0a1b2c3d4e5f6d800",
+      "name": "api-gw-1",
+      "type": "vm",
+      "props": {
+        "size": "c5.2xlarge",
+        "state": "running",
+        "runningDays": 330,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 100,
+        "osDiskSku": "gp3"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 38,
+        "cpuP95": 62,
+        "cpuMax": 81,
+        "offHoursCpuAvg": 20
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "api-gw-2",
+        "env": "prod",
+        "owner": "platform"
+      },
+      "id": "i-0a1b2c3d4e5f6f800",
+      "name": "api-gw-2",
+      "type": "vm",
+      "props": {
+        "size": "c5.2xlarge",
+        "state": "running",
+        "runningDays": 330,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 100,
+        "osDiskSku": "gp3"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 36,
+        "cpuP95": 60,
+        "cpuMax": 79,
+        "offHoursCpuAvg": 19
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "pg-primary",
+        "env": "prod",
+        "owner": "data"
+      },
+      "id": "i-0a1b2c3d4e5f71800",
+      "name": "pg-primary",
+      "type": "vm",
+      "props": {
+        "size": "r5.4xlarge",
+        "state": "running",
+        "runningDays": 600,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 200,
+        "osDiskSku": "gp3",
+        "dataDiskGb": 3000,
+        "dataDiskSku": "gp3"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 47,
+        "cpuP95": 69,
+        "cpuMax": 90,
+        "offHoursCpuAvg": 33
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "ml-notebook-tmp",
+        "env": "prod",
+        "owner": "ml"
+      },
+      "id": "i-0a1b2c3d4e5f73800",
+      "name": "ml-notebook-tmp",
+      "type": "vm",
+      "props": {
+        "size": "m5.4xlarge",
+        "state": "running",
+        "runningDays": 150,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 100,
+        "osDiskSku": "gp3"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 0.4,
+        "cpuP95": 1.5,
+        "cpuMax": 6,
+        "offHoursCpuAvg": 0.3
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "old-bastion",
+        "owner": "unknown"
+      },
+      "id": "i-0a1b2c3d4e5f75800",
+      "name": "old-bastion",
+      "type": "vm",
+      "props": {
+        "size": "m5.large",
+        "state": "running",
+        "runningDays": 800,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 100,
+        "osDiskSku": "gp3"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 0.8,
+        "cpuP95": 2.1,
+        "cpuMax": 9,
+        "offHoursCpuAvg": 0.7
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "dev-svc-1",
+        "env": "dev",
+        "owner": "engineering"
+      },
+      "id": "i-0a1b2c3d4e5f77000",
+      "name": "dev-svc-1",
+      "type": "vm",
+      "props": {
+        "size": "m5.xlarge",
+        "state": "running",
+        "runningDays": 240,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 100,
+        "osDiskSku": "gp3"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 9,
+        "cpuP95": 33,
+        "cpuMax": 66,
+        "offHoursCpuAvg": 1.1
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "dev-svc-2",
+        "env": "dev",
+        "owner": "engineering"
+      },
+      "id": "i-0a1b2c3d4e5f79000",
+      "name": "dev-svc-2",
+      "type": "vm",
+      "props": {
+        "size": "m5.xlarge",
+        "state": "running",
+        "runningDays": 240,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 100,
+        "osDiskSku": "gp3"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 9,
+        "cpuP95": 33,
+        "cpuMax": 66,
+        "offHoursCpuAvg": 1.1
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "dev-svc-3",
+        "env": "dev",
+        "owner": "engineering"
+      },
+      "id": "i-0a1b2c3d4e5f7b000",
+      "name": "dev-svc-3",
+      "type": "vm",
+      "props": {
+        "size": "m5.xlarge",
+        "state": "running",
+        "runningDays": 240,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 100,
+        "osDiskSku": "gp3"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 9,
+        "cpuP95": 33,
+        "cpuMax": 66,
+        "offHoursCpuAvg": 1.1
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "dev-svc-4",
+        "env": "dev",
+        "owner": "engineering"
+      },
+      "id": "i-0a1b2c3d4e5f7d000",
+      "name": "dev-svc-4",
+      "type": "vm",
+      "props": {
+        "size": "m5.xlarge",
+        "state": "running",
+        "runningDays": 240,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 100,
+        "osDiskSku": "gp3"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 9,
+        "cpuP95": 33,
+        "cpuMax": 66,
+        "offHoursCpuAvg": 1.1
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "test-int-1",
+        "env": "test",
+        "owner": "engineering"
+      },
+      "id": "i-0a1b2c3d4e5f7f000",
+      "name": "test-int-1",
+      "type": "vm",
+      "props": {
+        "size": "t3.large",
+        "state": "running",
+        "runningDays": 150,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 100,
+        "osDiskSku": "gp3"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 6,
+        "cpuP95": 20,
+        "cpuMax": 55,
+        "offHoursCpuAvg": 0.9
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "test-int-2",
+        "env": "test",
+        "owner": "engineering"
+      },
+      "id": "i-0a1b2c3d4e5f81000",
+      "name": "test-int-2",
+      "type": "vm",
+      "props": {
+        "size": "t3.large",
+        "state": "running",
+        "runningDays": 150,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 100,
+        "osDiskSku": "gp3"
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 6,
+        "cpuP95": 20,
+        "cpuMax": 55,
+        "offHoursCpuAvg": 0.9
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "old-experiment-1",
+        "env": "dev",
+        "owner": "former-employee"
+      },
+      "id": "i-0a1b2c3d4e5f83000",
+      "name": "old-experiment-1",
+      "type": "vm",
+      "props": {
+        "size": "m5.xlarge",
+        "state": "stopped",
+        "runningDays": 300,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 100,
+        "osDiskSku": "gp3",
+        "stoppedDays": 85,
+        "dataDiskGb": 500,
+        "dataDiskSku": "gp2"
+      },
+      "metrics": null
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "old-experiment-2",
+        "env": "dev",
+        "owner": "former-employee"
+      },
+      "id": "i-0a1b2c3d4e5f84800",
+      "name": "old-experiment-2",
+      "type": "vm",
+      "props": {
+        "size": "m5.xlarge",
+        "state": "stopped",
+        "runningDays": 300,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 100,
+        "osDiskSku": "gp3",
+        "stoppedDays": 110,
+        "dataDiskGb": 500,
+        "dataDiskSku": "gp2"
+      },
+      "metrics": null
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "old-experiment-3",
+        "env": "dev",
+        "owner": "former-employee"
+      },
+      "id": "i-0a1b2c3d4e5f86800",
+      "name": "old-experiment-3",
+      "type": "vm",
+      "props": {
+        "size": "m5.xlarge",
+        "state": "stopped",
+        "runningDays": 300,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 100,
+        "osDiskSku": "gp3",
+        "stoppedDays": 135,
+        "dataDiskGb": 500,
+        "dataDiskSku": "gp2"
+      },
+      "metrics": null
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "old-experiment-4",
+        "env": "dev",
+        "owner": "former-employee"
+      },
+      "id": "i-0a1b2c3d4e5f88800",
+      "name": "old-experiment-4",
+      "type": "vm",
+      "props": {
+        "size": "m5.xlarge",
+        "state": "stopped",
+        "runningDays": 300,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 100,
+        "osDiskSku": "gp3",
+        "stoppedDays": 160,
+        "dataDiskGb": 500,
+        "dataDiskSku": "gp2"
+      },
+      "metrics": null
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "Name": "old-experiment-5",
+        "env": "dev",
+        "owner": "former-employee"
+      },
+      "id": "i-0a1b2c3d4e5f8a800",
+      "name": "old-experiment-5",
+      "type": "vm",
+      "props": {
+        "size": "m5.xlarge",
+        "state": "stopped",
+        "runningDays": 300,
+        "pricing": "on-demand",
+        "os": "linux",
+        "osDiskGb": 100,
+        "osDiskSku": "gp3",
+        "stoppedDays": 185,
+        "dataDiskGb": 500,
+        "dataDiskSku": "gp2"
+      },
+      "metrics": null
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "vol-0a1b2c3d4e5f8c800",
+      "name": "vol-f8c800",
+      "type": "disk",
+      "props": {
+        "sizeGb": 1000,
+        "sku": "gp2",
+        "attached": false,
+        "unattachedDays": 340,
+        "ageDays": 460
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "vol-0a1b2c3d4e5f8e800",
+      "name": "vol-f8e800",
+      "type": "disk",
+      "props": {
+        "sizeGb": 1000,
+        "sku": "gp2",
+        "attached": false,
+        "unattachedDays": 340,
+        "ageDays": 460
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "vol-0a1b2c3d4e5f90800",
+      "name": "vol-f90800",
+      "type": "disk",
+      "props": {
+        "sizeGb": 2000,
+        "sku": "gp3",
+        "attached": false,
+        "unattachedDays": 190,
+        "ageDays": 310
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "vol-0a1b2c3d4e5f92800",
+      "name": "vol-f92800",
+      "type": "disk",
+      "props": {
+        "sizeGb": 500,
+        "sku": "gp2",
+        "attached": false,
+        "unattachedDays": 410,
+        "ageDays": 530
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "vol-0a1b2c3d4e5f94000",
+      "name": "vol-f94000",
+      "type": "disk",
+      "props": {
+        "sizeGb": 500,
+        "sku": "gp2",
+        "attached": false,
+        "unattachedDays": 410,
+        "ageDays": 530
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "vol-0a1b2c3d4e5f96000",
+      "name": "vol-f96000",
+      "type": "disk",
+      "props": {
+        "sizeGb": 250,
+        "sku": "gp3",
+        "attached": false,
+        "unattachedDays": 95,
+        "ageDays": 215
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "vol-0a1b2c3d4e5f98000",
+      "name": "vol-f98000",
+      "type": "disk",
+      "props": {
+        "sizeGb": 250,
+        "sku": "gp3",
+        "attached": false,
+        "unattachedDays": 95,
+        "ageDays": 215
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "vol-0a1b2c3d4e5f9a000",
+      "name": "vol-f9a000",
+      "type": "disk",
+      "props": {
+        "sizeGb": 1000,
+        "sku": "io1",
+        "attached": false,
+        "unattachedDays": 120,
+        "ageDays": 240
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "vol-0a1b2c3d4e5f9c000",
+      "name": "vol-f9c000",
+      "type": "disk",
+      "props": {
+        "sizeGb": 100,
+        "sku": "gp2",
+        "attached": false,
+        "unattachedDays": 220,
+        "ageDays": 340
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "vol-0a1b2c3d4e5f9e000",
+      "name": "vol-f9e000",
+      "type": "disk",
+      "props": {
+        "sizeGb": 100,
+        "sku": "gp2",
+        "attached": false,
+        "unattachedDays": 220,
+        "ageDays": 340
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "vol-0a1b2c3d4e5fa0000",
+      "name": "vol-fa0000",
+      "type": "disk",
+      "props": {
+        "sizeGb": 300,
+        "sku": "gp3",
+        "attached": false,
+        "unattachedDays": 30,
+        "ageDays": 150
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "vol-0a1b2c3d4e5fa1800",
+      "name": "vol-fa1800",
+      "type": "disk",
+      "props": {
+        "sizeGb": 8,
+        "sku": "gp2",
+        "attached": false,
+        "unattachedDays": 600,
+        "ageDays": 720
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "vol-0a1b2c3d4e5fa3800",
+      "name": "vol-fa3800",
+      "type": "disk",
+      "props": {
+        "sizeGb": 500,
+        "sku": "gp3",
+        "attached": false,
+        "unattachedDays": 3,
+        "ageDays": 123
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "owner": "data"
+      },
+      "id": "vol-0a1b2c3d4e5fa5800",
+      "name": "vol-fa5800",
+      "type": "disk",
+      "props": {
+        "sizeGb": 800,
+        "sku": "gp3",
+        "attached": false,
+        "unattachedDays": null,
+        "ageDays": 120
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fa7800",
+      "name": "snap-fa7800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 200,
+        "storedGb": 47,
+        "ageDays": 105,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fa9800",
+      "name": "snap-fa9800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 300,
+        "storedGb": 69,
+        "ageDays": 110,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fab800",
+      "name": "snap-fab800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 400,
+        "storedGb": 91,
+        "ageDays": 115,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fad800",
+      "name": "snap-fad800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 500,
+        "storedGb": 113,
+        "ageDays": 120,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5faf800",
+      "name": "snap-faf800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 600,
+        "storedGb": 135,
+        "ageDays": 125,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fb1000",
+      "name": "snap-fb1000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 700,
+        "storedGb": 157,
+        "ageDays": 130,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fb3000",
+      "name": "snap-fb3000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 800,
+        "storedGb": 179,
+        "ageDays": 135,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fb5000",
+      "name": "snap-fb5000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 100,
+        "storedGb": 201,
+        "ageDays": 140,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fb7000",
+      "name": "snap-fb7000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 200,
+        "storedGb": 25,
+        "ageDays": 145,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fb9000",
+      "name": "snap-fb9000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 300,
+        "storedGb": 47,
+        "ageDays": 150,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fbb000",
+      "name": "snap-fbb000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 400,
+        "storedGb": 69,
+        "ageDays": 155,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fbd000",
+      "name": "snap-fbd000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 500,
+        "storedGb": 91,
+        "ageDays": 160,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fbe800",
+      "name": "snap-fbe800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 600,
+        "storedGb": 113,
+        "ageDays": 165,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fc0800",
+      "name": "snap-fc0800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 700,
+        "storedGb": 135,
+        "ageDays": 170,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fc2800",
+      "name": "snap-fc2800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 800,
+        "storedGb": 157,
+        "ageDays": 175,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fc4800",
+      "name": "snap-fc4800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 100,
+        "storedGb": 179,
+        "ageDays": 180,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fc6800",
+      "name": "snap-fc6800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 200,
+        "storedGb": 201,
+        "ageDays": 185,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fc8800",
+      "name": "snap-fc8800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 300,
+        "storedGb": 25,
+        "ageDays": 190,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fca800",
+      "name": "snap-fca800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 400,
+        "storedGb": 47,
+        "ageDays": 195,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fcc800",
+      "name": "snap-fcc800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 500,
+        "storedGb": 69,
+        "ageDays": 200,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fce000",
+      "name": "snap-fce000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 600,
+        "storedGb": 91,
+        "ageDays": 205,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fd0000",
+      "name": "snap-fd0000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 700,
+        "storedGb": 113,
+        "ageDays": 210,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fd2000",
+      "name": "snap-fd2000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 800,
+        "storedGb": 135,
+        "ageDays": 215,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fd4000",
+      "name": "snap-fd4000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 100,
+        "storedGb": 157,
+        "ageDays": 220,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "keep": "true"
+      },
+      "id": "snap-0a1b2c3d4e5fd6000",
+      "name": "snap-fd6000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 200,
+        "storedGb": 179,
+        "ageDays": 225,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fd8000",
+      "name": "snap-fd8000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 300,
+        "storedGb": 201,
+        "ageDays": 230,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fda000",
+      "name": "snap-fda000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 400,
+        "storedGb": 25,
+        "ageDays": 235,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fdb800",
+      "name": "snap-fdb800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 500,
+        "storedGb": 47,
+        "ageDays": 240,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fdd800",
+      "name": "snap-fdd800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 600,
+        "storedGb": 69,
+        "ageDays": 245,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fdf800",
+      "name": "snap-fdf800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 700,
+        "storedGb": 91,
+        "ageDays": 250,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fe1800",
+      "name": "snap-fe1800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 800,
+        "storedGb": 113,
+        "ageDays": 255,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fe3800",
+      "name": "snap-fe3800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 100,
+        "storedGb": 135,
+        "ageDays": 260,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fe5800",
+      "name": "snap-fe5800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 200,
+        "storedGb": 157,
+        "ageDays": 265,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fe7800",
+      "name": "snap-fe7800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 300,
+        "storedGb": 179,
+        "ageDays": 270,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fe9800",
+      "name": "snap-fe9800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 400,
+        "storedGb": 201,
+        "ageDays": 275,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5feb000",
+      "name": "snap-feb000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 500,
+        "storedGb": 25,
+        "ageDays": 280,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fed000",
+      "name": "snap-fed000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 600,
+        "storedGb": 47,
+        "ageDays": 285,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5fef000",
+      "name": "snap-fef000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 700,
+        "storedGb": 69,
+        "ageDays": 290,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5ff1000",
+      "name": "snap-ff1000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 800,
+        "storedGb": 91,
+        "ageDays": 295,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5ff3000",
+      "name": "snap-ff3000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 100,
+        "storedGb": 113,
+        "ageDays": 300,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5ff5000",
+      "name": "snap-ff5000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 200,
+        "storedGb": 135,
+        "ageDays": 305,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5ff7000",
+      "name": "snap-ff7000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 300,
+        "storedGb": 157,
+        "ageDays": 310,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5ff8800",
+      "name": "snap-ff8800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 400,
+        "storedGb": 179,
+        "ageDays": 315,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5ffa800",
+      "name": "snap-ffa800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 500,
+        "storedGb": 201,
+        "ageDays": 320,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5ffc800",
+      "name": "snap-ffc800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 600,
+        "storedGb": 25,
+        "ageDays": 325,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e5ffe800",
+      "name": "snap-ffe800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 700,
+        "storedGb": 47,
+        "ageDays": 330,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6000800",
+      "name": "snap-000800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 800,
+        "storedGb": 69,
+        "ageDays": 335,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6002800",
+      "name": "snap-002800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 100,
+        "storedGb": 91,
+        "ageDays": 340,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6004800",
+      "name": "snap-004800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 200,
+        "storedGb": 113,
+        "ageDays": 345,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "keep": "true"
+      },
+      "id": "snap-0a1b2c3d4e6006800",
+      "name": "snap-006800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 300,
+        "storedGb": 135,
+        "ageDays": 350,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6008000",
+      "name": "snap-008000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 400,
+        "storedGb": 157,
+        "ageDays": 355,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e600a000",
+      "name": "snap-00a000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 500,
+        "storedGb": 179,
+        "ageDays": 360,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e600c000",
+      "name": "snap-00c000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 600,
+        "storedGb": 201,
+        "ageDays": 365,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e600e000",
+      "name": "snap-00e000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 700,
+        "storedGb": 25,
+        "ageDays": 370,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6010000",
+      "name": "snap-010000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 800,
+        "storedGb": 47,
+        "ageDays": 375,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6012000",
+      "name": "snap-012000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 100,
+        "storedGb": 69,
+        "ageDays": 380,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6014000",
+      "name": "snap-014000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 200,
+        "storedGb": 91,
+        "ageDays": 385,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6015800",
+      "name": "snap-015800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 300,
+        "storedGb": 113,
+        "ageDays": 390,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6017800",
+      "name": "snap-017800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 400,
+        "storedGb": 135,
+        "ageDays": 395,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6019800",
+      "name": "snap-019800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 500,
+        "storedGb": 157,
+        "ageDays": 400,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e601b800",
+      "name": "snap-01b800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 600,
+        "storedGb": 179,
+        "ageDays": 405,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e601d800",
+      "name": "snap-01d800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 700,
+        "storedGb": 201,
+        "ageDays": 410,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e601f800",
+      "name": "snap-01f800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 800,
+        "storedGb": 25,
+        "ageDays": 415,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6021800",
+      "name": "snap-021800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 100,
+        "storedGb": 47,
+        "ageDays": 420,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6023800",
+      "name": "snap-023800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 200,
+        "storedGb": 69,
+        "ageDays": 425,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6025000",
+      "name": "snap-025000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 300,
+        "storedGb": 91,
+        "ageDays": 430,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6027000",
+      "name": "snap-027000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 400,
+        "storedGb": 113,
+        "ageDays": 435,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6029000",
+      "name": "snap-029000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 500,
+        "storedGb": 135,
+        "ageDays": 440,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e602b000",
+      "name": "snap-02b000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 600,
+        "storedGb": 157,
+        "ageDays": 445,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e602d000",
+      "name": "snap-02d000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 700,
+        "storedGb": 179,
+        "ageDays": 450,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e602f000",
+      "name": "snap-02f000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 800,
+        "storedGb": 201,
+        "ageDays": 455,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6031000",
+      "name": "snap-031000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 100,
+        "storedGb": 25,
+        "ageDays": 460,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6032800",
+      "name": "snap-032800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 200,
+        "storedGb": 47,
+        "ageDays": 465,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6034800",
+      "name": "snap-034800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 300,
+        "storedGb": 69,
+        "ageDays": 470,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "keep": "true"
+      },
+      "id": "snap-0a1b2c3d4e6036800",
+      "name": "snap-036800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 400,
+        "storedGb": 91,
+        "ageDays": 475,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6038800",
+      "name": "snap-038800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 500,
+        "storedGb": 113,
+        "ageDays": 480,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e603a800",
+      "name": "snap-03a800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 600,
+        "storedGb": 135,
+        "ageDays": 485,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e603c800",
+      "name": "snap-03c800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 700,
+        "storedGb": 157,
+        "ageDays": 490,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e603e800",
+      "name": "snap-03e800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 800,
+        "storedGb": 179,
+        "ageDays": 495,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6040800",
+      "name": "snap-040800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 100,
+        "storedGb": 201,
+        "ageDays": 500,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6042000",
+      "name": "snap-042000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 200,
+        "storedGb": 25,
+        "ageDays": 505,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6044000",
+      "name": "snap-044000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 300,
+        "storedGb": 47,
+        "ageDays": 510,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6046000",
+      "name": "snap-046000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 400,
+        "storedGb": 69,
+        "ageDays": 515,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6048000",
+      "name": "snap-048000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 500,
+        "storedGb": 91,
+        "ageDays": 520,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e604a000",
+      "name": "snap-04a000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 600,
+        "storedGb": 113,
+        "ageDays": 525,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e604c000",
+      "name": "snap-04c000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 700,
+        "storedGb": 135,
+        "ageDays": 530,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e604e000",
+      "name": "snap-04e000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 800,
+        "storedGb": 157,
+        "ageDays": 535,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e604f800",
+      "name": "snap-04f800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 100,
+        "storedGb": 179,
+        "ageDays": 540,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6051800",
+      "name": "snap-051800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 200,
+        "storedGb": 201,
+        "ageDays": 545,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6053800",
+      "name": "snap-053800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 300,
+        "storedGb": 25,
+        "ageDays": 550,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6055800",
+      "name": "snap-055800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 400,
+        "storedGb": 47,
+        "ageDays": 555,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6057800",
+      "name": "snap-057800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 500,
+        "storedGb": 69,
+        "ageDays": 560,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6059800",
+      "name": "snap-059800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 600,
+        "storedGb": 91,
+        "ageDays": 565,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e605b800",
+      "name": "snap-05b800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 700,
+        "storedGb": 113,
+        "ageDays": 570,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e605d800",
+      "name": "snap-05d800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 800,
+        "storedGb": 135,
+        "ageDays": 575,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e605f000",
+      "name": "snap-05f000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 100,
+        "storedGb": 157,
+        "ageDays": 580,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6061000",
+      "name": "snap-061000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 200,
+        "storedGb": 179,
+        "ageDays": 585,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6063000",
+      "name": "snap-063000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 300,
+        "storedGb": 201,
+        "ageDays": 590,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6065000",
+      "name": "snap-065000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 400,
+        "storedGb": 25,
+        "ageDays": 595,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {
+        "keep": "true"
+      },
+      "id": "snap-0a1b2c3d4e6067000",
+      "name": "snap-067000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 500,
+        "storedGb": 47,
+        "ageDays": 600,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6069000",
+      "name": "snap-069000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 600,
+        "storedGb": 69,
+        "ageDays": 605,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e606b000",
+      "name": "snap-06b000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 700,
+        "storedGb": 91,
+        "ageDays": 610,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e606c800",
+      "name": "snap-06c800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 800,
+        "storedGb": 113,
+        "ageDays": 615,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e606e800",
+      "name": "snap-06e800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 100,
+        "storedGb": 135,
+        "ageDays": 620,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6070800",
+      "name": "snap-070800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 200,
+        "storedGb": 157,
+        "ageDays": 625,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6072800",
+      "name": "snap-072800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 300,
+        "storedGb": 179,
+        "ageDays": 630,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6074800",
+      "name": "snap-074800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 400,
+        "storedGb": 201,
+        "ageDays": 635,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6076800",
+      "name": "snap-076800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 500,
+        "storedGb": 25,
+        "ageDays": 640,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6078800",
+      "name": "snap-078800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 600,
+        "storedGb": 47,
+        "ageDays": 645,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e607a800",
+      "name": "snap-07a800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 700,
+        "storedGb": 69,
+        "ageDays": 650,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e607c000",
+      "name": "snap-07c000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 800,
+        "storedGb": 91,
+        "ageDays": 655,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e607e000",
+      "name": "snap-07e000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 100,
+        "storedGb": 113,
+        "ageDays": 660,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6080000",
+      "name": "snap-080000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 200,
+        "storedGb": 135,
+        "ageDays": 665,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6082000",
+      "name": "snap-082000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 300,
+        "storedGb": 157,
+        "ageDays": 670,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6084000",
+      "name": "snap-084000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 400,
+        "storedGb": 179,
+        "ageDays": 675,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6086000",
+      "name": "snap-086000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 500,
+        "storedGb": 201,
+        "ageDays": 680,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6088000",
+      "name": "snap-088000",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 600,
+        "storedGb": 25,
+        "ageDays": 685,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e6089800",
+      "name": "snap-089800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 700,
+        "storedGb": 47,
+        "ageDays": 690,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e608b800",
+      "name": "snap-08b800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 800,
+        "storedGb": 69,
+        "ageDays": 695,
+        "sourceExists": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "us-east-1",
+      "tags": {},
+      "id": "snap-0a1b2c3d4e608d800",
+      "name": "snap-08d800",
+      "type": "snapshot",
+      "props": {
+        "sizeGb": 100,
+        "storedGb": 91,
+        "ageDays": 700,
+        "sourceExists": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "eipalloc-0a1b2c3d4e608f800",
+      "name": "eip-1",
+      "type": "public_ip",
+      "props": {
+        "sku": "standard",
+        "address": "198.51.100.1",
+        "associated": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "eipalloc-0a1b2c3d4e6091800",
+      "name": "eip-2",
+      "type": "public_ip",
+      "props": {
+        "sku": "standard",
+        "address": "198.51.100.2",
+        "associated": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "eipalloc-0a1b2c3d4e6093800",
+      "name": "eip-3",
+      "type": "public_ip",
+      "props": {
+        "sku": "standard",
+        "address": "198.51.100.3",
+        "associated": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "eipalloc-0a1b2c3d4e6095800",
+      "name": "eip-4",
+      "type": "public_ip",
+      "props": {
+        "sku": "standard",
+        "address": "198.51.100.4",
+        "associated": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "eipalloc-0a1b2c3d4e6097800",
+      "name": "eip-5",
+      "type": "public_ip",
+      "props": {
+        "sku": "standard",
+        "address": "198.51.100.5",
+        "associated": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "eipalloc-0a1b2c3d4e6099000",
+      "name": "eip-6",
+      "type": "public_ip",
+      "props": {
+        "sku": "standard",
+        "address": "198.51.100.6",
+        "associated": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "eipalloc-0a1b2c3d4e609b000",
+      "name": "eip-7",
+      "type": "public_ip",
+      "props": {
+        "sku": "standard",
+        "address": "198.51.100.7",
+        "associated": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "eipalloc-0a1b2c3d4e609d000",
+      "name": "eip-8",
+      "type": "public_ip",
+      "props": {
+        "sku": "standard",
+        "address": "198.51.100.8",
+        "associated": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "eipalloc-0a1b2c3d4e609f000",
+      "name": "eip-9",
+      "type": "public_ip",
+      "props": {
+        "sku": "standard",
+        "address": "198.51.100.9",
+        "associated": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "eipalloc-0a1b2c3d4e60a1000",
+      "name": "eip-10",
+      "type": "public_ip",
+      "props": {
+        "sku": "standard",
+        "address": "198.51.100.10",
+        "associated": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/alb-prod-public/a1b2c3d4e60a3000",
+      "name": "alb-prod-public",
+      "type": "load_balancer",
+      "props": {
+        "kind": "application",
+        "backendCount": 8,
+        "requestsPerDay": 3100000,
+        "createdDaysAgo": 400
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/alb-old-staging/a1b2c3d4e60a5000",
+      "name": "alb-old-staging",
+      "type": "load_balancer",
+      "props": {
+        "kind": "application",
+        "backendCount": 0,
+        "requestsPerDay": 0,
+        "createdDaysAgo": 400
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/app/alb-poc-demo/a1b2c3d4e60a6800",
+      "name": "alb-poc-demo",
+      "type": "load_balancer",
+      "props": {
+        "kind": "application",
+        "backendCount": 2,
+        "requestsPerDay": 12,
+        "createdDaysAgo": 400
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "arn:aws:elasticloadbalancing:eu-west-1:123456789012:loadbalancer/net/nlb-legacy-tcp/a1b2c3d4e60a8800",
+      "name": "nlb-legacy-tcp",
+      "type": "load_balancer",
+      "props": {
+        "kind": "network",
+        "backendCount": 0,
+        "requestsPerDay": 0,
+        "createdDaysAgo": 400
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "arn:aws:ecr:eu-west-1:123456789012:repository/examplia/api",
+      "name": "examplia/api",
+      "type": "container_registry",
+      "props": {
+        "sku": "standard",
+        "totalGb": 920,
+        "imageCount": 4800,
+        "untaggedGb": 610,
+        "staleGb": 150,
+        "retentionPolicy": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "arn:aws:ecr:eu-west-1:123456789012:repository/examplia/worker",
+      "name": "examplia/worker",
+      "type": "container_registry",
+      "props": {
+        "sku": "standard",
+        "totalGb": 640,
+        "imageCount": 3300,
+        "untaggedGb": 380,
+        "staleGb": 120,
+        "retentionPolicy": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "arn:aws:ecr:eu-west-1:123456789012:repository/examplia/ml-inference",
+      "name": "examplia/ml-inference",
+      "type": "container_registry",
+      "props": {
+        "sku": "standard",
+        "totalGb": 1400,
+        "imageCount": 900,
+        "untaggedGb": 90,
+        "staleGb": 700,
+        "retentionPolicy": false
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "arn:aws:ecr:eu-west-1:123456789012:repository/examplia/web",
+      "name": "examplia/web",
+      "type": "container_registry",
+      "props": {
+        "sku": "standard",
+        "totalGb": 80,
+        "imageCount": 600,
+        "untaggedGb": 5,
+        "staleGb": 10,
+        "retentionPolicy": true
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "arn:aws:s3:::examplia-datalake-raw",
+      "name": "examplia-datalake-raw",
+      "type": "object_store",
+      "props": {
+        "sizeGb": 92000,
+        "tier": "standard",
+        "hasLifecycle": false,
+        "coldFraction": 0.72
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "arn:aws:s3:::examplia-ml-training-sets",
+      "name": "examplia-ml-training-sets",
+      "type": "object_store",
+      "props": {
+        "sizeGb": 31000,
+        "tier": "standard",
+        "hasLifecycle": false,
+        "coldFraction": 0.6
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "arn:aws:s3:::examplia-user-uploads",
+      "name": "examplia-user-uploads",
+      "type": "object_store",
+      "props": {
+        "sizeGb": 8800,
+        "tier": "standard",
+        "hasLifecycle": false,
+        "coldFraction": null
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "arn:aws:s3:::examplia-app-logs-archive",
+      "name": "examplia-app-logs-archive",
+      "type": "object_store",
+      "props": {
+        "sizeGb": 15000,
+        "tier": "standard",
+        "hasLifecycle": true,
+        "coldFraction": 0.9
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "arn:aws:s3:::examplia-tmp",
+      "name": "examplia-tmp",
+      "type": "object_store",
+      "props": {
+        "sizeGb": 40,
+        "tier": "standard",
+        "hasLifecycle": false,
+        "coldFraction": null
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "arn:aws:eks:eu-west-1:123456789012:nodegroup/eks-prod/core/c3d4e60aa800",
+      "name": "core",
+      "type": "k8s_node_pool",
+      "props": {
+        "clusterName": "eks-prod",
+        "poolName": "core",
+        "vmSize": "m5.2xlarge",
+        "nodeCount": 5,
+        "mode": "User",
+        "podCount": 61,
+        "autoscale": true,
+        "minCount": 3
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 46,
+        "cpuP95": 68,
+        "cpuMax": 88,
+        "offHoursCpuAvg": 35
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "arn:aws:eks:eu-west-1:123456789012:nodegroup/eks-prod/spot-experiments/c3d4e60ac800",
+      "name": "spot-experiments",
+      "type": "k8s_node_pool",
+      "props": {
+        "clusterName": "eks-prod",
+        "poolName": "spot-experiments",
+        "vmSize": "c5.2xlarge",
+        "nodeCount": 4,
+        "mode": "User",
+        "podCount": 0,
+        "autoscale": false
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 0.9,
+        "cpuP95": 2.1,
+        "cpuMax": 5,
+        "offHoursCpuAvg": 0.8
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "arn:aws:eks:eu-west-1:123456789012:nodegroup/eks-staging/default/c3d4e60ae800",
+      "name": "default",
+      "type": "k8s_node_pool",
+      "props": {
+        "clusterName": "eks-staging",
+        "poolName": "default",
+        "vmSize": "m5.xlarge",
+        "nodeCount": 2,
+        "mode": "User",
+        "podCount": 11,
+        "autoscale": false
+      },
+      "metrics": {
+        "windowDays": 30,
+        "cpuAvg": 12,
+        "cpuP95": 33,
+        "cpuMax": 60,
+        "offHoursCpuAvg": 2
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "env": "prod"
+      },
+      "id": "arn:aws:logs:eu-west-1:123456789012:log-group:/aws/eks/eks-prod/cluster",
+      "name": "/aws/eks/eks-prod/cluster",
+      "type": "log_store",
+      "props": {
+        "retentionDays": null,
+        "ingestGbPerDay": 40,
+        "storedGb": 22000
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "env": "prod"
+      },
+      "id": "arn:aws:logs:eu-west-1:123456789012:log-group:/aws/lambda/ingest-events",
+      "name": "/aws/lambda/ingest-events",
+      "type": "log_store",
+      "props": {
+        "retentionDays": null,
+        "ingestGbPerDay": 18,
+        "storedGb": 9500
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "env": "dev"
+      },
+      "id": "arn:aws:logs:eu-west-1:123456789012:log-group:/app/dev/debug",
+      "name": "/app/dev/debug",
+      "type": "log_store",
+      "props": {
+        "retentionDays": 365,
+        "ingestGbPerDay": 6,
+        "storedGb": 2100
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {
+        "env": "prod"
+      },
+      "id": "arn:aws:logs:eu-west-1:123456789012:log-group:/app/prod/audit",
+      "name": "/app/prod/audit",
+      "type": "log_store",
+      "props": {
+        "retentionDays": 90,
+        "ingestGbPerDay": 3,
+        "storedGb": 270
+      }
+    },
+    {
+      "provider": "aws",
+      "region": "eu-west-1",
+      "tags": {},
+      "id": "arn:aws:bedrock:eu-west-1:123456789012:inference-profile/summariser",
+      "name": "summariser-on-demand",
+      "type": "ai_deployment",
+      "props": {
+        "billing": "on-demand",
+        "model": "example-model",
+        "units": 0
+      }
+    }
+  ]
+}
