@@ -10,15 +10,15 @@
 <g class="r3"><text class="t" x="22" y="128"><tspan fill="#d7e4f0" class="b">Cloud cost audit</tspan><tspan fill="#fbbf24">   SYNTHETIC DEMO DATA (fictional company)</tspan></text></g>
 <g class="r4"><text class="t" x="22" y="147"><tspan fill="#7d8b99">Examplia Labs: AWS account (synthetic)  +  Examplia Labs: Azure subscription (synthetic)</tspan></text></g>
 <g class="r5"><text class="t" x="22" y="166"> </text></g>
-<g class="r6"><text class="t" x="22" y="185"><tspan fill="#d7e4f0" class="b">Estimated saving</tspan><tspan fill="#d7e4f0">   </tspan><tspan fill="#4ade80">$22,426.98 / month</tspan><tspan fill="#d7e4f0">   </tspan><tspan fill="#7d8b99">($269,124 / year, 49 findings)</tspan></text></g>
-<g class="r7"><text class="t" x="22" y="204"><tspan fill="#d7e4f0" class="b">Quick wins</tspan><tspan fill="#d7e4f0">         $5,659.62 / month from 26 low-effort, low-risk fixes</tspan></text></g>
+<g class="r6"><text class="t" x="22" y="185"><tspan fill="#d7e4f0" class="b">Estimated saving</tspan><tspan fill="#d7e4f0">   </tspan><tspan fill="#4ade80">$22,210.39 / month</tspan><tspan fill="#d7e4f0">   </tspan><tspan fill="#7d8b99">($266,525 / year, 49 findings)</tspan></text></g>
+<g class="r7"><text class="t" x="22" y="204"><tspan fill="#d7e4f0" class="b">Quick wins</tspan><tspan fill="#d7e4f0">         $5,443.03 / month from 26 low-effort, low-risk fixes</tspan></text></g>
 <g class="r8"><text class="t" x="22" y="223"> </text></g>
 <g class="r9"><text class="t" x="22" y="242"><tspan fill="#d7e4f0" class="b">By category</tspan></text></g>
 <g class="r10"><text class="t" x="22" y="261"><tspan fill="#d7e4f0">  AI spend                  $7,300  </tspan><tspan fill="#22d3ee">████████████████████████████</tspan><tspan fill="#d7e4f0"> </tspan><tspan fill="#7d8b99">33%</tspan></text></g>
 <g class="r11"><text class="t" x="22" y="280"><tspan fill="#d7e4f0">  Compute                $4,695.55  </tspan><tspan fill="#22d3ee">██████████████████</tspan><tspan fill="#d7e4f0"> </tspan><tspan fill="#7d8b99">21%</tspan></text></g>
 <g class="r12"><text class="t" x="22" y="299"><tspan fill="#d7e4f0">  Containers             $3,750.56  </tspan><tspan fill="#22d3ee">██████████████</tspan><tspan fill="#d7e4f0"> </tspan><tspan fill="#7d8b99">17%</tspan></text></g>
-<g class="r13"><text class="t" x="22" y="318"><tspan fill="#d7e4f0">  Storage                $2,408.12  </tspan><tspan fill="#22d3ee">█████████</tspan><tspan fill="#d7e4f0"> </tspan><tspan fill="#7d8b99">11%</tspan></text></g>
-<g class="r14"><text class="t" x="22" y="337"><tspan fill="#d7e4f0">  Orphaned resources     $1,805.61  </tspan><tspan fill="#22d3ee">███████</tspan><tspan fill="#d7e4f0"> </tspan><tspan fill="#7d8b99">8%</tspan></text></g>
+<g class="r13"><text class="t" x="22" y="318"><tspan fill="#d7e4f0">  Storage                $2,225.11  </tspan><tspan fill="#22d3ee">█████████</tspan><tspan fill="#d7e4f0"> </tspan><tspan fill="#7d8b99">10%</tspan></text></g>
+<g class="r14"><text class="t" x="22" y="337"><tspan fill="#d7e4f0">  Orphaned resources     $1,772.03  </tspan><tspan fill="#22d3ee">███████</tspan><tspan fill="#d7e4f0"> </tspan><tspan fill="#7d8b99">8%</tspan></text></g>
 <g class="r15"><text class="t" x="22" y="356"><tspan fill="#d7e4f0">  Observability          $1,712.30  </tspan><tspan fill="#22d3ee">███████</tspan><tspan fill="#d7e4f0"> </tspan><tspan fill="#7d8b99">8%</tspan></text></g>
 <g class="r16"><text class="t" x="22" y="375"><tspan fill="#d7e4f0">  Commitments              $754.84  </tspan><tspan fill="#22d3ee">███</tspan><tspan fill="#d7e4f0"> </tspan><tspan fill="#7d8b99">3%</tspan></text></g>
 <g class="r17"><text class="t" x="22" y="394"> </text></g>
@@ -36,5 +36,5 @@
 <g class="r29"><text class="t" x="22" y="622"><tspan fill="#d7e4f0">  10    $648.80  </tspan><tspan fill="#4ade80">low   </tspan><tspan fill="#d7e4f0">  </tspan><tspan fill="#fbbf24">medium</tspan><tspan fill="#d7e4f0">  aws    Snapshots older than the retention window: </tspan><tspan fill="#7d8b99">116 snapshots older than 90 days</tspan></text></g>
 <g class="r30"><text class="t" x="22" y="641"><tspan fill="#7d8b99">  … and 39 more in the JSON and HTML reports</tspan></text></g>
 <g class="r31"><text class="t" x="22" y="660"> </text></g>
-<g class="r32"><text class="t" x="22" y="679"><tspan fill="#7d8b99">Prices: 2026.12-r1 (2026-12-16), indicative list prices, not live. Estimates, not invoices.</tspan></text></g>
+<g class="r32"><text class="t" x="22" y="679"><tspan fill="#7d8b99">Prices: 2026.12-r2 (2026-12-16), indicative list prices, not live. Estimates, not invoices.</tspan></text></g>
 </svg>

@@ -43,7 +43,7 @@ export default {
         ...(hits.length > 5 ? [`...and ${hits.length - 5} more`] : []),
       ],
       monthlySaving: total,
-      assumption: `Sum of provisioned size x list price per GB-month for each disk's SKU; gross of the optional final snapshots (about a quarter of the disk price if kept, for 30 days).`,
+      assumption: `Sum of provisioned size x list price per GB-month for each disk's SKU; ${provider === 'azure' ? 'Azure Premium uses the P30 per-GB rate, so smaller Premium disks are understated; ' : ''}gross of the optional final snapshots (about a quarter of the disk price if kept, for 30 days).`,
       effort: 'low',
       risk: 'low',
       fix: {

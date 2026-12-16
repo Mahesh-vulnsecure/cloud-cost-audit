@@ -1,9 +1,9 @@
 {
-  "version": "2026.12-r1",
+  "version": "2026.12-r2",
   "date": "2026-12-16",
   "currency": "USD",
   "hoursPerMonth": 730,
-  "source": "Indicative, rounded pay-as-you-go list-price figures (US East / East US) entered from the maintainer's recollection of the public Azure and AWS pricing pages. They have NOT yet been verified against those pages or a billing account, and they are not fetched live. Verify every figure before use. Treat every figure as indicative (+/-15%) and re-check against the current pricing pages and the client's own rates before quoting a saving. Discounts (EA, MACC, EDP, PPA) are not modelled.",
+  "source": "Indicative, rounded pay-as-you-go list prices in USD, not fetched live by the tool; discounts (EA, MACC, EDP, private pricing) are not modelled. VERIFIED on 2026-12-16 against Microsoft's Retail Prices API (prices.azure.com/api/retail/prices, region eastus): Azure VM sizes, public IP, Container Registry storage, Log Analytics retention, Standard SSD and Standard HDD disks, blob storage tiers, Application Gateway Standard v2 fixed cost, Azure OpenAI provisioned (Global) unit price. VERIFIED on 2026-12-16 against the JSON behind AWS's pricing pages (US East, N. Virginia): EC2 sizes, EBS volume types, EBS snapshots, S3 storage classes. NOT VERIFIED (kept as indicative): Azure Standard Load Balancer, AWS load balancers, AWS public IPv4, CloudWatch Logs storage, ECR storage, the commitment discount percentages, and the Bedrock model-unit price (a placeholder). Basis notes for Azure Premium SSD, Azure snapshots and the OpenAI unit price are in the 'notes' field.",
   "sourceUrls": [
     "https://azure.microsoft.com/pricing/",
     "https://aws.amazon.com/pricing/"
@@ -11,81 +11,263 @@
   "vmFamilies": {
     "azure": {
       "Dsv5": [
-        { "size": "Standard_D2s_v5", "vcpu": 2, "hourly": 0.096 },
-        { "size": "Standard_D4s_v5", "vcpu": 4, "hourly": 0.192 },
-        { "size": "Standard_D8s_v5", "vcpu": 8, "hourly": 0.384 },
-        { "size": "Standard_D16s_v5", "vcpu": 16, "hourly": 0.768 },
-        { "size": "Standard_D32s_v5", "vcpu": 32, "hourly": 1.536 }
+        {
+          "size": "Standard_D2s_v5",
+          "vcpu": 2,
+          "hourly": 0.096
+        },
+        {
+          "size": "Standard_D4s_v5",
+          "vcpu": 4,
+          "hourly": 0.192
+        },
+        {
+          "size": "Standard_D8s_v5",
+          "vcpu": 8,
+          "hourly": 0.384
+        },
+        {
+          "size": "Standard_D16s_v5",
+          "vcpu": 16,
+          "hourly": 0.768
+        },
+        {
+          "size": "Standard_D32s_v5",
+          "vcpu": 32,
+          "hourly": 1.536
+        }
       ],
       "Esv5": [
-        { "size": "Standard_E2s_v5", "vcpu": 2, "hourly": 0.126 },
-        { "size": "Standard_E4s_v5", "vcpu": 4, "hourly": 0.252 },
-        { "size": "Standard_E8s_v5", "vcpu": 8, "hourly": 0.504 },
-        { "size": "Standard_E16s_v5", "vcpu": 16, "hourly": 1.008 }
+        {
+          "size": "Standard_E2s_v5",
+          "vcpu": 2,
+          "hourly": 0.126
+        },
+        {
+          "size": "Standard_E4s_v5",
+          "vcpu": 4,
+          "hourly": 0.252
+        },
+        {
+          "size": "Standard_E8s_v5",
+          "vcpu": 8,
+          "hourly": 0.504
+        },
+        {
+          "size": "Standard_E16s_v5",
+          "vcpu": 16,
+          "hourly": 1.008
+        }
       ],
       "Fsv2": [
-        { "size": "Standard_F2s_v2", "vcpu": 2, "hourly": 0.085 },
-        { "size": "Standard_F4s_v2", "vcpu": 4, "hourly": 0.169 },
-        { "size": "Standard_F8s_v2", "vcpu": 8, "hourly": 0.338 },
-        { "size": "Standard_F16s_v2", "vcpu": 16, "hourly": 0.677 }
+        {
+          "size": "Standard_F2s_v2",
+          "vcpu": 2,
+          "hourly": 0.085
+        },
+        {
+          "size": "Standard_F4s_v2",
+          "vcpu": 4,
+          "hourly": 0.169
+        },
+        {
+          "size": "Standard_F8s_v2",
+          "vcpu": 8,
+          "hourly": 0.338
+        },
+        {
+          "size": "Standard_F16s_v2",
+          "vcpu": 16,
+          "hourly": 0.677
+        }
       ]
     },
     "aws": {
       "m5": [
-        { "size": "m5.large", "vcpu": 2, "hourly": 0.096 },
-        { "size": "m5.xlarge", "vcpu": 4, "hourly": 0.192 },
-        { "size": "m5.2xlarge", "vcpu": 8, "hourly": 0.384 },
-        { "size": "m5.4xlarge", "vcpu": 16, "hourly": 0.768 },
-        { "size": "m5.8xlarge", "vcpu": 32, "hourly": 1.536 }
+        {
+          "size": "m5.large",
+          "vcpu": 2,
+          "hourly": 0.096
+        },
+        {
+          "size": "m5.xlarge",
+          "vcpu": 4,
+          "hourly": 0.192
+        },
+        {
+          "size": "m5.2xlarge",
+          "vcpu": 8,
+          "hourly": 0.384
+        },
+        {
+          "size": "m5.4xlarge",
+          "vcpu": 16,
+          "hourly": 0.768
+        },
+        {
+          "size": "m5.8xlarge",
+          "vcpu": 32,
+          "hourly": 1.536
+        }
       ],
       "r5": [
-        { "size": "r5.large", "vcpu": 2, "hourly": 0.126 },
-        { "size": "r5.xlarge", "vcpu": 4, "hourly": 0.252 },
-        { "size": "r5.2xlarge", "vcpu": 8, "hourly": 0.504 },
-        { "size": "r5.4xlarge", "vcpu": 16, "hourly": 1.008 }
+        {
+          "size": "r5.large",
+          "vcpu": 2,
+          "hourly": 0.126
+        },
+        {
+          "size": "r5.xlarge",
+          "vcpu": 4,
+          "hourly": 0.252
+        },
+        {
+          "size": "r5.2xlarge",
+          "vcpu": 8,
+          "hourly": 0.504
+        },
+        {
+          "size": "r5.4xlarge",
+          "vcpu": 16,
+          "hourly": 1.008
+        }
       ],
       "c5": [
-        { "size": "c5.large", "vcpu": 2, "hourly": 0.085 },
-        { "size": "c5.xlarge", "vcpu": 4, "hourly": 0.17 },
-        { "size": "c5.2xlarge", "vcpu": 8, "hourly": 0.34 },
-        { "size": "c5.4xlarge", "vcpu": 16, "hourly": 0.68 }
+        {
+          "size": "c5.large",
+          "vcpu": 2,
+          "hourly": 0.085
+        },
+        {
+          "size": "c5.xlarge",
+          "vcpu": 4,
+          "hourly": 0.17
+        },
+        {
+          "size": "c5.2xlarge",
+          "vcpu": 8,
+          "hourly": 0.34
+        },
+        {
+          "size": "c5.4xlarge",
+          "vcpu": 16,
+          "hourly": 0.68
+        }
       ],
       "t3": [
-        { "size": "t3.medium", "vcpu": 2, "hourly": 0.0416 },
-        { "size": "t3.large", "vcpu": 2, "hourly": 0.0832 },
-        { "size": "t3.xlarge", "vcpu": 4, "hourly": 0.1664 }
+        {
+          "size": "t3.medium",
+          "vcpu": 2,
+          "hourly": 0.0416
+        },
+        {
+          "size": "t3.large",
+          "vcpu": 2,
+          "hourly": 0.0832
+        },
+        {
+          "size": "t3.xlarge",
+          "vcpu": 4,
+          "hourly": 0.1664
+        }
       ]
     }
   },
   "commitment": {
     "note": "Typical discount of a 1-year, no-upfront commitment versus pay-as-you-go for general-purpose compute. Real discounts vary by family, region and term.",
-    "azure": { "reservation1yr": 0.36, "savingsPlan1yr": 0.2 },
-    "aws": { "computeSavingsPlan1yr": 0.27, "ec2InstanceSavingsPlan1yr": 0.33 }
+    "azure": {
+      "reservation1yr": 0.36,
+      "savingsPlan1yr": 0.2
+    },
+    "aws": {
+      "computeSavingsPlan1yr": 0.27,
+      "ec2InstanceSavingsPlan1yr": 0.33
+    }
   },
   "disk": {
-    "azure": { "Premium_LRS": 0.132, "StandardSSD_LRS": 0.075, "Standard_LRS": 0.045 },
-    "aws": { "gp3": 0.08, "gp2": 0.1, "io1": 0.125, "io2": 0.125, "st1": 0.045, "sc1": 0.015 }
+    "azure": {
+      "Premium_LRS": 0.132,
+      "StandardSSD_LRS": 0.075,
+      "Standard_LRS": 0.045
+    },
+    "aws": {
+      "gp3": 0.08,
+      "gp2": 0.1,
+      "io1": 0.125,
+      "io2": 0.125,
+      "st1": 0.045,
+      "sc1": 0.015
+    }
   },
-  "snapshotPerGbMonth": { "azure": 0.05, "aws": 0.05 },
-  "publicIpMonthly": { "azure": 3.65, "aws": 3.65 },
+  "snapshotPerGbMonth": {
+    "azure": 0.05,
+    "aws": 0.05
+  },
+  "publicIpMonthly": {
+    "azure": 3.65,
+    "aws": 3.65
+  },
   "loadBalancerMonthly": {
-    "azure": { "standard": 18.25, "applicationGateway": 179.58, "basic": 0 },
-    "aws": { "application": 16.43, "network": 16.43, "classic": 18.25, "gateway": 9.13 }
+    "azure": {
+      "standard": 18.25,
+      "applicationGateway": 146,
+      "basic": 0
+    },
+    "aws": {
+      "application": 16.43,
+      "network": 16.43,
+      "classic": 18.25,
+      "gateway": 9.13
+    }
   },
-  "registryStoragePerGbMonth": { "azure": 0.1, "aws": 0.1 },
-  "registryIncludedGb": { "azure": { "Basic": 10, "Standard": 100, "Premium": 500 }, "aws": {} },
+  "registryStoragePerGbMonth": {
+    "azure": 0.1,
+    "aws": 0.1
+  },
+  "registryIncludedGb": {
+    "azure": {
+      "Basic": 10,
+      "Standard": 100,
+      "Premium": 500
+    },
+    "aws": {}
+  },
   "objectStoragePerGbMonth": {
-    "azure": { "hot": 0.018, "cool": 0.01, "cold": 0.0045, "archive": 0.002 },
-    "aws": { "standard": 0.023, "standardIa": 0.0125, "glacierInstant": 0.004, "glacierFlexible": 0.0036, "deepArchive": 0.00099 }
+    "azure": {
+      "hot": 0.0208,
+      "cool": 0.0152,
+      "cold": 0.0036,
+      "archive": 0.00099
+    },
+    "aws": {
+      "standard": 0.023,
+      "standardIa": 0.0125,
+      "glacierInstant": 0.004,
+      "glacierFlexible": 0.0036,
+      "deepArchive": 0.00099
+    }
   },
   "logs": {
-    "azure": { "retentionPerGbMonthBeyondFree": 0.1, "freeRetentionDays": 31 },
-    "aws": { "storagePerGbMonth": 0.03 }
+    "azure": {
+      "retentionPerGbMonthBeyondFree": 0.1,
+      "freeRetentionDays": 31
+    },
+    "aws": {
+      "storagePerGbMonth": 0.03
+    }
   },
   "aiProvisioned": {
-    "azureOpenAiPtuHourly": 1.0,
-    "bedrockModelUnitHourly": 21.0,
+    "azureOpenAiPtuHourly": 1,
+    "bedrockModelUnitHourly": 21,
     "note": "Bedrock provisioned-throughput price per model unit varies widely by model and commitment term; 21.00 is a placeholder mid-range value. The finding states this assumption."
   },
-  "k8sNodePool": { "note": "Node pools are priced as their VMs; see vmFamilies." }
+  "k8sNodePool": {
+    "note": "Node pools are priced as their VMs; see vmFamilies."
+  },
+  "notes": {
+    "azurePremiumDisk": "Premium_LRS 0.132/GB matches the P30 tier (135.17 per 1024 GB). Smaller tiers cost more per GB (P10 is about 0.154), so Premium savings on small disks are understated.",
+    "azureSnapshot": "Azure snapshot 0.05/GB is the standard (HDD-stored) snapshot rate. Snapshots kept on premium storage cost about 0.132/GB.",
+    "azureOpenAiPtu": "azureOpenAiPtuHourly 1.00 is the Global provisioned-managed rate. Regional deployments cost about 2.00 per PTU-hour, so a Regional deployment saves up to twice the figure shown. The inventory does not distinguish the two.",
+    "applicationGateway": "applicationGateway 146.00 is the Standard v2 fixed cost (0.20/h x 730). Capacity-unit charges are extra and not modelled."
+  }
 }

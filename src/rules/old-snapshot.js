@@ -26,7 +26,7 @@ export default {
         ...top.map((s) => `${s.name}: ${s.props.ageDays} days old, ${s.props.sizeGb} GB`),
       ],
       monthlySaving: round2(totalGb * rate),
-      assumption: `Billed size = reported incremental size, or 50% of provisioned size when not reported; ${usd(rate)}/GB-month list price.`,
+      assumption: `Billed size = reported incremental size, or 50% of provisioned size when not reported; ${usd(rate)}/GB-month list price${provider === 'azure' ? ' (the standard HDD-stored snapshot rate; premium-stored snapshots cost more)' : ''}.`,
       effort: 'low',
       risk: orphaned ? 'medium' : 'low',
       fix: provider === 'azure'

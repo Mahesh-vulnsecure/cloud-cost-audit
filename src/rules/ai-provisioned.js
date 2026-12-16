@@ -31,7 +31,7 @@ export default {
           p.commitmentTerm ? `Commitment term: ${p.commitmentTerm}` : 'No commitment term: capacity can be changed',
         ],
         monthlySaving: saving,
-        assumption: `${p.units - newUnits} ${unit}s x ${usd(hourly)}/h x ${ctx.prices.hoursPerMonth} h. ${minBinds ? `The ${newUnits}-unit minimum is the binding constraint, so p95 load would land at about ${resultingP95}% of the smaller capacity (the ${target}% target would allow ${needed})` : `Sized for a ${target}% p95 target, which gives about ${resultingP95}% after rounding up to whole units`}; bursts above that are throttled (HTTP 429), so keep a pay-as-you-go deployment as spill-over. ${r.provider === 'aws' ? 'The model-unit price is a placeholder mid-range value: replace it with your contracted rate.' : ''}`.trim(),
+        assumption: `${p.units - newUnits} ${unit}s x ${usd(hourly)}/h x ${ctx.prices.hoursPerMonth} h.${r.provider === 'azure' ? ' The rate is the Global provisioned deployment price; a Regional deployment costs about twice as much per PTU, so its saving would be larger.' : ''} ${minBinds ? `The ${newUnits}-unit minimum is the binding constraint, so p95 load would land at about ${resultingP95}% of the smaller capacity (the ${target}% target would allow ${needed})` : `Sized for a ${target}% p95 target, which gives about ${resultingP95}% after rounding up to whole units`}; bursts above that are throttled (HTTP 429), so keep a pay-as-you-go deployment as spill-over. ${r.provider === 'aws' ? 'The model-unit price is a placeholder mid-range value: replace it with your contracted rate.' : ''}`.trim(),
         effort: 'medium',
         risk: 'medium',
         fix: r.provider === 'azure'

@@ -3,13 +3,13 @@
     "name": "cloud-cost-audit",
     "version": "0.1.0"
   },
-  "generatedAt": "2026-12-16T13:05:42.279Z",
+  "generatedAt": "2026-12-16T15:11:28.851Z",
   "synthetic": true,
   "priceTable": {
-    "version": "2026.12-r1",
+    "version": "2026.12-r2",
     "date": "2026-12-16",
     "currency": "USD",
-    "source": "Indicative, rounded pay-as-you-go list-price figures (US East / East US) entered from the maintainer's recollection of the public Azure and AWS pricing pages. They have NOT yet been verified against those pages or a billing account, and they are not fetched live. Verify every figure before use. Treat every figure as indicative (+/-15%) and re-check against the current pricing pages and the client's own rates before quoting a saving. Discounts (EA, MACC, EDP, PPA) are not modelled."
+    "source": "Indicative, rounded pay-as-you-go list prices in USD, not fetched live by the tool; discounts (EA, MACC, EDP, private pricing) are not modelled. VERIFIED on 2026-12-16 against Microsoft's Retail Prices API (prices.azure.com/api/retail/prices, region eastus): Azure VM sizes, public IP, Container Registry storage, Log Analytics retention, Standard SSD and Standard HDD disks, blob storage tiers, Application Gateway Standard v2 fixed cost, Azure OpenAI provisioned (Global) unit price. VERIFIED on 2026-12-16 against the JSON behind AWS's pricing pages (US East, N. Virginia): EC2 sizes, EBS volume types, EBS snapshots, S3 storage classes. NOT VERIFIED (kept as indicative): Azure Standard Load Balancer, AWS load balancers, AWS public IPv4, CloudWatch Logs storage, ECR storage, the commitment discount percentages, and the Bedrock model-unit price (a placeholder). Basis notes for Azure Premium SSD, Azure snapshots and the OpenAI unit price are in the 'notes' field."
   },
   "accounts": [
     {
@@ -34,11 +34,11 @@
     }
   ],
   "summary": {
-    "totalMonthlySaving": 22426.98,
-    "totalAnnualSaving": 269123.76,
+    "totalMonthlySaving": 22210.39,
+    "totalAnnualSaving": 266524.68,
     "findingCount": 49,
     "quickWinCount": 26,
-    "quickWinMonthlySaving": 5659.62,
+    "quickWinMonthlySaving": 5443.03,
     "byCategory": [
       {
         "key": "AI spend",
@@ -58,12 +58,12 @@
       {
         "key": "Storage",
         "count": 8,
-        "monthlySaving": 2408.12
+        "monthlySaving": 2225.11
       },
       {
         "key": "Orphaned resources",
         "count": 10,
-        "monthlySaving": 1805.61
+        "monthlySaving": 1772.03
       },
       {
         "key": "Observability",
@@ -80,7 +80,7 @@
       {
         "key": "azure",
         "count": 23,
-        "monthlySaving": 15305.83
+        "monthlySaving": 15089.24
       },
       {
         "key": "aws",
@@ -138,7 +138,7 @@
         "No commitment term: capacity can be changed"
       ],
       "monthlySaving": 7300,
-      "assumption": "10 PTUs x $1/h x 730 h. The 15-unit minimum is the binding constraint, so p95 load would land at about 28% of the smaller capacity (the 70% target would allow 7); bursts above that are throttled (HTTP 429), so keep a pay-as-you-go deployment as spill-over.",
+      "assumption": "10 PTUs x $1/h x 730 h. The rate is the Global provisioned deployment price; a Regional deployment costs about twice as much per PTU, so its saving would be larger. The 15-unit minimum is the binding constraint, so p95 load would land at about 28% of the smaller capacity (the 70% target would allow 7); bursts above that are throttled (HTTP 429), so keep a pay-as-you-go deployment as spill-over.",
       "effort": "medium",
       "risk": "medium",
       "fix": {
@@ -234,7 +234,7 @@
         "...and 4 more"
       ],
       "monthlySaving": 748.04,
-      "assumption": "Sum of provisioned size x list price per GB-month for each disk's SKU; gross of the optional final snapshots (about a quarter of the disk price if kept, for 30 days).",
+      "assumption": "Sum of provisioned size x list price per GB-month for each disk's SKU; Azure Premium uses the P30 per-GB rate, so smaller Premium disks are understated; gross of the optional final snapshots (about a quarter of the disk price if kept, for 30 days).",
       "effort": "low",
       "risk": "low",
       "fix": {
@@ -487,35 +487,6 @@
       "rank": 11
     },
     {
-      "ruleId": "storage-no-lifecycle",
-      "title": "Object storage with no lifecycle policy",
-      "category": "Storage",
-      "provider": "azure",
-      "account": "00000000-0000-0000-0000-000000000000",
-      "resource": {
-        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-shared/providers/Microsoft.Storage/storageAccounts/examplialogsarchive",
-        "name": "examplialogsarchive",
-        "type": "object_store",
-        "region": "westeurope"
-      },
-      "evidence": [
-        "61000 GB on hot, no lifecycle rule",
-        "78% of data not modified in 90+ days (from storage inventory)"
-      ],
-      "monthlySaving": 380.64,
-      "assumption": "47580 GB moved hot -> cool saves $0.01/GB-month at list price. Retrieval and early-deletion fees are not netted.",
-      "effort": "low",
-      "risk": "low",
-      "fix": {
-        "summary": "Add a management policy: cool after 90 days, archive/delete as your retention rules allow.",
-        "commands": [
-          "az storage account management-policy create --account-name examplialogsarchive -g rg-shared --policy @lifecycle.json   # rule: baseBlob tierToCool daysAfterModificationGreaterThan 90"
-        ]
-      },
-      "priority": 380.64,
-      "rank": 12
-    },
-    {
       "ruleId": "missing-commitment",
       "title": "Steady workloads with no reservation or savings plan",
       "category": "Commitments",
@@ -547,7 +518,7 @@
         ]
       },
       "priority": 313.46,
-      "rank": 13
+      "rank": 12
     },
     {
       "ruleId": "oversized-compute",
@@ -601,7 +572,7 @@
         ]
       },
       "priority": 299.01,
-      "rank": 14
+      "rank": 13
     },
     {
       "ruleId": "missing-commitment",
@@ -635,7 +606,7 @@
         ]
       },
       "priority": 290.41,
-      "rank": 15
+      "rank": 14
     },
     {
       "ruleId": "stopped-compute",
@@ -664,6 +635,35 @@
         ]
       },
       "priority": 280.32,
+      "rank": 15
+    },
+    {
+      "ruleId": "storage-no-lifecycle",
+      "title": "Object storage with no lifecycle policy",
+      "category": "Storage",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-shared/providers/Microsoft.Storage/storageAccounts/examplialogsarchive",
+        "name": "examplialogsarchive",
+        "type": "object_store",
+        "region": "westeurope"
+      },
+      "evidence": [
+        "61000 GB on hot, no lifecycle rule",
+        "78% of data not modified in 90+ days (from storage inventory)"
+      ],
+      "monthlySaving": 266.45,
+      "assumption": "47580 GB moved hot -> cool saves $0.01/GB-month at list price. Retrieval and early-deletion fees are not netted.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Add a management policy: cool after 90 days, archive/delete as your retention rules allow.",
+        "commands": [
+          "az storage account management-policy create --account-name examplialogsarchive -g rg-shared --policy @lifecycle.json   # rule: baseBlob tierToCool daysAfterModificationGreaterThan 90"
+        ]
+      },
+      "priority": 266.45,
       "rank": 16
     },
     {
@@ -831,35 +831,6 @@
       "rank": 21
     },
     {
-      "ruleId": "idle-load-balancer",
-      "title": "Load balancer with no backends or traffic",
-      "category": "Orphaned resources",
-      "provider": "azure",
-      "account": "00000000-0000-0000-0000-000000000000",
-      "resource": {
-        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/applicationGateways/agw-old-portal",
-        "name": "agw-old-portal",
-        "type": "load_balancer",
-        "region": "westeurope"
-      },
-      "evidence": [
-        "No registered backend targets",
-        "Kind: applicationGateway, created 640 days ago"
-      ],
-      "monthlySaving": 179.58,
-      "assumption": "Fixed hourly charge only ($179.58/month list); usage-based charges (LCU / data processed) are near zero for an idle balancer and are not counted.",
-      "effort": "low",
-      "risk": "low",
-      "fix": {
-        "summary": "Confirm nothing resolves to its frontend IP, then delete it.",
-        "commands": [
-          "az network application-gateway delete -g rg-legacy -n agw-old-portal"
-        ]
-      },
-      "priority": 179.58,
-      "rank": 22
-    },
-    {
       "ruleId": "log-retention-excess",
       "title": "Log retention longer than needed",
       "category": "Observability",
@@ -886,7 +857,7 @@
         ]
       },
       "priority": 178.8,
-      "rank": 23
+      "rank": 22
     },
     {
       "ruleId": "old-snapshot",
@@ -909,7 +880,7 @@
         "snap-027: 363 days old, 512 GB"
       ],
       "monthlySaving": 221.5,
-      "assumption": "Billed size = reported incremental size, or 50% of provisioned size when not reported; $0.05/GB-month list price.",
+      "assumption": "Billed size = reported incremental size, or 50% of provisioned size when not reported; $0.05/GB-month list price (the standard HDD-stored snapshot rate; premium-stored snapshots cost more).",
       "effort": "low",
       "risk": "medium",
       "fix": {
@@ -920,7 +891,7 @@
         ]
       },
       "priority": 177.2,
-      "rank": 24
+      "rank": 23
     },
     {
       "ruleId": "stopped-compute",
@@ -950,36 +921,36 @@
         ]
       },
       "priority": 162.2,
-      "rank": 25
+      "rank": 24
     },
     {
-      "ruleId": "storage-no-lifecycle",
-      "title": "Object storage with no lifecycle policy",
-      "category": "Storage",
+      "ruleId": "idle-load-balancer",
+      "title": "Load balancer with no backends or traffic",
+      "category": "Orphaned resources",
       "provider": "azure",
       "account": "00000000-0000-0000-0000-000000000000",
       "resource": {
-        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Storage/storageAccounts/examplialabsbackups",
-        "name": "examplialabsbackups",
-        "type": "object_store",
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-legacy/providers/Microsoft.Network/applicationGateways/agw-old-portal",
+        "name": "agw-old-portal",
+        "type": "load_balancer",
         "region": "westeurope"
       },
       "evidence": [
-        "38000 GB on hot, no lifecycle rule",
-        "Data age not measured; assuming 40% is older than 90 days"
+        "No registered backend targets",
+        "Kind: applicationGateway, created 640 days ago"
       ],
-      "monthlySaving": 121.6,
-      "assumption": "15200 GB moved hot -> cool saves $0.01/GB-month at list price; the cold fraction is an assumption until a storage inventory report confirms it. Retrieval and early-deletion fees are not netted.",
+      "monthlySaving": 146,
+      "assumption": "Fixed hourly charge only ($146/month list); usage-based charges (LCU / data processed) are near zero for an idle balancer and are not counted.",
       "effort": "low",
       "risk": "low",
       "fix": {
-        "summary": "Add a management policy: cool after 90 days, archive/delete as your retention rules allow.",
+        "summary": "Confirm nothing resolves to its frontend IP, then delete it.",
         "commands": [
-          "az storage account management-policy create --account-name examplialabsbackups -g rg-backup --policy @lifecycle.json   # rule: baseBlob tierToCool daysAfterModificationGreaterThan 90"
+          "az network application-gateway delete -g rg-legacy -n agw-old-portal"
         ]
       },
-      "priority": 121.6,
-      "rank": 26
+      "priority": 146,
+      "rank": 25
     },
     {
       "ruleId": "registry-bloat",
@@ -1009,7 +980,7 @@
         ]
       },
       "priority": 118,
-      "rank": 27
+      "rank": 26
     },
     {
       "ruleId": "idle-compute",
@@ -1039,36 +1010,7 @@
         ]
       },
       "priority": 112.13,
-      "rank": 28
-    },
-    {
-      "ruleId": "storage-no-lifecycle",
-      "title": "Object storage with no lifecycle policy",
-      "category": "Storage",
-      "provider": "azure",
-      "account": "00000000-0000-0000-0000-000000000000",
-      "resource": {
-        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-data/providers/Microsoft.Storage/storageAccounts/examplialabsmldata",
-        "name": "examplialabsmldata",
-        "type": "object_store",
-        "region": "westeurope"
-      },
-      "evidence": [
-        "24500 GB on hot, no lifecycle rule",
-        "55% of data not modified in 90+ days (from storage inventory)"
-      ],
-      "monthlySaving": 107.8,
-      "assumption": "13475 GB moved hot -> cool saves $0.01/GB-month at list price. Retrieval and early-deletion fees are not netted.",
-      "effort": "low",
-      "risk": "low",
-      "fix": {
-        "summary": "Add a management policy: cool after 90 days, archive/delete as your retention rules allow.",
-        "commands": [
-          "az storage account management-policy create --account-name examplialabsmldata -g rg-prod-data --policy @lifecycle.json   # rule: baseBlob tierToCool daysAfterModificationGreaterThan 90"
-        ]
-      },
-      "priority": 107.8,
-      "rank": 29
+      "rank": 27
     },
     {
       "ruleId": "nonprod-out-of-hours",
@@ -1106,7 +1048,36 @@
         ]
       },
       "priority": 86.1,
-      "rank": 30
+      "rank": 28
+    },
+    {
+      "ruleId": "storage-no-lifecycle",
+      "title": "Object storage with no lifecycle policy",
+      "category": "Storage",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-backup/providers/Microsoft.Storage/storageAccounts/examplialabsbackups",
+        "name": "examplialabsbackups",
+        "type": "object_store",
+        "region": "westeurope"
+      },
+      "evidence": [
+        "38000 GB on hot, no lifecycle rule",
+        "Data age not measured; assuming 40% is older than 90 days"
+      ],
+      "monthlySaving": 85.12,
+      "assumption": "15200 GB moved hot -> cool saves $0.01/GB-month at list price; the cold fraction is an assumption until a storage inventory report confirms it. Retrieval and early-deletion fees are not netted.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Add a management policy: cool after 90 days, archive/delete as your retention rules allow.",
+        "commands": [
+          "az storage account management-policy create --account-name examplialabsbackups -g rg-backup --policy @lifecycle.json   # rule: baseBlob tierToCool daysAfterModificationGreaterThan 90"
+        ]
+      },
+      "priority": 85.12,
+      "rank": 29
     },
     {
       "ruleId": "registry-bloat",
@@ -1135,7 +1106,7 @@
         ]
       },
       "priority": 79,
-      "rank": 31
+      "rank": 30
     },
     {
       "ruleId": "registry-bloat",
@@ -1164,6 +1135,35 @@
         ]
       },
       "priority": 76,
+      "rank": 31
+    },
+    {
+      "ruleId": "storage-no-lifecycle",
+      "title": "Object storage with no lifecycle policy",
+      "category": "Storage",
+      "provider": "azure",
+      "account": "00000000-0000-0000-0000-000000000000",
+      "resource": {
+        "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-data/providers/Microsoft.Storage/storageAccounts/examplialabsmldata",
+        "name": "examplialabsmldata",
+        "type": "object_store",
+        "region": "westeurope"
+      },
+      "evidence": [
+        "24500 GB on hot, no lifecycle rule",
+        "55% of data not modified in 90+ days (from storage inventory)"
+      ],
+      "monthlySaving": 75.46,
+      "assumption": "13475 GB moved hot -> cool saves $0.01/GB-month at list price. Retrieval and early-deletion fees are not netted.",
+      "effort": "low",
+      "risk": "low",
+      "fix": {
+        "summary": "Add a management policy: cool after 90 days, archive/delete as your retention rules allow.",
+        "commands": [
+          "az storage account management-policy create --account-name examplialabsmldata -g rg-prod-data --policy @lifecycle.json   # rule: baseBlob tierToCool daysAfterModificationGreaterThan 90"
+        ]
+      },
+      "priority": 75.46,
       "rank": 32
     },
     {

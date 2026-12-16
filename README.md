@@ -86,9 +86,13 @@ Other options: `--out <dir>`, `--format terminal,json,html`, `--top <n>`, `--min
 ## Prices
 
 Estimates come from a small versioned table, [data/prices.json](data/prices.json): rounded pay-as-you-go list prices
-with a version, a date and a source note. **No live pricing API is called.** The figures are indicative, entered from
-recollection of the public pricing pages, and **not yet verified against those pages**; negotiated discounts are not
-modelled. Verify them against the current pricing pages and the client's own rates before using or quoting a saving.
+with a version, a date and a source note. **No live pricing API is called.** The figures are indicative and rounded; negotiated discounts are not modelled.
+
+- **Verified on 2026-12-16** against Microsoft's Retail Prices API (eastus): Azure VM sizes, public IP, Container Registry storage, Log Analytics retention, Standard SSD/HDD disks, blob tiers, Application Gateway v2 fixed cost, Azure OpenAI provisioned (Global) unit price. And against the JSON behind AWS's pricing pages (US East): EC2 sizes, EBS volume types and snapshots, S3 storage classes.
+- **Not verified:** Azure Standard Load Balancer, AWS load balancers, AWS public IPv4, CloudWatch Logs storage, ECR storage, the commitment discount percentages, and the Bedrock model-unit price (a placeholder).
+- Basis notes (Premium SSD is the P30 rate, snapshots are the HDD-stored rate, the OpenAI rate is Global not Regional, Application Gateway excludes capacity units) are in the `notes` field of the table.
+
+Re-check against the client's own rates before quoting a saving.
 
 ## How it is built
 
@@ -135,7 +139,7 @@ bash scripts/screenshot.sh <playwright-docker-image>   # docs/sample-report.html
 | Azure collector (`@azure/arm-*`) | **Mocked SDK responses only. Never run against a live subscription.** |
 | AWS collector (AWS SDK v3) | **Mocked SDK responses only. Never run against a live account.** |
 | Read-only guarantee | Tested on mocks and by source inspection; not verified against real IAM / RBAC |
-| Price table | Indicative values entered from recollection; **not yet verified** against the pricing pages or a billing account |
+| Price table | Most compute, disk, storage and OpenAI figures verified 2026-12-16 against the official Azure and AWS price sources; load balancers, AWS public IPv4, log/ECR storage, commitment discounts and the Bedrock value are **not verified** |
 
 ## Limits worth knowing
 

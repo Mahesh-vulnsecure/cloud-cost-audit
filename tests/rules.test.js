@@ -142,7 +142,7 @@ test('idle-load-balancer: empty and near-idle balancers priced by kind', () => {
   const busy = res('aws', 'load_balancer', { props: { kind: 'application', backendCount: 2, requestsPerDay: 100000 } });
   const [f] = run('idle-load-balancer', ctx('azure', [empty]));
   assertFindingShape(f, assert);
-  near(f.monthlySaving, 179.58);
+  near(f.monthlySaving, 146);
   assert.equal(f.risk, 'low');
   const out = run('idle-load-balancer', ctx('aws', [quiet, busy]));
   assert.equal(out.length, 1);
@@ -180,7 +180,7 @@ test('storage-no-lifecycle: uses measured cold fraction, else the stated assumpt
   const known = res('azure', 'object_store', { props: { sizeGb: 61000, tier: 'hot', hasLifecycle: false, coldFraction: 0.78 } });
   const [f] = run('storage-no-lifecycle', ctx('azure', [known]));
   assertFindingShape(f, assert);
-  near(f.monthlySaving, 61000 * 0.78 * (0.018 - 0.01));
+  near(f.monthlySaving, 61000 * 0.78 * (0.0208 - 0.0152));
   const unknown = res('aws', 'object_store', { props: { sizeGb: 10000, tier: 'standard', hasLifecycle: false, coldFraction: null } });
   const [g] = run('storage-no-lifecycle', ctx('aws', [unknown]));
   near(g.monthlySaving, 10000 * 0.4 * (0.023 - 0.0125));

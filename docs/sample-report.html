@@ -65,7 +65,7 @@ code.i{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:12.5px}
 <header class="top"><div class="wrap">
   <h1>Cloud cost audit</h1>
   <div class="sub">Examplia Labs: AWS account (synthetic)  |  Examplia Labs: Azure subscription (synthetic)</div>
-  <div class="sub">Data as of 2026-12-01 &middot; report generated 2026-12-16 &middot; prices 2026.12-r1</div>
+  <div class="sub">Data as of 2026-12-01 &middot; report generated 2026-12-16 &middot; prices 2026.12-r2</div>
   <div class="banner"><strong>SYNTHETIC DATA.</strong> Examplia Labs is a fictional company; every resource, id and number below was invented for demonstration. Nothing was read from a real cloud account.</div>
 </div></header>
 
@@ -73,11 +73,11 @@ code.i{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:12.5px}
 <section id="summary">
   <h2>Executive summary</h2>
   <div class="hero">
-    <div class="card kpi big"><div class="label">Estimated monthly saving</div><div class="value">$22,426.98</div><div class="note">$269,124 a year at list prices</div></div>
+    <div class="card kpi big"><div class="label">Estimated monthly saving</div><div class="value">$22,210.39</div><div class="note">$266,525 a year at list prices</div></div>
     <div class="card kpi"><div class="label">Findings</div><div class="value">49</div><div class="note">across 293 inspected resources</div></div>
-    <div class="card kpi"><div class="label">Quick wins</div><div class="value">$5,659.62</div><div class="note">26 fixes, low effort and low risk</div></div>
+    <div class="card kpi"><div class="label">Quick wins</div><div class="value">$5,443.03</div><div class="note">26 fixes, low effort and low risk</div></div>
   </div>
-  <p class="lede">Across 2 accounts, 49 findings add up to an estimated <strong>$22,426.98 a month</strong> ($15,305.83 on Azure and $7,121.15 on AWS). 26 of them are low-effort, low-risk and worth $5,659.62 a month by themselves: start there. The single best-ranked action is <em>provisioned ai model capacity with low utilisation</em> on <code class="i">chat-assistant-ptu</code>.</p>
+  <p class="lede">Across 2 accounts, 49 findings add up to an estimated <strong>$22,210.39 a month</strong> ($15,089.24 on Azure and $7,121.15 on AWS). 26 of them are low-effort, low-risk and worth $5,443.03 a month by themselves: start there. The single best-ranked action is <em>provisioned ai model capacity with low utilisation</em> on <code class="i">chat-assistant-ptu</code>.</p>
   <h3>Do these first</h3><ol class="top5"><li>Provisioned AI model capacity with low utilisation: <code class="i">chat-assistant-ptu</code> <span class="amt">$7,300/mo</span> <span class="muted">(effort medium, risk medium)</span></li><li>Kubernetes node pool with nothing scheduled: <code class="i">gpuold</code> <span class="amt">$1,681.92/mo</span> <span class="muted">(effort low, risk medium)</span></li><li>Kubernetes node pool with nothing scheduled: <code class="i">spot-experiments</code> <span class="amt">$992.80/mo</span> <span class="muted">(effort low, risk medium)</span></li><li>Unattached disks and volumes: <code class="i">9 unattached disks (6,784 GB)</code> <span class="amt">$748.04/mo</span> <span class="muted">(effort low, risk low)</span></li><li>Unattached disks and volumes: <code class="i">13 unattached volumes (7,808 GB)</code> <span class="amt">$733.80/mo</span> <span class="muted">(effort low, risk low)</span></li></ol>
   <p class="muted" style="font-size:13px;margin-top:14px">Largest category: AI spend ($7,300/month). Savings are estimates at indicative list prices; see the method and limits section before quoting them.</p>
 </section>
@@ -85,7 +85,7 @@ code.i{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:12.5px}
 <section id="categories">
   <h2>Where the savings are</h2>
   <div class="card"><div class="bars">
-    <div>AI spend <span class="muted">(1)</span></div><div class="bar"><i style="width:100%"></i></div><div class="n">$7,300</div><div>Compute <span class="muted">(15)</span></div><div class="bar"><i style="width:64%"></i></div><div class="n">$4,695.55</div><div>Containers <span class="muted">(8)</span></div><div class="bar"><i style="width:51%"></i></div><div class="n">$3,750.56</div><div>Storage <span class="muted">(8)</span></div><div class="bar"><i style="width:33%"></i></div><div class="n">$2,408.12</div><div>Orphaned resources <span class="muted">(10)</span></div><div class="bar"><i style="width:25%"></i></div><div class="n">$1,805.61</div><div>Observability <span class="muted">(5)</span></div><div class="bar"><i style="width:23%"></i></div><div class="n">$1,712.30</div><div>Commitments <span class="muted">(2)</span></div><div class="bar"><i style="width:10%"></i></div><div class="n">$754.84</div>
+    <div>AI spend <span class="muted">(1)</span></div><div class="bar"><i style="width:100%"></i></div><div class="n">$7,300</div><div>Compute <span class="muted">(15)</span></div><div class="bar"><i style="width:64%"></i></div><div class="n">$4,695.55</div><div>Containers <span class="muted">(8)</span></div><div class="bar"><i style="width:51%"></i></div><div class="n">$3,750.56</div><div>Storage <span class="muted">(8)</span></div><div class="bar"><i style="width:30%"></i></div><div class="n">$2,225.11</div><div>Orphaned resources <span class="muted">(10)</span></div><div class="bar"><i style="width:24%"></i></div><div class="n">$1,772.03</div><div>Observability <span class="muted">(5)</span></div><div class="bar"><i style="width:23%"></i></div><div class="n">$1,712.30</div><div>Commitments <span class="muted">(2)</span></div><div class="bar"><i style="width:10%"></i></div><div class="n">$754.84</div>
   </div></div>
 </section>
 
@@ -107,7 +107,7 @@ code.i{background:#eef1f5;padding:1px 5px;border-radius:4px;font-size:12.5px}
     </summary>
     <div class="body">
       <h4>Evidence</h4><ul><li>gpt-4o (2024-11-20): 25 provisioned PTUs; utilisation average 8.5%, 95th percentile 17% over 30 days</li><li>15 PTUs is the minimum deployable size, so it cannot go lower; p95 utilisation would be about 28% on 15 PTUs (7 would be needed for 70%)</li><li>No commitment term: capacity can be changed</li></ul>
-      <h4>Estimated saving and assumption</h4><p style="margin:0">$7,300 per month ($87,600 a year). 10 PTUs x $1/h x 730 h. The 15-unit minimum is the binding constraint, so p95 load would land at about 28% of the smaller capacity (the 70% target would allow 7); bursts above that are throttled (HTTP 429), so keep a pay-as-you-go deployment as spill-over.</p>
+      <h4>Estimated saving and assumption</h4><p style="margin:0">$7,300 per month ($87,600 a year). 10 PTUs x $1/h x 730 h. The rate is the Global provisioned deployment price; a Regional deployment costs about twice as much per PTU, so its saving would be larger. The 15-unit minimum is the binding constraint, so p95 load would land at about 28% of the smaller capacity (the 70% target would allow 7); bursts above that are throttled (HTTP 429), so keep a pay-as-you-go deployment as spill-over.</p>
       <h4>The fix</h4><p style="margin:0 0 6px">Lower the provisioned capacity to 15 PTU and route overflow to a standard (pay-as-you-go) deployment.</p>
       <div class="fixbox"><button class="copy" type="button">Copy</button><pre>az cognitiveservices account deployment create -g rg-ai -n examplia-aoai --deployment-name chat-assistant-ptu --model-name gpt-4o --model-version 2024-11-20 --model-format OpenAI --sku-name ProvisionedManaged --sku-capacity 15</pre></div>
       <h4>Category and rule</h4><p style="margin:0" class="muted">AI spend &middot; <code class="i">ai-provisioned-underused</code> &middot; account 00000000-0000-0000-0000-000000000000</p>
@@ -163,7 +163,7 @@ aws eks update-nodegroup-config --cluster-name eks-prod --nodegroup-name spot-ex
     </summary>
     <div class="body">
       <h4>Evidence</h4><ul><li>9 managed disks not attached to any VM, 6,784 GB provisioned</li><li>sql-old-data-disk: 2048 GB Premium_LRS, unattached 212 days, $270.34/month</li><li>poc-vision-data-1: 1024 GB Premium_LRS, unattached 134 days, $135.17/month</li><li>poc-vision-data-2: 1024 GB Premium_LRS, unattached 134 days, $135.17/month</li><li>migration-scratch-01: 512 GB Premium_LRS, unattached 301 days, $67.58/month</li><li>backup-staging-tmp: 1024 GB Standard_LRS, unattached 400 days, $46.08/month</li><li>...and 4 more</li></ul>
-      <h4>Estimated saving and assumption</h4><p style="margin:0">$748.04 per month ($8,976 a year). Sum of provisioned size x list price per GB-month for each disk&#39;s SKU; gross of the optional final snapshots (about a quarter of the disk price if kept, for 30 days).</p>
+      <h4>Estimated saving and assumption</h4><p style="margin:0">$748.04 per month ($8,976 a year). Sum of provisioned size x list price per GB-month for each disk&#39;s SKU; Azure Premium uses the P30 per-GB rate, so smaller Premium disks are understated; gross of the optional final snapshots (about a quarter of the disk price if kept, for 30 days).</p>
       <h4>The fix</h4><p style="margin:0 0 6px">Take a final snapshot of each disk, keep it for 30 days, then delete the disk. Ask owners first for any disk with an owner tag.</p>
       <div class="fixbox"><button class="copy" type="button">Copy</button><pre>az snapshot create -g rg-prod-data -n sql-old-data-disk-final --source &quot;/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-data/providers/Microsoft.Compute/disks/sql-old-data-disk&quot; --tags retain-until=&lt;yyyy-mm-dd&gt;
 az disk delete --ids &quot;/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod-data/providers/Microsoft.Compute/disks/sql-old-data-disk&quot; --yes
@@ -324,28 +324,10 @@ aws ec2 delete-snapshot --snapshot-id &lt;snap-id&gt; --region eu-west-1   # rep
   </details>
 </article>
 
-<article class="f" data-cat="Storage">
-  <details>
-    <summary class="fsum" style="list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:14px 18px">
-      <span class="rank">12</span>
-      <span><span class="ft">Object storage with no lifecycle policy</span><br><span class="fr">examplialogsarchive &middot; westeurope</span></span>
-      <span class="right"><span class="amt">$380.64/mo</span>
-        <span class="badges"><span class="b cloud">azure</span><span class="b low" title="Effort">effort low</span><span class="b low" title="Risk">risk low</span></span></span>
-    </summary>
-    <div class="body">
-      <h4>Evidence</h4><ul><li>61000 GB on hot, no lifecycle rule</li><li>78% of data not modified in 90+ days (from storage inventory)</li></ul>
-      <h4>Estimated saving and assumption</h4><p style="margin:0">$380.64 per month ($4,568 a year). 47580 GB moved hot -&gt; cool saves $0.01/GB-month at list price. Retrieval and early-deletion fees are not netted.</p>
-      <h4>The fix</h4><p style="margin:0 0 6px">Add a management policy: cool after 90 days, archive/delete as your retention rules allow.</p>
-      <div class="fixbox"><button class="copy" type="button">Copy</button><pre>az storage account management-policy create --account-name examplialogsarchive -g rg-shared --policy @lifecycle.json   # rule: baseBlob tierToCool daysAfterModificationGreaterThan 90</pre></div>
-      <h4>Category and rule</h4><p style="margin:0" class="muted">Storage &middot; <code class="i">storage-no-lifecycle</code> &middot; account 00000000-0000-0000-0000-000000000000</p>
-    </div>
-  </details>
-</article>
-
 <article class="f" data-cat="Commitments">
   <details>
     <summary class="fsum" style="list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:14px 18px">
-      <span class="rank">13</span>
+      <span class="rank">12</span>
       <span><span class="ft">Steady workloads with no reservation or savings plan</span><br><span class="fr">9 steady VMs on pay-as-you-go</span></span>
       <span class="right"><span class="amt">$391.83/mo</span>
         <span class="badges"><span class="b cloud">aws</span><span class="b low" title="Effort">effort low</span><span class="b medium" title="Risk">risk medium</span></span></span>
@@ -364,7 +346,7 @@ aws ec2 delete-snapshot --snapshot-id &lt;snap-id&gt; --region eu-west-1   # rep
 <article class="f" data-cat="Compute">
   <details>
     <summary class="fsum" style="list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:14px 18px">
-      <span class="rank">14</span>
+      <span class="rank">13</span>
       <span><span class="ft">Oversized VMs (low utilisation)</span><br><span class="fr">10 oversized VMs</span></span>
       <span class="right"><span class="amt">$1,121.28/mo</span>
         <span class="badges"><span class="b cloud">aws</span><span class="b medium" title="Effort">effort medium</span><span class="b medium" title="Risk">risk medium</span></span></span>
@@ -400,7 +382,7 @@ aws ec2 start-instances --instance-ids i-0a1b2c3d4e5f6b800 --region eu-west-1
 <article class="f" data-cat="Commitments">
   <details>
     <summary class="fsum" style="list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:14px 18px">
-      <span class="rank">15</span>
+      <span class="rank">14</span>
       <span><span class="ft">Steady workloads with no reservation or savings plan</span><br><span class="fr">7 steady VMs on pay-as-you-go</span></span>
       <span class="right"><span class="amt">$363.01/mo</span>
         <span class="badges"><span class="b cloud">azure</span><span class="b low" title="Effort">effort low</span><span class="b medium" title="Risk">risk medium</span></span></span>
@@ -419,7 +401,7 @@ aws ec2 start-instances --instance-ids i-0a1b2c3d4e5f6b800 --region eu-west-1
 <article class="f" data-cat="Compute">
   <details>
     <summary class="fsum" style="list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:14px 18px">
-      <span class="rank">16</span>
+      <span class="rank">15</span>
       <span><span class="ft">Stopped but still billed compute</span><br><span class="fr">build-agent-03 &middot; westeurope</span></span>
       <span class="right"><span class="amt">$280.32/mo</span>
         <span class="badges"><span class="b cloud">azure</span><span class="b low" title="Effort">effort low</span><span class="b low" title="Risk">risk low</span></span></span>
@@ -430,6 +412,24 @@ aws ec2 start-instances --instance-ids i-0a1b2c3d4e5f6b800 --region eu-west-1
       <h4>The fix</h4><p style="margin:0 0 6px">Deallocate the VM so compute billing stops (dynamic public IPs may change on next start).</p>
       <div class="fixbox"><button class="copy" type="button">Copy</button><pre>az vm deallocate -g rg-dev -n build-agent-03</pre></div>
       <h4>Category and rule</h4><p style="margin:0" class="muted">Compute &middot; <code class="i">stopped-compute</code> &middot; account 00000000-0000-0000-0000-000000000000</p>
+    </div>
+  </details>
+</article>
+
+<article class="f" data-cat="Storage">
+  <details>
+    <summary class="fsum" style="list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:14px 18px">
+      <span class="rank">16</span>
+      <span><span class="ft">Object storage with no lifecycle policy</span><br><span class="fr">examplialogsarchive &middot; westeurope</span></span>
+      <span class="right"><span class="amt">$266.45/mo</span>
+        <span class="badges"><span class="b cloud">azure</span><span class="b low" title="Effort">effort low</span><span class="b low" title="Risk">risk low</span></span></span>
+    </summary>
+    <div class="body">
+      <h4>Evidence</h4><ul><li>61000 GB on hot, no lifecycle rule</li><li>78% of data not modified in 90+ days (from storage inventory)</li></ul>
+      <h4>Estimated saving and assumption</h4><p style="margin:0">$266.45 per month ($3,197 a year). 47580 GB moved hot -&gt; cool saves $0.01/GB-month at list price. Retrieval and early-deletion fees are not netted.</p>
+      <h4>The fix</h4><p style="margin:0 0 6px">Add a management policy: cool after 90 days, archive/delete as your retention rules allow.</p>
+      <div class="fixbox"><button class="copy" type="button">Copy</button><pre>az storage account management-policy create --account-name examplialogsarchive -g rg-shared --policy @lifecycle.json   # rule: baseBlob tierToCool daysAfterModificationGreaterThan 90</pre></div>
+      <h4>Category and rule</h4><p style="margin:0" class="muted">Storage &middot; <code class="i">storage-no-lifecycle</code> &middot; account 00000000-0000-0000-0000-000000000000</p>
     </div>
   </details>
 </article>
@@ -535,28 +535,10 @@ az vm resize -g rg-dev -n dev-sandbox-01 --size Standard_D2s_v5</pre></div>
   </details>
 </article>
 
-<article class="f" data-cat="Orphaned resources">
-  <details>
-    <summary class="fsum" style="list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:14px 18px">
-      <span class="rank">22</span>
-      <span><span class="ft">Load balancer with no backends or traffic</span><br><span class="fr">agw-old-portal &middot; westeurope</span></span>
-      <span class="right"><span class="amt">$179.58/mo</span>
-        <span class="badges"><span class="b cloud">azure</span><span class="b low" title="Effort">effort low</span><span class="b low" title="Risk">risk low</span></span></span>
-    </summary>
-    <div class="body">
-      <h4>Evidence</h4><ul><li>No registered backend targets</li><li>Kind: applicationGateway, created 640 days ago</li></ul>
-      <h4>Estimated saving and assumption</h4><p style="margin:0">$179.58 per month ($2,155 a year). Fixed hourly charge only ($179.58/month list); usage-based charges (LCU / data processed) are near zero for an idle balancer and are not counted.</p>
-      <h4>The fix</h4><p style="margin:0 0 6px">Confirm nothing resolves to its frontend IP, then delete it.</p>
-      <div class="fixbox"><button class="copy" type="button">Copy</button><pre>az network application-gateway delete -g rg-legacy -n agw-old-portal</pre></div>
-      <h4>Category and rule</h4><p style="margin:0" class="muted">Orphaned resources &middot; <code class="i">idle-load-balancer</code> &middot; account 00000000-0000-0000-0000-000000000000</p>
-    </div>
-  </details>
-</article>
-
 <article class="f" data-cat="Observability">
   <details>
     <summary class="fsum" style="list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:14px 18px">
-      <span class="rank">23</span>
+      <span class="rank">22</span>
       <span><span class="ft">Log retention longer than needed</span><br><span class="fr">law-dev &middot; westeurope</span></span>
       <span class="right"><span class="amt">$178.80/mo</span>
         <span class="badges"><span class="b cloud">azure</span><span class="b low" title="Effort">effort low</span><span class="b low" title="Risk">risk low</span></span></span>
@@ -574,14 +556,14 @@ az vm resize -g rg-dev -n dev-sandbox-01 --size Standard_D2s_v5</pre></div>
 <article class="f" data-cat="Storage">
   <details>
     <summary class="fsum" style="list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:14px 18px">
-      <span class="rank">24</span>
+      <span class="rank">23</span>
       <span><span class="ft">Snapshots older than the retention window</span><br><span class="fr">35 snapshots older than 90 days</span></span>
       <span class="right"><span class="amt">$221.50/mo</span>
         <span class="badges"><span class="b cloud">azure</span><span class="b low" title="Effort">effort low</span><span class="b medium" title="Risk">risk medium</span></span></span>
     </summary>
     <div class="body">
       <h4>Evidence</h4><ul><li>35 snapshots older than 90 days with no retain/keep tag, about 4430 GB billed</li><li>11 of them have a source disk that no longer exists</li><li>snap-006: 174 days old, 128 GB</li><li>snap-013: 237 days old, 256 GB</li><li>snap-020: 300 days old, 384 GB</li><li>snap-027: 363 days old, 512 GB</li></ul>
-      <h4>Estimated saving and assumption</h4><p style="margin:0">$221.50 per month ($2,658 a year). Billed size = reported incremental size, or 50% of provisioned size when not reported; $0.05/GB-month list price.</p>
+      <h4>Estimated saving and assumption</h4><p style="margin:0">$221.50 per month ($2,658 a year). Billed size = reported incremental size, or 50% of provisioned size when not reported; $0.05/GB-month list price (the standard HDD-stored snapshot rate; premium-stored snapshots cost more).</p>
       <h4>The fix</h4><p style="margin:0 0 6px">List candidates, confirm with owners, delete. Add a retention policy (Azure Backup or a scheduled automation) so they do not return.</p>
       <div class="fixbox"><button class="copy" type="button">Copy</button><pre>az snapshot list --query &quot;[?timeCreated&lt;&#39;&lt;cutoff-date&gt;&#39;].{n:name,rg:resourceGroup,gb:diskSizeGb,t:timeCreated}&quot; -o table
 az snapshot delete --ids &lt;id&gt; --yes   # repeat per confirmed snapshot</pre></div>
@@ -593,7 +575,7 @@ az snapshot delete --ids &lt;id&gt; --yes   # repeat per confirmed snapshot</pre
 <article class="f" data-cat="Compute">
   <details>
     <summary class="fsum" style="list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:14px 18px">
-      <span class="rank">25</span>
+      <span class="rank">24</span>
       <span><span class="ft">Stopped but still billed compute</span><br><span class="fr">poc-vision-01 &middot; westeurope</span></span>
       <span class="right"><span class="amt">$202.75/mo</span>
         <span class="badges"><span class="b cloud">azure</span><span class="b low" title="Effort">effort low</span><span class="b medium" title="Risk">risk medium</span></span></span>
@@ -609,20 +591,20 @@ az vm delete -g rg-legacy -n poc-vision-01 --yes</pre></div>
   </details>
 </article>
 
-<article class="f" data-cat="Storage">
+<article class="f" data-cat="Orphaned resources">
   <details>
     <summary class="fsum" style="list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:14px 18px">
-      <span class="rank">26</span>
-      <span><span class="ft">Object storage with no lifecycle policy</span><br><span class="fr">examplialabsbackups &middot; westeurope</span></span>
-      <span class="right"><span class="amt">$121.60/mo</span>
+      <span class="rank">25</span>
+      <span><span class="ft">Load balancer with no backends or traffic</span><br><span class="fr">agw-old-portal &middot; westeurope</span></span>
+      <span class="right"><span class="amt">$146/mo</span>
         <span class="badges"><span class="b cloud">azure</span><span class="b low" title="Effort">effort low</span><span class="b low" title="Risk">risk low</span></span></span>
     </summary>
     <div class="body">
-      <h4>Evidence</h4><ul><li>38000 GB on hot, no lifecycle rule</li><li>Data age not measured; assuming 40% is older than 90 days</li></ul>
-      <h4>Estimated saving and assumption</h4><p style="margin:0">$121.60 per month ($1,459 a year). 15200 GB moved hot -&gt; cool saves $0.01/GB-month at list price; the cold fraction is an assumption until a storage inventory report confirms it. Retrieval and early-deletion fees are not netted.</p>
-      <h4>The fix</h4><p style="margin:0 0 6px">Add a management policy: cool after 90 days, archive/delete as your retention rules allow.</p>
-      <div class="fixbox"><button class="copy" type="button">Copy</button><pre>az storage account management-policy create --account-name examplialabsbackups -g rg-backup --policy @lifecycle.json   # rule: baseBlob tierToCool daysAfterModificationGreaterThan 90</pre></div>
-      <h4>Category and rule</h4><p style="margin:0" class="muted">Storage &middot; <code class="i">storage-no-lifecycle</code> &middot; account 00000000-0000-0000-0000-000000000000</p>
+      <h4>Evidence</h4><ul><li>No registered backend targets</li><li>Kind: applicationGateway, created 640 days ago</li></ul>
+      <h4>Estimated saving and assumption</h4><p style="margin:0">$146 per month ($1,752 a year). Fixed hourly charge only ($146/month list); usage-based charges (LCU / data processed) are near zero for an idle balancer and are not counted.</p>
+      <h4>The fix</h4><p style="margin:0 0 6px">Confirm nothing resolves to its frontend IP, then delete it.</p>
+      <div class="fixbox"><button class="copy" type="button">Copy</button><pre>az network application-gateway delete -g rg-legacy -n agw-old-portal</pre></div>
+      <h4>Category and rule</h4><p style="margin:0" class="muted">Orphaned resources &middot; <code class="i">idle-load-balancer</code> &middot; account 00000000-0000-0000-0000-000000000000</p>
     </div>
   </details>
 </article>
@@ -630,7 +612,7 @@ az vm delete -g rg-legacy -n poc-vision-01 --yes</pre></div>
 <article class="f" data-cat="Containers">
   <details>
     <summary class="fsum" style="list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:14px 18px">
-      <span class="rank">27</span>
+      <span class="rank">26</span>
       <span><span class="ft">Container registry bloat, no retention</span><br><span class="fr">examplialabsacr &middot; westeurope</span></span>
       <span class="right"><span class="amt">$118/mo</span>
         <span class="badges"><span class="b cloud">azure</span><span class="b low" title="Effort">effort low</span><span class="b low" title="Risk">risk low</span></span></span>
@@ -649,7 +631,7 @@ az acr config retention update -r examplialabsacr --status enabled --days 14 --t
 <article class="f" data-cat="Compute">
   <details>
     <summary class="fsum" style="list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:14px 18px">
-      <span class="rank">28</span>
+      <span class="rank">27</span>
       <span><span class="ft">Idle running VM</span><br><span class="fr">jump-old-01 &middot; westeurope</span></span>
       <span class="right"><span class="amt">$140.16/mo</span>
         <span class="badges"><span class="b cloud">azure</span><span class="b low" title="Effort">effort low</span><span class="b medium" title="Risk">risk medium</span></span></span>
@@ -665,28 +647,10 @@ az acr config retention update -r examplialabsacr --status enabled --days 14 --t
   </details>
 </article>
 
-<article class="f" data-cat="Storage">
-  <details>
-    <summary class="fsum" style="list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:14px 18px">
-      <span class="rank">29</span>
-      <span><span class="ft">Object storage with no lifecycle policy</span><br><span class="fr">examplialabsmldata &middot; westeurope</span></span>
-      <span class="right"><span class="amt">$107.80/mo</span>
-        <span class="badges"><span class="b cloud">azure</span><span class="b low" title="Effort">effort low</span><span class="b low" title="Risk">risk low</span></span></span>
-    </summary>
-    <div class="body">
-      <h4>Evidence</h4><ul><li>24500 GB on hot, no lifecycle rule</li><li>55% of data not modified in 90+ days (from storage inventory)</li></ul>
-      <h4>Estimated saving and assumption</h4><p style="margin:0">$107.80 per month ($1,294 a year). 13475 GB moved hot -&gt; cool saves $0.01/GB-month at list price. Retrieval and early-deletion fees are not netted.</p>
-      <h4>The fix</h4><p style="margin:0 0 6px">Add a management policy: cool after 90 days, archive/delete as your retention rules allow.</p>
-      <div class="fixbox"><button class="copy" type="button">Copy</button><pre>az storage account management-policy create --account-name examplialabsmldata -g rg-prod-data --policy @lifecycle.json   # rule: baseBlob tierToCool daysAfterModificationGreaterThan 90</pre></div>
-      <h4>Category and rule</h4><p style="margin:0" class="muted">Storage &middot; <code class="i">storage-no-lifecycle</code> &middot; account 00000000-0000-0000-0000-000000000000</p>
-    </div>
-  </details>
-</article>
-
 <article class="f" data-cat="Compute">
   <details>
     <summary class="fsum" style="list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:14px 18px">
-      <span class="rank">30</span>
+      <span class="rank">28</span>
       <span><span class="ft">Non-production VMs running out of hours</span><br><span class="fr">6 non-production VMs running 24x7</span></span>
       <span class="right"><span class="amt">$258.30/mo</span>
         <span class="badges"><span class="b cloud">aws</span><span class="b medium" title="Effort">effort medium</span><span class="b low" title="Risk">risk low</span></span></span>
@@ -706,10 +670,28 @@ aws ec2 create-tags --resources i-0a1b2c3d4e5f7f000 --tags Key=Schedule,Value=of
   </details>
 </article>
 
+<article class="f" data-cat="Storage">
+  <details>
+    <summary class="fsum" style="list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:14px 18px">
+      <span class="rank">29</span>
+      <span><span class="ft">Object storage with no lifecycle policy</span><br><span class="fr">examplialabsbackups &middot; westeurope</span></span>
+      <span class="right"><span class="amt">$85.12/mo</span>
+        <span class="badges"><span class="b cloud">azure</span><span class="b low" title="Effort">effort low</span><span class="b low" title="Risk">risk low</span></span></span>
+    </summary>
+    <div class="body">
+      <h4>Evidence</h4><ul><li>38000 GB on hot, no lifecycle rule</li><li>Data age not measured; assuming 40% is older than 90 days</li></ul>
+      <h4>Estimated saving and assumption</h4><p style="margin:0">$85.12 per month ($1,021 a year). 15200 GB moved hot -&gt; cool saves $0.01/GB-month at list price; the cold fraction is an assumption until a storage inventory report confirms it. Retrieval and early-deletion fees are not netted.</p>
+      <h4>The fix</h4><p style="margin:0 0 6px">Add a management policy: cool after 90 days, archive/delete as your retention rules allow.</p>
+      <div class="fixbox"><button class="copy" type="button">Copy</button><pre>az storage account management-policy create --account-name examplialabsbackups -g rg-backup --policy @lifecycle.json   # rule: baseBlob tierToCool daysAfterModificationGreaterThan 90</pre></div>
+      <h4>Category and rule</h4><p style="margin:0" class="muted">Storage &middot; <code class="i">storage-no-lifecycle</code> &middot; account 00000000-0000-0000-0000-000000000000</p>
+    </div>
+  </details>
+</article>
+
 <article class="f" data-cat="Containers">
   <details>
     <summary class="fsum" style="list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:14px 18px">
-      <span class="rank">31</span>
+      <span class="rank">30</span>
       <span><span class="ft">Container registry bloat, no retention</span><br><span class="fr">examplia/ml-inference &middot; eu-west-1</span></span>
       <span class="right"><span class="amt">$79/mo</span>
         <span class="badges"><span class="b cloud">aws</span><span class="b low" title="Effort">effort low</span><span class="b low" title="Risk">risk low</span></span></span>
@@ -727,7 +709,7 @@ aws ec2 create-tags --resources i-0a1b2c3d4e5f7f000 --tags Key=Schedule,Value=of
 <article class="f" data-cat="Containers">
   <details>
     <summary class="fsum" style="list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:14px 18px">
-      <span class="rank">32</span>
+      <span class="rank">31</span>
       <span><span class="ft">Container registry bloat, no retention</span><br><span class="fr">examplia/api &middot; eu-west-1</span></span>
       <span class="right"><span class="amt">$76/mo</span>
         <span class="badges"><span class="b cloud">aws</span><span class="b low" title="Effort">effort low</span><span class="b low" title="Risk">risk low</span></span></span>
@@ -738,6 +720,24 @@ aws ec2 create-tags --resources i-0a1b2c3d4e5f7f000 --tags Key=Schedule,Value=of
       <h4>The fix</h4><p style="margin:0 0 6px">Attach a lifecycle policy that expires untagged images and keeps the latest 10 tagged images.</p>
       <div class="fixbox"><button class="copy" type="button">Copy</button><pre>aws ecr put-lifecycle-policy --repository-name examplia/api --region eu-west-1 --lifecycle-policy-text &#39;{&quot;rules&quot;:[{&quot;rulePriority&quot;:1,&quot;description&quot;:&quot;expire untagged after 14 days&quot;,&quot;selection&quot;:{&quot;tagStatus&quot;:&quot;untagged&quot;,&quot;countType&quot;:&quot;sinceImagePushed&quot;,&quot;countUnit&quot;:&quot;days&quot;,&quot;countNumber&quot;:14},&quot;action&quot;:{&quot;type&quot;:&quot;expire&quot;}},{&quot;rulePriority&quot;:2,&quot;description&quot;:&quot;keep last 10 tagged&quot;,&quot;selection&quot;:{&quot;tagStatus&quot;:&quot;any&quot;,&quot;countType&quot;:&quot;imageCountMoreThan&quot;,&quot;countNumber&quot;:10},&quot;action&quot;:{&quot;type&quot;:&quot;expire&quot;}}]}&#39;</pre></div>
       <h4>Category and rule</h4><p style="margin:0" class="muted">Containers &middot; <code class="i">registry-bloat</code> &middot; account 123456789012</p>
+    </div>
+  </details>
+</article>
+
+<article class="f" data-cat="Storage">
+  <details>
+    <summary class="fsum" style="list-style:none;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;padding:14px 18px">
+      <span class="rank">32</span>
+      <span><span class="ft">Object storage with no lifecycle policy</span><br><span class="fr">examplialabsmldata &middot; westeurope</span></span>
+      <span class="right"><span class="amt">$75.46/mo</span>
+        <span class="badges"><span class="b cloud">azure</span><span class="b low" title="Effort">effort low</span><span class="b low" title="Risk">risk low</span></span></span>
+    </summary>
+    <div class="body">
+      <h4>Evidence</h4><ul><li>24500 GB on hot, no lifecycle rule</li><li>55% of data not modified in 90+ days (from storage inventory)</li></ul>
+      <h4>Estimated saving and assumption</h4><p style="margin:0">$75.46 per month ($906 a year). 13475 GB moved hot -&gt; cool saves $0.01/GB-month at list price. Retrieval and early-deletion fees are not netted.</p>
+      <h4>The fix</h4><p style="margin:0 0 6px">Add a management policy: cool after 90 days, archive/delete as your retention rules allow.</p>
+      <div class="fixbox"><button class="copy" type="button">Copy</button><pre>az storage account management-policy create --account-name examplialabsmldata -g rg-prod-data --policy @lifecycle.json   # rule: baseBlob tierToCool daysAfterModificationGreaterThan 90</pre></div>
+      <h4>Category and rule</h4><p style="margin:0" class="muted">Storage &middot; <code class="i">storage-no-lifecycle</code> &middot; account 00000000-0000-0000-0000-000000000000</p>
     </div>
   </details>
 </article>
@@ -1077,7 +1077,7 @@ az acr config retention update -r examplialabsdevacr --status enabled --days 14 
     <ul>
       <li><strong>Read-only.</strong> The collectors only call list, describe and get operations and never change anything. The exact minimal role or policy is documented in <code class="i">docs/PERMISSIONS.md</code>.</li>
       <li><strong>Inventory and metrics.</strong> 293 resources across 2 accounts; CPU and utilisation metrics summarised over 30 days.</li>
-      <li><strong>Prices.</strong> Price table <code class="i">2026.12-r1</code> dated 2026-12-16, USD. Indicative, rounded pay-as-you-go list-price figures (US East / East US) entered from the maintainer&#39;s recollection of the public Azure and AWS pricing pages. They have NOT yet been verified against those pages or a billing account, and they are not fetched live. Verify every figure before use. Treat every figure as indicative (+/-15%) and re-check against the current pricing pages and the client&#39;s own rates before quoting a saving. Discounts (EA, MACC, EDP, PPA) are not modelled.</li>
+      <li><strong>Prices.</strong> Price table <code class="i">2026.12-r2</code> dated 2026-12-16, USD. Indicative, rounded pay-as-you-go list prices in USD, not fetched live by the tool; discounts (EA, MACC, EDP, private pricing) are not modelled. VERIFIED on 2026-12-16 against Microsoft&#39;s Retail Prices API (prices.azure.com/api/retail/prices, region eastus): Azure VM sizes, public IP, Container Registry storage, Log Analytics retention, Standard SSD and Standard HDD disks, blob storage tiers, Application Gateway Standard v2 fixed cost, Azure OpenAI provisioned (Global) unit price. VERIFIED on 2026-12-16 against the JSON behind AWS&#39;s pricing pages (US East, N. Virginia): EC2 sizes, EBS volume types, EBS snapshots, S3 storage classes. NOT VERIFIED (kept as indicative): Azure Standard Load Balancer, AWS load balancers, AWS public IPv4, CloudWatch Logs storage, ECR storage, the commitment discount percentages, and the Bedrock model-unit price (a placeholder). Basis notes for Azure Premium SSD, Azure snapshots and the OpenAI unit price are in the &#39;notes&#39; field.</li>
       <li><strong>Ranking.</strong> Monthly saving divided by effort weight (low 1, medium 3, high 8), divided by a small risk factor (1, 1.25, 1.6).</li>
     </ul>
     <h3>What this report does not do</h3>
