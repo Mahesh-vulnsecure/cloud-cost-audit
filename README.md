@@ -2,6 +2,8 @@
 
 **A read-only command-line tool that inspects an Azure subscription or AWS account and produces a prioritised savings report a founder can read.**
 
+▶ [Watch the 2-minute narrated demo](https://mahesh-vulnsecure.github.io/portfolio/assets/videos/cloud-cost-audit-demo.mp4) (synthetic data).
+
 [![CI](https://github.com/Mahesh-vulnsecure/cloud-cost-audit/actions/workflows/ci.yml/badge.svg)](https://github.com/Mahesh-vulnsecure/cloud-cost-audit/actions/workflows/ci.yml)
 
 ![Executive summary, savings by category and the top-ranked finding from the HTML report](docs/report-screenshot.png)
